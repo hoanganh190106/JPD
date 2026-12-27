@@ -1,5 +1,1173 @@
 [
   {
+    "id": "g01_ap_01",
+    "lesson": 1,
+    "section": "Ứng dụng & điền từ",
+    "title": "Sắp xếp câu phủ định (trang 5)",
+    "question": "Sắp xếp thành câu đúng: 【じゃありません／私／会社員／は】",
+    "options": [
+      "私は会社員じゃありません。",
+      "私じゃありません会社員は。",
+      "会社員私はじゃありません。",
+      "私はじゃありません会社員。"
+    ],
+    "correct_answer": "私は会社員じゃありません。",
+    "explanation": "Trật tự chuẩn tiếng Nhật: 主語 (私は) + 名詞 (会社員) + じゃありません.",
+    "full_sentence_jp": "私は会社員じゃありません。"
+  },
+  {
+    "id": "g01_ap_02",
+    "lesson": 1,
+    "section": "Ứng dụng & điền từ",
+    "title": "Sắp xếp câu N1のN2 (trang 5)",
+    "question": "Sắp xếp thành câu đúng: 【佐藤さん／です／は／学生／の／ふじみ大学】",
+    "options": [
+      "佐藤さんはふじみ大学の学生です。",
+      "佐藤さんは学生のふじみ大学です。",
+      "ふじみ大学の佐藤さんは学生です。",
+      "佐藤さんの学生はふじみ大学です。"
+    ],
+    "correct_answer": "佐藤さんはふじみ大学の学生です。",
+    "explanation": "「佐藤さんは」 + 「ふじみ大学の学生」 + 「です」 (Anh Sato là sinh viên trường Đại học Fujimi).",
+    "full_sentence_jp": "佐藤さんはふじみ大学の学生です。"
+  },
+  {
+    "id": "g01_ap_03",
+    "lesson": 1,
+    "section": "Ứng dụng & điền từ",
+    "title": "Sắp xếp câu sở thích (trang 5)",
+    "question": "Sắp xếp thành câu đúng: 【スポーツ／音楽／私／は／です／趣味／の／と】",
+    "options": [
+      "私の趣味は音楽とスポーツです。",
+      "私は音楽と趣味のスポーツです。",
+      "音楽と私の趣味はスポーツです。",
+      "趣味の私は音楽とスポーツです。"
+    ],
+    "correct_answer": "私の趣味は音楽とスポーツです。",
+    "explanation": "「私の趣味は」 (Chủ đề: Sở thích của tôi) + 「音楽とスポーツです」 (là âm nhạc và thể thao).",
+    "full_sentence_jp": "私の趣味は音楽とスポーツです。"
+  },
+  {
+    "id": "g01_ap_04",
+    "lesson": 1,
+    "section": "Ứng dụng & điền từ",
+    "title": "Hoàn thành hội thoại chào hỏi (trang 5)",
+    "question": "A：はじめまして。私は西川です。よろしくお願いします。\nB：［ 　 ］、よろしくお願いします。",
+    "options": [
+      "こちらこそ",
+      "そうですか",
+      "あのう、すみません",
+      "お名前は"
+    ],
+    "correct_answer": "こちらこそ",
+    "explanation": "Đáp lại lời 「よろしくお願いします」, dùng 「こちらこそ、よろしくお願いします」(Tôi mới là người mong được giúp đỡ).",
+    "full_sentence_jp": "B：こちらこそ、よろしくお願いします。"
+  },
+  {
+    "id": "g01_ap_05",
+    "lesson": 1,
+    "section": "Ứng dụng & điền từ",
+    "title": "Điền trợ từ vào đoạn giới thiệu (trang 5)",
+    "question": "はじめまして。私（①）ワンです。あおぞら日本語学校（②）学生です。私（③）趣味（④）料理（⑤）音楽です。",
+    "options": [
+      "①は ②の ③の ④は ⑤と",
+      "①は ②は ③の ④と ⑤の",
+      "①の ②は ③は ④の ⑤も",
+      "①も ②の ③は ④は ⑤と"
+    ],
+    "correct_answer": "①は ②の ③の ④は ⑤と",
+    "explanation": "私はワンです / あおぞら日本語学校の学生 / 私の趣味は料理と音楽です.",
+    "full_sentence_jp": "はじめまして。私はワンです。あおぞら日本語学校の学生です。私の趣味は料理と音楽です。"
+  },
+  {
+    "id": "g01_dr_01",
+    "lesson": 1,
+    "section": "Luyện mẫu câu",
+    "title": "Giới thiệu bản thân với の (trang 3)",
+    "question": "鈴木さんはさくら高校の先生です。では、山田さん（ふじみ大学）はどう言いますか。",
+    "options": [
+      "山田さんはふじみ大学の学生です。",
+      "山田さんはふじみ大学は学生です。",
+      "山田さんのふじみ大学は学生です。",
+      "山田さんは学生のふじみ大学です。"
+    ],
+    "correct_answer": "山田さんはふじみ大学の学生です。",
+    "explanation": "Cấu trúc: [Người]は[Trường/Công ty]の[Nghề nghiệp/Vai trò]です.",
+    "full_sentence_jp": "山田さんはふじみ大学の学生です。"
+  },
+  {
+    "id": "g01_dr_02",
+    "lesson": 1,
+    "section": "Luyện mẫu câu",
+    "title": "Phủ định câu hỏi (trang 2)",
+    "question": "A：佐藤さんは先生ですか。\nB：いいえ、［ 　 ］。",
+    "options": [
+      "先生じゃありません",
+      "先生です",
+      "学生じゃありません",
+      "先生はあります"
+    ],
+    "correct_answer": "先生じゃありません",
+    "explanation": "Câu hỏi xác nhận có 「先生ですか」, trả lời 「いいえ」 thì phủ định đúng danh từ đó: 「先生じゃありません」.",
+    "full_sentence_jp": "A：佐藤さんは先生ですか。B：いいえ、先生じゃありません。"
+  },
+  {
+    "id": "g01_dr_03",
+    "lesson": 1,
+    "section": "Luyện mẫu câu",
+    "title": "Hỏi sở thích (trang 4)",
+    "question": "A：エレナさんの［ 　 ］は何ですか。\nB：読書です。",
+    "options": [
+      "趣味",
+      "仕事",
+      "誕生日",
+      "名前"
+    ],
+    "correct_answer": "趣味",
+    "explanation": "「読書」(đọc sách) là sở thích nên dùng 「趣味（しゅみ）」.",
+    "full_sentence_jp": "A：エレナさんの趣味は何ですか。B：読書です。"
+  },
+  {
+    "id": "g01_dr_04",
+    "lesson": 1,
+    "section": "Luyện mẫu câu",
+    "title": "Phản hồi cùng điểm chung với も (trang 4)",
+    "question": "A：はじめまして。カルロスです。会社員です。\nB：エレナです。私［ 　 ］。よろしくお願いします。",
+    "options": [
+      "も会社員です",
+      "は会社員です",
+      "の会社員です",
+      "と会社員です"
+    ],
+    "correct_answer": "も会社員です",
+    "explanation": "Dùng 「〜も」 khi có cùng thông tin với người vừa nói: 私も会社員です (Tôi cũng là nhân viên công ty).",
+    "full_sentence_jp": "B：エレナです。私も会社員です。よろしくお願いします。"
+  },
+  {
+    "id": "g01_pc_01",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Trợ từ chủ đề (〜は)",
+    "question": "私［ 　 ］カルロスです。",
+    "options": [
+      "は",
+      "の",
+      "も",
+      "と"
+    ],
+    "correct_answer": "は",
+    "explanation": "「は」 đánh dấu chủ đề câu: 私（わたし）はカルロスです (Tôi là Carlos).",
+    "full_sentence_jp": "私はカルロスです。"
+  },
+  {
+    "id": "g01_pc_02",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "N1はN2のN3 (thuộc về)",
+    "question": "私［ ① ］ABE［ ② ］社員です。",
+    "options": [
+      "① は / ② の",
+      "① の / ② は",
+      "① は / ② は",
+      "① の / ② の"
+    ],
+    "correct_answer": "① は / ② の",
+    "explanation": "「私はABEの社員です」(Tôi là nhân viên của công ty ABE): 「は」 đánh dấu chủ đề, 「の」 nối danh từ chỉ nơi làm việc/sở hữu.",
+    "full_sentence_jp": "私はABEの社員です。"
+  },
+  {
+    "id": "g01_pc_03",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Trợ từ の và は trong câu hỏi ngày sinh",
+    "question": "A：ダニエルさん［ ① ］誕生日［ ② ］いつですか。\nB：3月21日です。",
+    "options": [
+      "① の / ② は",
+      "① は / ② の",
+      "① は / ② は",
+      "① の / ② の"
+    ],
+    "correct_answer": "① の / ② は",
+    "explanation": "「ダニエルさんの誕生日はいつですか」(Sinh nhật của Daniel là khi nào?): 「の」 chỉ sở hữu, 「は」 đánh dấu chủ đề 「誕生日」.",
+    "full_sentence_jp": "A：ダニエルさんの誕生日はいつですか。B：3月21日です。"
+  },
+  {
+    "id": "g01_pc_04",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Liệt kê と và đồng dạng も",
+    "question": "A：私の趣味は料理［ ① ］スポーツです。\nB：そうですか。私の趣味［ ② ］料理です。",
+    "options": [
+      "① と / ② も",
+      "① も / ② と",
+      "① と / ② と",
+      "① も / ② も"
+    ],
+    "correct_answer": "① と / ② も",
+    "explanation": "「と」 nối hai danh từ (nấu ăn và thể thao); 「も」 mang nghĩa \"cũng\" (sở thích của tôi cũng là nấu ăn).",
+    "full_sentence_jp": "A：私の趣味は料理とスポーツです。B：そうですか。私の趣味も料理です。"
+  },
+  {
+    "id": "g01_pc_05",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Trả lời khẳng định câu hỏi です",
+    "question": "A：パクさんは学生ですか。\nB：はい、［ 　 ］。",
+    "options": [
+      "学生です",
+      "学生じゃありません",
+      "学生でした",
+      "学生ですか"
+    ],
+    "correct_answer": "学生です",
+    "explanation": "Trả lời đồng ý (はい) phải dùng thể khẳng định 「学生です」.",
+    "full_sentence_jp": "A：パクさんは学生ですか。B：はい、学生です。"
+  },
+  {
+    "id": "g01_pc_06",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Trả lời phủ định câu hỏi です",
+    "question": "A：メアリーさんは学生ですか。\nB：いいえ、［ 　 ］。",
+    "options": [
+      "学生じゃありません",
+      "学生です",
+      "学生のじゃありません",
+      "学生ません"
+    ],
+    "correct_answer": "学生じゃありません",
+    "explanation": "Trả lời phủ định (いいえ) dùng 「〜じゃありません」(không phải là...).",
+    "full_sentence_jp": "A：メアリーさんは学生ですか。B：いいえ、学生じゃありません。"
+  },
+  {
+    "id": "g01_pc_07",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Câu hỏi Yes/No với は〜ですか",
+    "question": "A：［ 　 ］\nB：はい、会社員です。",
+    "options": [
+      "カルロスさんは会社員ですか。",
+      "カルロスさんのお仕事は？",
+      "カルロスさんの趣味は何ですか。",
+      "カルロスさんはどこですか。"
+    ],
+    "correct_answer": "カルロスさんは会社員ですか。",
+    "explanation": "Câu trả lời bắt đầu bằng 「はい、〜」 nên câu hỏi phải là câu hỏi xác nhận Có/Không 「カルロスさんは会社員ですか。」",
+    "full_sentence_jp": "A：カルロスさんは会社員ですか。B：はい、会社員です。"
+  },
+  {
+    "id": "g01_pc_08",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Trả lời câu hỏi お国はどちらですか",
+    "question": "A：お国はどちらですか。\nB：［ 　 ］。",
+    "options": [
+      "アメリカです",
+      "私はアメリカ人です",
+      "アメリカじゃありません",
+      "アメリカのです"
+    ],
+    "correct_answer": "アメリカです",
+    "explanation": "Hỏi về quốc gia (お国はどちらですか) thì trả lời tên nước 「アメリカです」 (còn 「〜人です」 dùng khi hỏi quốc tịch/người nước nào).",
+    "full_sentence_jp": "A：お国はどちらですか。B：アメリカです。"
+  },
+  {
+    "id": "g01_pc_09",
+    "lesson": 1,
+    "section": "ポイントチェック",
+    "title": "Xác nhận tên người đối diện",
+    "question": "A：あのう、すみません。［ 　 ］\nB：ダニエルです。",
+    "options": [
+      "お名前は？",
+      "ダニエルさんですか。",
+      "お国は？",
+      "お仕事は？"
+    ],
+    "correct_answer": "お名前は？",
+    "explanation": "Câu trả lời là 「ダニエルです」(không có はい/いいえ) nên hỏi tên bằng 「お名前は？」.",
+    "full_sentence_jp": "A：あのう、すみません。お名前は？ B：ダニエルです。"
+  },
+  {
+    "id": "g02_ap_01",
+    "lesson": 2,
+    "section": "Ứng dụng & điền từ",
+    "title": "Gọi nhiều món trong quán (trang 11)",
+    "question": "A：じゃ、このカレー（①）2つ（②）紅茶（③）2つ（④）ください。",
+    "options": [
+      "①を ②と ③を ④×",
+      "①の ②と ③の ④を",
+      "①× ②と ③を ④を",
+      "①を ②の ③を ④×"
+    ],
+    "correct_answer": "①を ②と ③を ④×",
+    "explanation": "Cấu trúc gọi nhiều món: Aを(số lượng)と Bを(số lượng)ください. Không đặt を ngay sau số lượng.",
+    "full_sentence_jp": "じゃ、このカレーを2つと紅茶を2つください。"
+  },
+  {
+    "id": "g02_ap_02",
+    "lesson": 2,
+    "section": "Ứng dụng & điền từ",
+    "title": "Đặt câu hỏi theo câu trả lời (trang 11)",
+    "question": "A：［ 　 ］\nB：フランスのワインです。",
+    "options": [
+      "これはどこのワインですか。",
+      "これは何のワインですか。",
+      "これは誰のワインですか。",
+      "これはいくらですか。"
+    ],
+    "correct_answer": "これはどこのワインですか。",
+    "explanation": "Câu trả lời chỉ quốc gia xuất xứ 「フランスのワイン」 nên hỏi bằng 「どこのワイン」.",
+    "full_sentence_jp": "A：これはどこのワインですか。B：フランスのワインです。"
+  },
+  {
+    "id": "g02_ap_03",
+    "lesson": 2,
+    "section": "Ứng dụng & điền từ",
+    "title": "Đặt câu hỏi giải thích món ăn (trang 11)",
+    "question": "A：おやこどん？ おやこどんは［ 　 ］\nB：鶏肉と卵の料理です。",
+    "options": [
+      "何の料理ですか。",
+      "どこの料理ですか。",
+      "いくらですか。",
+      "誰の料理ですか。"
+    ],
+    "correct_answer": "何の料理ですか。",
+    "explanation": "Câu trả lời nêu nguyên liệu 「鶏肉と卵」(thịt gà và trứng) nên hỏi 「何の料理ですか」.",
+    "full_sentence_jp": "A：おやこどんは何の料理ですか。B：鶏肉と卵の料理です。"
+  },
+  {
+    "id": "g02_dr_01",
+    "lesson": 2,
+    "section": "Luyện mẫu câu",
+    "title": "Hỏi số tầng (trang 8)",
+    "question": "A：電器屋は［ 　 ］ですか。\nB：4階です。",
+    "options": [
+      "何階（なんかい）",
+      "いくら",
+      "何時",
+      "どこ"
+    ],
+    "correct_answer": "何階（なんかい）",
+    "explanation": "Trả lời là tầng 4 「4階（よんかい）」 nên hỏi số tầng bằng 「何階（なんかい）」.",
+    "full_sentence_jp": "A：電器屋は何階ですか。B：4階です。"
+  },
+  {
+    "id": "g02_dr_02",
+    "lesson": 2,
+    "section": "Luyện mẫu câu",
+    "title": "Hỏi giá tiền (trang 9)",
+    "question": "A：これはいくらですか。\nB：［ 　 ］。",
+    "options": [
+      "それは1,600円です",
+      "ここです",
+      "日本のカメラです",
+      "4階です"
+    ],
+    "correct_answer": "それは1,600円です",
+    "explanation": "「いくらですか」 dùng để hỏi giá tiền; vật gần người hỏi thì đáp lại bằng 「それは〜円です」.",
+    "full_sentence_jp": "A：これはいくらですか。B：それは1,600円です。"
+  },
+  {
+    "id": "g02_pc_01",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Trợ từ chỉ ngôn ngữ (〜で)",
+    "question": "A：「tea」は日本語［ 　 ］何ですか。\nB：「お茶」です。",
+    "options": [
+      "で",
+      "が",
+      "を",
+      "の"
+    ],
+    "correct_answer": "で",
+    "explanation": "Hỏi một từ được nói bằng ngôn ngữ nào dùng trợ từ 「で」: 日本語で何ですか。",
+    "full_sentence_jp": "A：「tea」は日本語で何ですか。B：「お茶」です。"
+  },
+  {
+    "id": "g02_pc_02",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "N1のN2 (xuất xứ/thuộc tính)",
+    "question": "これはアメリカ［ 　 ］ビールです。",
+    "options": [
+      "の",
+      "で",
+      "は",
+      "を"
+    ],
+    "correct_answer": "の",
+    "explanation": "「アメリカのビール」(bia của Mỹ): dùng 「の」 để chỉ xuất xứ, nguồn gốc.",
+    "full_sentence_jp": "これはアメリカのビールです。"
+  },
+  {
+    "id": "g02_pc_03",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Số lượng khi gọi món (Nを số lượng ください)",
+    "question": "ケーキ［ ① ］2つ［ ② ］ください。",
+    "options": [
+      "① を / ② ×",
+      "① の / ② を",
+      "① を / ② を",
+      "① の / ② ×"
+    ],
+    "correct_answer": "① を / ② ×",
+    "explanation": "Đặt món với lượng từ: 「Nを + [số lượng] + ください」. Sau số lượng 「2つ」 không thêm trợ từ 「を」.",
+    "full_sentence_jp": "ケーキを2つください。"
+  },
+  {
+    "id": "g02_pc_04",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Chỉ vị trí (ここ・そこ・あそこ)",
+    "question": "A：本屋はどこですか。\nB：［ 　 ］です。",
+    "options": [
+      "そこ",
+      "その",
+      "それ",
+      "この"
+    ],
+    "correct_answer": "そこ",
+    "explanation": "Câu hỏi dùng 「どこ」(ở đâu) nên phải trả lời bằng từ chỉ địa điểm 「ここ／そこ／あそこ」.",
+    "full_sentence_jp": "A：本屋はどこですか。B：そこです。"
+  },
+  {
+    "id": "g02_pc_05",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Phân biệt その/それ và この/これ",
+    "question": "A：［ ① ］パソコンはいくらですか。\nB：［ ② ］は48,900円です。",
+    "options": [
+      "① その / ② これ",
+      "① それ / ② この",
+      "① そこ / ② ここ",
+      "① その / ② ここ"
+    ],
+    "correct_answer": "① その / ② これ",
+    "explanation": "Trước danh từ 「パソコン」 dùng 「その」; đứng một mình làm chủ ngữ (gần người nói B) dùng 「これ」.",
+    "full_sentence_jp": "A：そのパソコンはいくらですか。B：これは48,900円です。"
+  },
+  {
+    "id": "g02_pc_06",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Hội thoại mua đồng hồ với この/それ/これ",
+    "question": "A：あのう、［ ① ］時計はいくらですか。\nB：［ ② ］は28,600円です。\nA：そうですか。じゃ、［ ③ ］をください。",
+    "options": [
+      "① この / ② それ / ③ これ",
+      "① これ / ② あれ / ③ この",
+      "① ここ / ② これ / ③ ここ",
+      "① この / ② これ / ③ ここ"
+    ],
+    "correct_answer": "① この / ② それ / ③ これ",
+    "explanation": "Gần người nói A + có danh từ → 「この時計」; nhân viên B trả lời vật gần A → 「それ」; A chọn mua vật gần mình → 「これ」.",
+    "full_sentence_jp": "A：あのう、この時計はいくらですか。B：それは28,600円です。A：そうですか。じゃ、これをください。"
+  },
+  {
+    "id": "g02_pc_07",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Chỉ đồ vật gần người bán/mua (これ・それ)",
+    "question": "A：［ ① ］はいくらですか。\nB：［ ② ］は1,200円です。",
+    "options": [
+      "① これ / ② それ",
+      "① それ / ② あれ",
+      "① あれ / ② これ",
+      "① これ / ② あれ"
+    ],
+    "correct_answer": "① これ / ② それ",
+    "explanation": "Trong tranh, A đang cầm/chỉ sát chiếc áo (gần A) nên A nói 「これ」, B nhìn vật phía A nên trả lời 「それ」.",
+    "full_sentence_jp": "A：これはいくらですか。B：それは1,200円です。"
+  },
+  {
+    "id": "g02_pc_08",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Hỏi xuất xứ (どこのワイン)",
+    "question": "A：これは［ 　 ］のワインですか。\nB：イタリアのワインです。",
+    "options": [
+      "どこ",
+      "何",
+      "誰",
+      "いつ"
+    ],
+    "correct_answer": "どこ",
+    "explanation": "Trả lời là tên nước 「イタリア」 nên hỏi bằng 「どこの〜」(của nước nào/ở đâu).",
+    "full_sentence_jp": "A：これはどこのワインですか。B：イタリアのワインです。"
+  },
+  {
+    "id": "g02_pc_09",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Hỏi nguyên liệu/loại (何のスープ)",
+    "question": "A：これは［ 　 ］のスープですか。\nB：魚と野菜のスープです。",
+    "options": [
+      "何",
+      "どこ",
+      "誰",
+      "いつ"
+    ],
+    "correct_answer": "何",
+    "explanation": "Trả lời là thành phần/nguyên liệu 「魚と野菜」(cá và rau) nên hỏi bằng 「何（なん）の〜」.",
+    "full_sentence_jp": "A：これは何のスープですか。B：魚と野菜のスープです。"
+  },
+  {
+    "id": "g02_pc_10",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Hỏi vị trí (どこ)",
+    "question": "A：エレベーターは［ 　 ］ですか。\nB：あそこです。",
+    "options": [
+      "どこ",
+      "何",
+      "誰",
+      "いつ"
+    ],
+    "correct_answer": "どこ",
+    "explanation": "Trả lời 「あそこです」(ở đằng kia) nên hỏi vị trí dùng 「どこ」.",
+    "full_sentence_jp": "A：エレベーターはどこですか。B：あそこです。"
+  },
+  {
+    "id": "g02_pc_11",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Hỏi chủ sở hữu (誰の携帯電話)",
+    "question": "A：これは［ 　 ］の携帯電話ですか。\nB：アンナさんの携帯電話です。",
+    "options": [
+      "誰",
+      "どこ",
+      "何",
+      "いつ"
+    ],
+    "correct_answer": "誰",
+    "explanation": "Trả lời là tên người 「アンナさんの」 nên hỏi bằng 「誰（だれ）の〜」(của ai).",
+    "full_sentence_jp": "A：これは誰の携帯電話ですか。B：アンナさんの携帯電話です。"
+  },
+  {
+    "id": "g02_pc_12",
+    "lesson": 2,
+    "section": "ポイントチェック",
+    "title": "Cách đọc 何 trong 「何ですか」",
+    "question": "A：「イチゴ」は英語で［ 　 ］ですか。\nB：「strawberry」です。",
+    "options": [
+      "何（なん）",
+      "何（なに）",
+      "誰（だれ）",
+      "どこ"
+    ],
+    "correct_answer": "何（なん）",
+    "explanation": "Trước 「です」, chữ 「何」 luôn đọc là 「なん」: 英語で何（なん）ですか。",
+    "full_sentence_jp": "A：「イチゴ」は英語で何ですか。B：「strawberry」です。"
+  },
+  {
+    "id": "g03_ap_01",
+    "lesson": 3,
+    "section": "Ứng dụng & điền từ",
+    "title": "Hoàn thành câu với trợ từ (trang 17)",
+    "question": "私は毎朝、7時（①）起きます。9時（②）1時（③）学校で日本語（④）勉強します。",
+    "options": [
+      "①に ②から ③まで ④を",
+      "①× ②から ③まで ④に",
+      "①に ②まで ③から ④を",
+      "①に ②から ③まで ④で"
+    ],
+    "correct_answer": "①に ②から ③まで ④を",
+    "explanation": "7時に (lúc 7h), 9時から1時まで (từ 9h đến 1h), 日本語を勉強します (học tiếng Nhật).",
+    "full_sentence_jp": "私は毎朝、7時に起きます。9時から1時まで学校で日本語を勉強します。"
+  },
+  {
+    "id": "g03_ap_02",
+    "lesson": 3,
+    "section": "Ứng dụng & điền từ",
+    "title": "Phủ định đi đâu vào chủ nhật (trang 17)",
+    "question": "日曜日、どこ（①）行き（②）。うち（③）音楽を聞きます。",
+    "options": [
+      "①へも ②ません ③で",
+      "①にも ②ます ③に",
+      "①へも ②ます ③で",
+      "①をも ②ません ③へ"
+    ],
+    "correct_answer": "①へも ②ません ③で",
+    "explanation": "「どこへも行きません」(không đi đâu cả) và 「うちで音楽を聞きます」(nghe nhạc ở nhà).",
+    "full_sentence_jp": "日曜日、どこへも行きません。うちで音楽を聞きます。"
+  },
+  {
+    "id": "g03_ap_03",
+    "lesson": 3,
+    "section": "Ứng dụng & điền từ",
+    "title": "Đặt câu hỏi giờ hiện tại (trang 17)",
+    "question": "A：今、［ 　 ］\nB：3時です。",
+    "options": [
+      "何時ですか。",
+      "いつですか。",
+      "どこですか。",
+      "何ですか。"
+    ],
+    "correct_answer": "何時ですか。",
+    "explanation": "Hỏi giờ hiện tại dùng 「今、何時ですか」.",
+    "full_sentence_jp": "A：今、何時ですか。B：3時です。"
+  },
+  {
+    "id": "g03_dr_01",
+    "lesson": 3,
+    "section": "Luyện mẫu câu",
+    "title": "Nói giờ mở cửa & ngày nghỉ (trang 14)",
+    "question": "レストランひまわり (12:00〜22:00, 休み：木曜日). Câu nào đúng?",
+    "options": [
+      "レストランひまわりは12時から10時までです。休みは木曜日です。",
+      "レストランひまわりは12時まで10時からです。休みは木曜日です。",
+      "レストランひまわりは12時に10時までです。休みに木曜日です。",
+      "レストランひまわりで12時から10時までです。休みは木曜日です。"
+    ],
+    "correct_answer": "レストランひまわりは12時から10時までです。休みは木曜日です。",
+    "explanation": "Dùng 「〜から〜までです」 cho giờ mở cửa và 「休みは〜曜日です」 cho ngày nghỉ.",
+    "full_sentence_jp": "レストランひまわりは12時から10時までです。休みは木曜日です。"
+  },
+  {
+    "id": "g03_dr_02",
+    "lesson": 3,
+    "section": "Luyện mẫu câu",
+    "title": "Phân biệt địa điểm làm gì (で) (trang 15)",
+    "question": "夏休み、北海道［ ① ］スキー［ ② ］します。",
+    "options": [
+      "① で / ② を",
+      "① へ / ② を",
+      "① に / ② を",
+      "① で / ② へ"
+    ],
+    "correct_answer": "① で / ② を",
+    "explanation": "Nơi thực hiện hành động 「スキーをします」 dùng 「で」; tân ngữ 「スキー」 dùng 「を」.",
+    "full_sentence_jp": "夏休み、北海道でスキーをします。"
+  },
+  {
+    "id": "g03_pc_01",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Khoảng thời gian (〜から〜まで)",
+    "question": "さくら郵便局は午前8時45分［ ① ］午後5時［ ② ］です。",
+    "options": [
+      "① から / ② まで",
+      "① まで / ② から",
+      "① から / ② から",
+      "① まで / ② まで"
+    ],
+    "correct_answer": "① から / ② まで",
+    "explanation": "「〜から」(từ) ... 「〜まで」(đến): chỉ khoảng thời gian làm việc từ 8:45 sáng đến 5:00 chiều.",
+    "full_sentence_jp": "さくら郵便局は午前8時45分から午後5時までです。"
+  },
+  {
+    "id": "g03_pc_02",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Hướng di chuyển (へ) và nơi hành động (で)",
+    "question": "公園［ ① ］行きます。公園［ ② ］バーベキューをします。",
+    "options": [
+      "① へ / ② で",
+      "① を / ② で",
+      "① へ / ② へ",
+      "① を / ② へ"
+    ],
+    "correct_answer": "① へ / ② で",
+    "explanation": "Động từ di chuyển 「行きます」 đi với 「へ」; nơi diễn ra hành động 「バーベキューをします」 đi với 「で」.",
+    "full_sentence_jp": "公園へ行きます。公園でバーベキューをします。"
+  },
+  {
+    "id": "g03_pc_03",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Tân ngữ trực tiếp (を)",
+    "question": "横浜で花火［ 　 ］見ます。",
+    "options": [
+      "を",
+      "へ",
+      "で",
+      "に"
+    ],
+    "correct_answer": "を",
+    "explanation": "「花火（はなび）」 là tân ngữ trực tiếp của ngoại động từ 「見ます」 nên dùng trợ từ 「を」.",
+    "full_sentence_jp": "横浜で花火を見ます。"
+  },
+  {
+    "id": "g03_pc_04",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Trợ từ thời điểm (に)",
+    "question": "A：毎日、何時［ ① ］会社へ行きますか。\nB：8時［ ② ］行きます。",
+    "options": [
+      "① に / ② に",
+      "① × / ② ×",
+      "① に / ② へ",
+      "① × / ② に"
+    ],
+    "correct_answer": "① に / ② に",
+    "explanation": "Thời điểm cụ thể có con số (何時、8時) đi kèm động từ hành động phải có trợ từ 「に」.",
+    "full_sentence_jp": "A：毎日、何時に会社へ行きますか。B：8時に行きます。"
+  },
+  {
+    "id": "g03_pc_05",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Không dùng に sau 毎朝",
+    "question": "毎朝［ 　 ］牛乳を飲みます。",
+    "options": [
+      "× (không cần trợ từ)",
+      "に",
+      "で",
+      "へ"
+    ],
+    "correct_answer": "× (không cần trợ từ)",
+    "explanation": "Các từ chỉ tần suất như 毎日・毎朝・毎晩 không đi kèm trợ từ 「に」.",
+    "full_sentence_jp": "毎朝、牛乳を飲みます。"
+  },
+  {
+    "id": "g03_pc_06",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Phủ định hoàn toàn (何も〜ません) và liệt kê (や)",
+    "question": "A：毎日、朝ご飯を食べますか。\nB：いいえ、私は朝、何［ ① ］食べません。\nC：私はご飯［ ② ］魚などを食べます。",
+    "options": [
+      "① も / ② や",
+      "① を / ② と",
+      "① も / ② と",
+      "① を / ② や"
+    ],
+    "correct_answer": "① も / ② や",
+    "explanation": "「何も + Vません」 nghĩa là \"không ăn gì cả\". 「AやB(など)」 liệt kê mang tính ví dụ.",
+    "full_sentence_jp": "B：いいえ、私は朝、何も食べません。C：私はご飯や魚などを食べます。"
+  },
+  {
+    "id": "g03_pc_07",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Trở về quê/nước (帰ります)",
+    "question": "私は夏休み、国へ［ 　 ］。",
+    "options": [
+      "帰ります",
+      "行きます",
+      "来ます",
+      "見ます"
+    ],
+    "correct_answer": "帰ります",
+    "explanation": "Quay về quê hương/đất nước của mình (国) dùng động từ 「帰ります（かえります）」.",
+    "full_sentence_jp": "私は夏休み、国へ帰ります。"
+  },
+  {
+    "id": "g03_pc_08",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Phủ định động từ (〜ません)",
+    "question": "A：冬休み、旅行をしますか。\nB：いいえ、［ 　 ］。",
+    "options": [
+      "旅行をしません",
+      "旅行じゃありません",
+      "旅行をします",
+      "旅行ではありません"
+    ],
+    "correct_answer": "旅行をしません",
+    "explanation": "Câu hỏi dùng động từ 「しますか」 thì phủ định phải dùng 「〜ません」(không phải じゃありません).",
+    "full_sentence_jp": "A：冬休み、旅行をしますか。B：いいえ、旅行をしません。"
+  },
+  {
+    "id": "g03_pc_09",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Trả lời câu hỏi có từ nghi vấn (何)",
+    "question": "A：毎朝、何を食べますか。\nB：［ 　 ］。",
+    "options": [
+      "パンを食べます",
+      "はい、食べます",
+      "いいえ、食べません",
+      "食べますか"
+    ],
+    "correct_answer": "パンを食べます",
+    "explanation": "Câu hỏi có từ nghi vấn 「何」 (ăn gì) thì phải trả lời trực tiếp thông tin, không dùng 「はい／いいえ」.",
+    "full_sentence_jp": "A：毎朝、何を食べますか。B：パンを食べます。"
+  },
+  {
+    "id": "g03_pc_10",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Phủ định địa điểm (どこへも〜ません)",
+    "question": "私は日曜日、どこへも［ 　 ］。",
+    "options": [
+      "行きません",
+      "行きます",
+      "帰ります",
+      "見ます"
+    ],
+    "correct_answer": "行きません",
+    "explanation": "「どこへも」 luôn đi cùng thể phủ định 「〜ません」 (không đi đâu cả).",
+    "full_sentence_jp": "私は日曜日、どこへも行きません。"
+  },
+  {
+    "id": "g03_pc_11",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Hỏi thời điểm (いつ)",
+    "question": "A：休みは［ 　 ］ですか。\nB：水曜日です。",
+    "options": [
+      "いつ",
+      "何",
+      "どこ",
+      "誰"
+    ],
+    "correct_answer": "いつ",
+    "explanation": "Trả lời là ngày trong tuần 「水曜日」(thứ Tư) nên hỏi thời gian bằng 「いつ」.",
+    "full_sentence_jp": "A：休みはいつですか。B：水曜日です。"
+  },
+  {
+    "id": "g03_pc_12",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Cách đọc 何 trong 「何をしますか」",
+    "question": "A：3月25日は花見です。\nB：［ 　 ］をしますか。\nA：公園でお弁当を食べます。",
+    "options": [
+      "何（なに）",
+      "何（なん）",
+      "いつ",
+      "どこ"
+    ],
+    "correct_answer": "何（なに）",
+    "explanation": "Trước trợ từ 「を」, chữ 「何」 luôn đọc là 「なに」: 何（なに）をしますか。",
+    "full_sentence_jp": "B：何をしますか。A：公園でお弁当を食べます。"
+  },
+  {
+    "id": "g03_pc_13",
+    "lesson": 3,
+    "section": "ポイントチェック",
+    "title": "Hỏi địa điểm đi đến (どこ)",
+    "question": "A：パクさんは午後、［ 　 ］へ行きますか。\nB：図書館へ行きます。",
+    "options": [
+      "どこ",
+      "何",
+      "いつ",
+      "誰"
+    ],
+    "correct_answer": "どこ",
+    "explanation": "Trả lời là địa điểm 「図書館」(thư viện) nên dùng từ nghi vấn 「どこ」.",
+    "full_sentence_jp": "A：パクさんは午後、どこへ行きますか。B：図書館へ行きます。"
+  },
+  {
+    "id": "g04_ap_01",
+    "lesson": 4,
+    "section": "Ứng dụng & điền từ",
+    "title": "Sắp xếp câu miêu tả (trang 24)",
+    "question": "Sắp xếp thành câu đúng: 【駅／学校／です／どのくらい／歩いて】",
+    "options": [
+      "駅から学校まで歩いてどのくらいですか。",
+      "駅は学校で歩いてどのくらいです。",
+      "どのくらい駅から学校は歩いてです。",
+      "歩いて学校まで駅からどのくらいです。"
+    ],
+    "correct_answer": "駅から学校まで歩いてどのくらいですか。",
+    "explanation": "Mẫu hỏi khoảng thời gian di chuyển: 「[A]から[B]まで[phương tiện]でどのくらいですか」 (đi bộ là 歩いて).",
+    "full_sentence_jp": "駅から学校まで歩いてどのくらいですか。"
+  },
+  {
+    "id": "g04_ap_02",
+    "lesson": 4,
+    "section": "Ứng dụng & điền từ",
+    "title": "Điền trợ từ miêu tả thành phố Rome (trang 25)",
+    "question": "私の町（①）イタリア（②）ローマです。ローマ（③）イタリア（④）真ん中です。ローマ（⑤）大きい教会（⑥）あります。",
+    "options": [
+      "①は ②の ③は ④の ⑤に ⑥が",
+      "①は ②で ③は ④に ⑤で ⑥は",
+      "①の ②は ③の ④の ⑤に ⑥を",
+      "①は ②の ③に ④の ⑤に ⑥が"
+    ],
+    "correct_answer": "①は ②の ③は ④の ⑤に ⑥が",
+    "explanation": "私は/私の町はイタリアのローマです。ローマはイタリアの真ん中です。ローマに大きい教会があります。",
+    "full_sentence_jp": "私の町はイタリアのローマです。ローマはイタリアの真ん中です。ローマに大きい教会があります。"
+  },
+  {
+    "id": "g04_dr_01",
+    "lesson": 4,
+    "section": "Luyện mẫu câu",
+    "title": "Phủ định tính từ いい (trang 21)",
+    "question": "A：その携帯電話はいいですか。\nB：いいえ、［ 　 ］。",
+    "options": [
+      "よくないです",
+      "いくないです",
+      "いいじゃありません",
+      "よかったです"
+    ],
+    "correct_answer": "よくないです",
+    "explanation": "「いい」 chia phủ định là trường hợp bất quy tắc: **よくないです** (không tốt).",
+    "full_sentence_jp": "A：その携帯電話はいいですか。B：いいえ、よくないです。"
+  },
+  {
+    "id": "g04_dr_02",
+    "lesson": 4,
+    "section": "Luyện mẫu câu",
+    "title": "Bổ nghĩa danh từ với tính từ な (trang 22)",
+    "question": "京都・有名です・町 → Ghép thành 1 câu:",
+    "options": [
+      "京都は有名な町です。",
+      "京都は有名の町です。",
+      "京都は有名町です。",
+      "京都は有名で町です。"
+    ],
+    "correct_answer": "京都は有名な町です。",
+    "explanation": "「有名」 là tính từ な, khi đứng trước 「町」 phải dùng 「有名な町」.",
+    "full_sentence_jp": "京都は有名な町です。"
+  },
+  {
+    "id": "g04_dr_03",
+    "lesson": 4,
+    "section": "Luyện mẫu câu",
+    "title": "Nối hai mệnh đề với が / そして (trang 23)",
+    "question": "高尾山は有名です。［ 　 ］、あまり高くないです。",
+    "options": [
+      "でも（または：有名ですが）",
+      "そして",
+      "だから",
+      "それから"
+    ],
+    "correct_answer": "でも（または：有名ですが）",
+    "explanation": "Hai vế đối lập (nổi tiếng NHƯNG không cao lắm) dùng 「〜が、〜」 hoặc 「でも、〜」.",
+    "full_sentence_jp": "高尾山は有名ですが、あまり高くないです。"
+  },
+  {
+    "id": "g04_pc_01",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Vị trí địa lý (AはBの東です)",
+    "question": "北京［ ① ］中国［ ② ］東です。",
+    "options": [
+      "① は / ② の",
+      "① の / ② は",
+      "① は / ② で",
+      "① の / ② で"
+    ],
+    "correct_answer": "① は / ② の",
+    "explanation": "Mẫu câu mô tả vị trí: [A]は[B]の[phương hướng]です. Bắc Kinh ở phía đông Trung Quốc.",
+    "full_sentence_jp": "北京は中国の東です。"
+  },
+  {
+    "id": "g04_pc_02",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Thời gian di chuyển (から・まで・で)",
+    "question": "日本［ ① ］イタリア［ ② ］飛行機［ ③ ］12時間半くらいです。",
+    "options": [
+      "① から / ② まで / ③ で",
+      "① まで / ② から / ③ を",
+      "① から / ② まで / ③ を",
+      "① まで / ② から / ③ で"
+    ],
+    "correct_answer": "① から / ② まで / ③ で",
+    "explanation": "Từ Nhật (から) đến Ý (まで) bằng máy bay (で) mất khoảng 12 tiếng rưỡi.",
+    "full_sentence_jp": "日本からイタリアまで飛行機で12時間半くらいです。"
+  },
+  {
+    "id": "g04_pc_03",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Tồn tại (N1にN2があります)",
+    "question": "私の町［ ① ］大きい公園［ ② ］あります。",
+    "options": [
+      "① に / ② が",
+      "① で / ② は",
+      "① に / ② は",
+      "① で / ② が"
+    ],
+    "correct_answer": "① に / ② が",
+    "explanation": "Mẫu câu tồn tại: [Nơi chốn]に[Đồ vật/địa điểm]があります (Ở thị trấn tôi có công viên lớn).",
+    "full_sentence_jp": "私の町に大きい公園があります。"
+  },
+  {
+    "id": "g04_pc_04",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Liên từ nối tương phản (〜が)",
+    "question": "ここは有名じゃありません［ 　 ］、いい町です。",
+    "options": [
+      "が",
+      "と",
+      "で",
+      "を"
+    ],
+    "correct_answer": "が",
+    "explanation": "「〜が」 nối hai mệnh đề trái ngược nhau (không nổi tiếng, NHƯNG là thị trấn đẹp).",
+    "full_sentence_jp": "ここは有名じゃありませんが、いい町です。"
+  },
+  {
+    "id": "g04_pc_05",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Đồng tình với ね (そうですね)",
+    "question": "A：今日は涼しいですね。\nB：そうです［ 　 ］。",
+    "options": [
+      "ね",
+      "× (không có trợ từ)",
+      "が",
+      "か"
+    ],
+    "correct_answer": "ね",
+    "explanation": "Khi đồng ý với nhận xét có 「ね」 của người kia, đáp lại bằng 「そうですね」(Đúng vậy nhỉ).",
+    "full_sentence_jp": "A：今日は涼しいですね。B：そうですね。"
+  },
+  {
+    "id": "g04_pc_06",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Không dùng に sau tháng khi miêu tả thời tiết",
+    "question": "私の国は4月［ 　 ］、暖かいです。",
+    "options": [
+      "× (không cần trợ từ)",
+      "に",
+      "で",
+      "を"
+    ],
+    "correct_answer": "× (không cần trợ từ)",
+    "explanation": "Trong câu miêu tả trạng thái/tính từ (như 暖かいです), sau mốc thời gian như 4月 không dùng 「に」.",
+    "full_sentence_jp": "私の国は4月、暖かいです。"
+  },
+  {
+    "id": "g04_pc_07",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Phủ định tính từ な (きれい)",
+    "question": "このビルはあまり［ 　 ］。",
+    "options": [
+      "きれいじゃありません",
+      "きれくないです",
+      "きれいです",
+      "きれいじゃないありません"
+    ],
+    "correct_answer": "きれいじゃありません",
+    "explanation": "「きれい」 tuy tận cùng bằng い nhưng là **tính từ な**, nên phủ định là 「きれいじゃありません」 (không phải きれくないです).",
+    "full_sentence_jp": "このビルはあまりきれいじゃありません。"
+  },
+  {
+    "id": "g04_pc_08",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Phủ định tính từ い (新しい)",
+    "question": "このお寺は［ 　 ］。",
+    "options": [
+      "新しくないです",
+      "新しいじゃありません",
+      "新しいくないです",
+      "新しくじゃありません"
+    ],
+    "correct_answer": "新しくないです",
+    "explanation": "「新しい」 là tính từ い → bỏ い thêm くないです → 「新しくないです」.",
+    "full_sentence_jp": "このお寺は新しくないです。"
+  },
+  {
+    "id": "g04_pc_09",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Tính từ い bổ nghĩa danh từ",
+    "question": "北海道は［ 　 ］ところです。",
+    "options": [
+      "緑が多い",
+      "緑が多いな",
+      "緑が多いの",
+      "緑が多いだ"
+    ],
+    "correct_answer": "緑が多い",
+    "explanation": "Tính từ い (多い) đứng trực tiếp trước danh từ (ところ), không thêm な hay の.",
+    "full_sentence_jp": "北海道は緑が多いところです。"
+  },
+  {
+    "id": "g04_pc_10",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Tính từ な bổ nghĩa danh từ",
+    "question": "渋谷は［ 　 ］町です。",
+    "options": [
+      "にぎやかな",
+      "にぎやか",
+      "にぎやかの",
+      "にぎやかだ"
+    ],
+    "correct_answer": "にぎやかな",
+    "explanation": "Tính từ な (にぎやか) khi bổ nghĩa cho danh từ (町) phải thêm 「な」.",
+    "full_sentence_jp": "渋谷はにぎやかな町です。"
+  },
+  {
+    "id": "g04_pc_11",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Phó từ chỉ mức độ khẳng định (少し)",
+    "question": "東京は3月、少し［ 　 ］。",
+    "options": [
+      "暖かいです",
+      "暖かくないです",
+      "暖かいですか",
+      "暖かいじゃありません"
+    ],
+    "correct_answer": "暖かいです",
+    "explanation": "「少し」(hơi/một chút) đi với câu khẳng định 「暖かいです」.",
+    "full_sentence_jp": "東京は3月、少し暖かいです。"
+  },
+  {
+    "id": "g04_pc_12",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Phó từ chỉ mức độ phủ định (あまり)",
+    "question": "私の町はあまり［ 　 ］。",
+    "options": [
+      "有名じゃありません",
+      "有名です",
+      "有名なじゃありません",
+      "有名くないです"
+    ],
+    "correct_answer": "有名じゃありません",
+    "explanation": "「あまり」(không ... lắm) luôn đi với thể phủ định: 「有名じゃありません」.",
+    "full_sentence_jp": "私の町はあまり有名じゃありません。"
+  },
+  {
+    "id": "g04_pc_13",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Liên từ nối hai ý cùng chiều (そして)",
+    "question": "このケーキは甘いです。［ 　 ］、おいしいです。",
+    "options": [
+      "そして",
+      "が",
+      "でも",
+      "から"
+    ],
+    "correct_answer": "そして",
+    "explanation": "Hai tính từ cùng chiều tích cực (ngọt, ngon) dùng 「そして」(và, hơn nữa).",
+    "full_sentence_jp": "このケーキは甘いです。そして、おいしいです。"
+  },
+  {
+    "id": "g04_pc_14",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Liên từ tương phản (が)",
+    "question": "私の国は小さいです［ 　 ］、人が多いです。",
+    "options": [
+      "が",
+      "そして",
+      "と",
+      "で"
+    ],
+    "correct_answer": "が",
+    "explanation": "Hai ý tương phản (nhỏ NHƯNG đông dân) nối bằng 「が」.",
+    "full_sentence_jp": "私の国は小さいですが、人が多いです。"
+  },
+  {
+    "id": "g04_pc_15",
+    "lesson": 4,
+    "section": "ポイントチェック",
+    "title": "Hỏi về thời tiết/trạng thái chung (どうですか)",
+    "question": "A：私の国は1月、とても寒いです。パクさんの国は［ 　 ］。\nB：私の国も寒いです。",
+    "options": [
+      "どうですか",
+      "どんなですか",
+      "どこですか",
+      "何ですか"
+    ],
+    "correct_answer": "どうですか",
+    "explanation": "Hỏi cảm nhận/tình hình (như thế nào) dùng 「どうですか」 (còn 「どんなNですか」 mới đi trước danh từ).",
+    "full_sentence_jp": "A：パクさんの国はどうですか。B：私の国も寒いです。"
+  },
+  {
     "id": "g05_pc_01",
     "lesson": 5,
     "section": "ポイントチェック",
@@ -2260,6 +3428,54 @@
     "image": "g08_s5_1.jpg"
   },
   {
+    "id": "g08_s3_1",
+    "lesson": 8,
+    "section": "Bài 8 - Chia dạng từ trong đoạn văn (Mục 1)",
+    "title": "Chia đúng dạng trong bài giới thiệu (1.①②③)",
+    "question": "① 横浜に（住みます→ ①）。ルームメイトは（おもしろいです→ ②）、料理が上手です。銀行で（働きます→ ③）。\n② 猫は（黒いです→ ④）、耳が小さいです。犬は（大きいです→ ⑤）、茶色い犬です。\n③ ナタポンさんは（まじめです→ ⑥）、親切です。ダニエルさんは（上手です→ ⑦）、おもしろいです。ワンさんは頭が（いいです→ ⑧）、優しい人です。",
+    "options": [
+      "住んでいます ・ おもしろくて ・ 働いています ・ 黒くて ・ 大きくて ・ まじめで ・ 上手で ・ よくて",
+      "住みます ・ おもしろいで ・ 働きます ・ 黒いで ・ 大きいで ・ まじめな ・ 上手な ・ いいて",
+      "住んでいます ・ おもしろくて ・ 働きます ・ 黒くて ・ 大きくて ・ まじめな ・ 上手くて ・ いくて",
+      "住みました ・ おもしろくて ・ 働いています ・ 黒かった ・ 大きくて ・ まじめで ・ 上手で ・ よくて"
+    ],
+    "correct_answer": "住んでいます ・ おもしろくて ・ 働いています ・ 黒くて ・ 大きくて ・ まじめで ・ 上手で ・ よくて",
+    "explanation": "Trạng thái sống/làm việc dùng 〜ています; nối tính từ い dùng 〜くて (いい→よくて); nối tính từ な dùng 〜で.",
+    "full_sentence_jp": "横浜に住んでいます。おもしろくて料理が上手です。銀行で働いています。まじめで親切です。頭がよくて優しい人です。"
+  },
+  {
+    "id": "g08_s3_2",
+    "lesson": 8,
+    "section": "Bài 8 - Đặt câu hỏi hội thoại (Mục 2)",
+    "title": "Hoàn thành câu hỏi hội thoại 2.①–⑤",
+    "question": "Chọn bộ câu hỏi đúng ứng với các câu trả lời:\n① B：上野に住んでいます。\n② B：1人で住んでいます。\n③ B：優しくて、まじめな人です。\n④ B：あの人です。\n⑤ A：このかばんをもらいました。",
+    "options": [
+      "① どこに住んでいますか ・ ② 誰と住んでいますか ・ ③ どんな人ですか ・ ④ どこにいますか（どの人ですか） ・ ⑤ 何をもらいましたか",
+      "① どこにありますか ・ ② どこで住んでいますか ・ ③ どうでしたか ・ ④ 誰ですか ・ ⑤ 誰にもらいましたか",
+      "① どこへ住んでいますか ・ ② 1人で住んでいますか ・ ③ 何人ですか ・ ④ どこですか ・ ⑤ どれをもらいましたか",
+      "① 何に住んでいますか ・ ② 誰に住んでいますか ・ ③ どんな人でしたか ・ ④ どこにいますか ・ ⑤ いつもらいましたか"
+    ],
+    "correct_answer": "① どこに住んでいますか ・ ② 誰と住んでいますか ・ ③ どんな人ですか ・ ④ どこにいますか（どの人ですか） ・ ⑤ 何をもらいましたか",
+    "explanation": "① 上野に→どこに, ② 1人で→誰と, ③ 優しくてまじめな人→どんな人ですか, ④ 木村さんはどこにいますか, ⑤ かばん→何をもらいましたか.",
+    "full_sentence_jp": "ダニエルさんはどこに住んでいますか。西川さんは誰と住んでいますか。佐藤さんはどんな人ですか。木村さんはどこにいますか。何をもらいましたか。"
+  },
+  {
+    "id": "g08_s3_3",
+    "lesson": 8,
+    "section": "Bài 8 - Điền trợ từ (Mục 3)",
+    "title": "Điền trợ từ đoạn văn Bài 8 (3.①②③)",
+    "question": "① 私は3月に日本（ ① ）来ました。今、新宿（ ② ）住んでいます。ルームメイト（ ③ ）2人（ ④ ）住んでいます。日本人の友達が1人（ ⑤ ）います。\n② 私は姉（ ⑥ ）弟（ ⑦ ）います。姉は高校（ ⑧ ）音楽（ ⑨ ）教えています。\n③ アンナさんは料理（ ⑩ ）上手です。アンナさん（ ⑪ ）きれいなお皿（ ⑫ ）あげたいです。",
+    "options": [
+      "① へ（に） ・ ② に ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ が ・ ⑪ に ・ ⑫ を",
+      "① で ・ ② で ・ ③ に ・ ④ と ・ ⑤ が ・ ⑥ と ・ ⑦ を ・ ⑧ に ・ ⑨ が ・ ⑩ を ・ ⑪ を ・ ⑫ が",
+      "① へ ・ ② で ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ や ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ は ・ ⑪ に ・ ⑫ を",
+      "① に ・ ② に ・ ③ で ・ ④ と ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ に ・ ⑨ を ・ ⑩ が ・ ⑪ へ ・ ⑫ を"
+    ],
+    "correct_answer": "① へ（に） ・ ② に ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ が ・ ⑪ に ・ ⑫ を",
+    "explanation": "Lưu ý: 新宿に住んでいます (nơi ở dùng に), ルームメイトと2人で, 友達が1人います (lượng từ không có trợ từ đằng sau), 料理が上手です, アンナさんに〜をあげたいです.",
+    "full_sentence_jp": "私は3月に日本へ来ました。今、新宿に住んでいます。ルームメイトと2人で住んでいます。私の姉は高校で音楽を教えています。アンナさんは料理が上手です。アンナさんにきれいなお皿をあげたいです。"
+  },
+  {
     "id": "g08_s5_2",
     "lesson": 8,
     "section": "Bài 8 - Cho / Nhận / Dạy / Gửi / Mượn (Mục 5)",
@@ -2377,54 +3593,6 @@
     "explanation": "Vì quên ví nên nhân vật 「私」 mượn tờ 1000 yên từ bạn → 「友達にお金を借りました」.",
     "full_sentence_jp": "今日、財布を忘れました。私は友達にお金を借りました。",
     "image": "g08_s5_8.jpg"
-  },
-  {
-    "id": "g08_s3_1",
-    "lesson": 8,
-    "section": "Bài 8 - Chia dạng từ trong đoạn văn (Mục 1)",
-    "title": "Chia đúng dạng trong bài giới thiệu (1.①②③)",
-    "question": "① 横浜に（住みます→ ①）。ルームメイトは（おもしろいです→ ②）、料理が上手です。銀行で（働きます→ ③）。\n② 猫は（黒いです→ ④）、耳が小さいです。犬は（大きいです→ ⑤）、茶色い犬です。\n③ ナタポンさんは（まじめです→ ⑥）、親切です。ダニエルさんは（上手です→ ⑦）、おもしろいです。ワンさんは頭が（いいです→ ⑧）、優しい人です。",
-    "options": [
-      "住んでいます ・ おもしろくて ・ 働いています ・ 黒くて ・ 大きくて ・ まじめで ・ 上手で ・ よくて",
-      "住みます ・ おもしろいで ・ 働きます ・ 黒いで ・ 大きいで ・ まじめな ・ 上手な ・ いいて",
-      "住んでいます ・ おもしろくて ・ 働きます ・ 黒くて ・ 大きくて ・ まじめな ・ 上手くて ・ いくて",
-      "住みました ・ おもしろくて ・ 働いています ・ 黒かった ・ 大きくて ・ まじめで ・ 上手で ・ よくて"
-    ],
-    "correct_answer": "住んでいます ・ おもしろくて ・ 働いています ・ 黒くて ・ 大きくて ・ まじめで ・ 上手で ・ よくて",
-    "explanation": "Trạng thái sống/làm việc dùng 〜ています; nối tính từ い dùng 〜くて (いい→よくて); nối tính từ な dùng 〜で.",
-    "full_sentence_jp": "横浜に住んでいます。おもしろくて料理が上手です。銀行で働いています。まじめで親切です。頭がよくて優しい人です。"
-  },
-  {
-    "id": "g08_s3_2",
-    "lesson": 8,
-    "section": "Bài 8 - Đặt câu hỏi hội thoại (Mục 2)",
-    "title": "Hoàn thành câu hỏi hội thoại 2.①–⑤",
-    "question": "Chọn bộ câu hỏi đúng ứng với các câu trả lời:\n① B：上野に住んでいます。\n② B：1人で住んでいます。\n③ B：優しくて、まじめな人です。\n④ B：あの人です。\n⑤ A：このかばんをもらいました。",
-    "options": [
-      "① どこに住んでいますか ・ ② 誰と住んでいますか ・ ③ どんな人ですか ・ ④ どこにいますか（どの人ですか） ・ ⑤ 何をもらいましたか",
-      "① どこにありますか ・ ② どこで住んでいますか ・ ③ どうでしたか ・ ④ 誰ですか ・ ⑤ 誰にもらいましたか",
-      "① どこへ住んでいますか ・ ② 1人で住んでいますか ・ ③ 何人ですか ・ ④ どこですか ・ ⑤ どれをもらいましたか",
-      "① 何に住んでいますか ・ ② 誰に住んでいますか ・ ③ どんな人でしたか ・ ④ どこにいますか ・ ⑤ いつもらいましたか"
-    ],
-    "correct_answer": "① どこに住んでいますか ・ ② 誰と住んでいますか ・ ③ どんな人ですか ・ ④ どこにいますか（どの人ですか） ・ ⑤ 何をもらいましたか",
-    "explanation": "① 上野に→どこに, ② 1人で→誰と, ③ 優しくてまじめな人→どんな人ですか, ④ 木村さんはどこにいますか, ⑤ かばん→何をもらいましたか.",
-    "full_sentence_jp": "ダニエルさんはどこに住んでいますか。西川さんは誰と住んでいますか。佐藤さんはどんな人ですか。木村さんはどこにいますか。何をもらいましたか。"
-  },
-  {
-    "id": "g08_s3_3",
-    "lesson": 8,
-    "section": "Bài 8 - Điền trợ từ (Mục 3)",
-    "title": "Điền trợ từ đoạn văn Bài 8 (3.①②③)",
-    "question": "① 私は3月に日本（ ① ）来ました。今、新宿（ ② ）住んでいます。ルームメイト（ ③ ）2人（ ④ ）住んでいます。日本人の友達が1人（ ⑤ ）います。\n② 私は姉（ ⑥ ）弟（ ⑦ ）います。姉は高校（ ⑧ ）音楽（ ⑨ ）教えています。\n③ アンナさんは料理（ ⑩ ）上手です。アンナさん（ ⑪ ）きれいなお皿（ ⑫ ）あげたいです。",
-    "options": [
-      "① へ（に） ・ ② に ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ が ・ ⑪ に ・ ⑫ を",
-      "① で ・ ② で ・ ③ に ・ ④ と ・ ⑤ が ・ ⑥ と ・ ⑦ を ・ ⑧ に ・ ⑨ が ・ ⑩ を ・ ⑪ を ・ ⑫ が",
-      "① へ ・ ② で ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ や ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ は ・ ⑪ に ・ ⑫ を",
-      "① に ・ ② に ・ ③ で ・ ④ と ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ に ・ ⑨ を ・ ⑩ が ・ ⑪ へ ・ ⑫ を"
-    ],
-    "correct_answer": "① へ（に） ・ ② に ・ ③ と ・ ④ で ・ ⑤ × ・ ⑥ と ・ ⑦ が ・ ⑧ で ・ ⑨ を ・ ⑩ が ・ ⑪ に ・ ⑫ を",
-    "explanation": "Lưu ý: 新宿に住んでいます (nơi ở dùng に), ルームメイトと2人で, 友達が1人います (lượng từ không có trợ từ đằng sau), 料理が上手です, アンナさんに〜をあげたいです.",
-    "full_sentence_jp": "私は3月に日本へ来ました。今、新宿に住んでいます。ルームメイトと2人で住んでいます。私の姉は高校で音楽を教えています。アンナさんは料理が上手です。アンナさんにきれいなお皿をあげたいです。"
   },
   {
     "id": "g09_pc_01",
@@ -3615,6 +4783,22 @@
     "full_sentence_jp": "国で新聞を読みましたが、日本では新聞を読みません。初め、日本語の勉強は難しかったですが、今、おもしろいです。"
   },
   {
+    "id": "g11_s2_10",
+    "lesson": 11,
+    "section": "Bài 11 - Đổi mẫu câu sang thể thông thường (Mục 10)",
+    "title": "Chuyển các mẫu câu (〜ませんか / 〜たい / 〜ています / 〜てください / 〜てもいい)",
+    "question": "Chuyển sang thể thông thường:\n① 日曜日、一緒にDVDを見ませんか\n② 夏休み、旅行に行きたいです\n④ まだスキーツアーに申し込んでいません\n⑥ 窓を開けてもいいですか",
+    "options": [
+      "① 日曜日、一緒にDVDを見ない？\n② 夏休み、旅行に行きたい。\n④ まだスキーツアーに申し込んでいない。\n⑥ 窓を開けてもいい？",
+      "① 日曜日、一緒にDVDを見ませんか？\n② 夏休み、旅行に行きたいだ。\n④ まだスキーツアーに申し込まない。\n⑥ 窓を開けてもいいか？",
+      "① 日曜日、一緒にDVDを見る？\n② 夏休み、旅行に行く。\n④ まだスキーツアーに申し込んでなかった。\n⑥ 窓を開けて？",
+      "① 日曜日、一緒にDVDを見なかった？\n② 夏休み、旅行に行きたかった。\n④ まだスキーツアーに申し込まないで。\n⑥ 窓を開けよう？"
+    ],
+    "correct_answer": "① 日曜日、一緒にDVDを見ない？\n② 夏休み、旅行に行きたい。\n④ まだスキーツアーに申し込んでいない。\n⑥ 窓を開けてもいい？",
+    "explanation": "Quy tắc rút gọn về thể ngắn: 〜ませんか→〜ない？, 〜たいです→〜たい, 〜ていません→〜ていない, 〜てもいいですか→〜てもいい？. (Còn ③ こっちに座って / ⑦ 大きい声で話さないで / ⑧ 写真を撮ることができる).",
+    "full_sentence_jp": "日曜日、一緒にDVDを見ない？夏休み、旅行に行きたい。まだスキーツアーに申し込んでいない。窓を開けてもいい？"
+  },
+  {
     "id": "g11_s2_2",
     "lesson": 11,
     "section": "Bài 11 - Chia thể た タ形 (Mục 2)",
@@ -3781,22 +4965,6 @@
     "image": "g11_s9_5.jpg"
   },
   {
-    "id": "g11_s2_10",
-    "lesson": 11,
-    "section": "Bài 11 - Đổi mẫu câu sang thể thông thường (Mục 10)",
-    "title": "Chuyển các mẫu câu (〜ませんか / 〜たい / 〜ています / 〜てください / 〜てもいい)",
-    "question": "Chuyển sang thể thông thường:\n① 日曜日、一緒にDVDを見ませんか\n② 夏休み、旅行に行きたいです\n④ まだスキーツアーに申し込んでいません\n⑥ 窓を開けてもいいですか",
-    "options": [
-      "① 日曜日、一緒にDVDを見ない？\n② 夏休み、旅行に行きたい。\n④ まだスキーツアーに申し込んでいない。\n⑥ 窓を開けてもいい？",
-      "① 日曜日、一緒にDVDを見ませんか？\n② 夏休み、旅行に行きたいだ。\n④ まだスキーツアーに申し込まない。\n⑥ 窓を開けてもいいか？",
-      "① 日曜日、一緒にDVDを見る？\n② 夏休み、旅行に行く。\n④ まだスキーツアーに申し込んでなかった。\n⑥ 窓を開けて？",
-      "① 日曜日、一緒にDVDを見なかった？\n② 夏休み、旅行に行きたかった。\n④ まだスキーツアーに申し込まないで。\n⑥ 窓を開けよう？"
-    ],
-    "correct_answer": "① 日曜日、一緒にDVDを見ない？\n② 夏休み、旅行に行きたい。\n④ まだスキーツアーに申し込んでいない。\n⑥ 窓を開けてもいい？",
-    "explanation": "Quy tắc rút gọn về thể ngắn: 〜ませんか→〜ない？, 〜たいです→〜たい, 〜ていません→〜ていない, 〜てもいいですか→〜てもいい？. (Còn ③ こっちに座って / ⑦ 大きい声で話さないで / ⑧ 写真を撮ることができる).",
-    "full_sentence_jp": "日曜日、一緒にDVDを見ない？夏休み、旅行に行きたい。まだスキーツアーに申し込んでいない。窓を開けてもいい？"
-  },
-  {
     "id": "g11_s3_1_1",
     "lesson": 11,
     "section": "Bài 11 - Chia dạng từ trong đoạn văn (Mục 1)",
@@ -3860,5 +5028,1189 @@
     "correct_answer": "① の ・ ② を ・ ③ の ・ ④ に ・ ⑤ を ・ ⑥ に（から） ・ ⑦ に ・ ⑧ は ・ ⑨ が ・ ⑩ は",
     "explanation": "Điểm ngữ pháp quan trọng: 「日本の生活に慣れる」(quen với cuộc sống dùng に), 「高校を卒業する」(tốt nghiệp trường nào dùng を), 「大学に入学する」(nhập học trường nào dùng に), 「〜は〜が、〜は」(đối chiếu).",
     "full_sentence_jp": "いつ日本語の勉強を始めましたか。大学生のとき、始めました。もう日本の生活に慣れましたか。高校を卒業したとき、先生に辞書をもらいました。大学に入学するとき、新しい時計を買いました。紅茶はよく飲みますが、コーヒーはあまり飲みません。"
+  },
+  {
+    "id": "g12_ap_01",
+    "lesson": 12,
+    "section": "Ứng dụng & điền từ",
+    "title": "Hoàn thành hội thoại ở trường & bệnh viện (trang 76)",
+    "question": "A：薬を飲みましたか。\nB：はい。今朝、学校へ（来ます→［ ① ］）、飲みました。\nA：じゃ、早く家へ帰って、ゆっくり（休みます→［ ② ］）よ。",
+    "options": [
+      "① 来てから / ② 休んだほうがいいです",
+      "① 来たから / ② 休まないほうがいいです",
+      "① 来る前に / ② 休んだほうがいいです",
+      "① 来てから / ② 休んでほうがいいです"
+    ],
+    "correct_answer": "① 来てから / ② 休んだほうがいいです",
+    "explanation": "Sau khi đến trường thì uống thuốc (来てから); khuyên nên nghỉ ngơi thong thả (休んだほうがいいです).",
+    "full_sentence_jp": "はい。今朝、学校へ来てから、飲みました。じゃ、早く家へ帰って、ゆっくり休んだほうがいいですよ。"
+  },
+  {
+    "id": "g12_ap_02",
+    "lesson": 12,
+    "section": "Ứng dụng & điền từ",
+    "title": "Điền trợ từ trong hội thoại hỏi thăm sức khỏe (trang 77)",
+    "question": "A：どうしたんですか。\nB：のど（①）痛いんです。\nA：大丈夫ですか。風邪（②）ひいたときは野菜をたくさん食べたほうがいいですよ。野菜は体（③）いいですから。",
+    "options": [
+      "①が ②を ③に",
+      "①を ②が ③に",
+      "①が ②が ③で",
+      "①は ②を ③が"
+    ],
+    "correct_answer": "①が ②を ③に",
+    "explanation": "のどが痛い (đau họng), 風邪をひく (bị cảm), 体にいい (tốt cho cơ thể).",
+    "full_sentence_jp": "のどが痛いんです。風邪をひいたときは野菜をたくさん食べたほうがいいですよ。野菜は体にいいですから。"
+  },
+  {
+    "id": "g12_dr_01",
+    "lesson": 12,
+    "section": "Luyện mẫu câu",
+    "title": "Lời khuyên với Vた／Vないほうがいい (trang 74)",
+    "question": "歯が痛いとき、固いものを［ 　 ］ほうがいいです。",
+    "options": [
+      "食べない",
+      "食べた",
+      "食べます",
+      "食べて"
+    ],
+    "correct_answer": "食べない",
+    "explanation": "Khi đau răng thì KHÔNG nên ăn đồ cứng → 「食べないほうがいいです」.",
+    "full_sentence_jp": "歯が痛いとき、固いものを食べないほうがいいです。"
+  },
+  {
+    "id": "g12_dr_02",
+    "lesson": 12,
+    "section": "Luyện mẫu câu",
+    "title": "Lời khuyên khi bị bỏng (trang 74)",
+    "question": "A：どうしたんですか。\nB：やけどをしたんです。\nA：薬を［ 　 ］よ。",
+    "options": [
+      "塗ったほうがいいです",
+      "塗らないほうがいいです",
+      "塗る前にいいです",
+      "塗ってからいいです"
+    ],
+    "correct_answer": "塗ったほうがいいです",
+    "explanation": "Bị bỏng (やけど) thì nên bôi thuốc: 「塗った（ぬった）ほうがいいです」.",
+    "full_sentence_jp": "A：薬を塗ったほうがいいですよ。"
+  },
+  {
+    "id": "g12_dr_03",
+    "lesson": 12,
+    "section": "Luyện mẫu câu",
+    "title": "Chuyển câu sang 〜前に (trang 75)",
+    "question": "（走ります→［ 　 ］）、準備運動します。",
+    "options": [
+      "走る前に",
+      "走った前に",
+      "走るのまえに",
+      "走って前に"
+    ],
+    "correct_answer": "走る前に",
+    "explanation": "Thể từ điển của 走ります là 走る → 「走る前に」(trước khi chạy).",
+    "full_sentence_jp": "走る前に、準備運動します。"
+  },
+  {
+    "id": "g12_dr_04",
+    "lesson": 12,
+    "section": "Luyện mẫu câu",
+    "title": "Danh từ & thời gian với 前に (trang 75)",
+    "question": "（2日です→［ 　 ］）、やけどをしました。",
+    "options": [
+      "2日前に",
+      "2日の前に",
+      "2日た前に",
+      "2日て前に"
+    ],
+    "correct_answer": "2日前に",
+    "explanation": "Khoảng thời gian (2日、3時間、1年) + 「前に」 KHÔNG có 「の」.",
+    "full_sentence_jp": "2日前に、やけどをしました。"
+  },
+  {
+    "id": "g12_pc_01",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Vる + 前に (trước khi làm gì)",
+    "question": "ご飯を食べる［ 　 ］前に、手を洗います。",
+    "options": [
+      "× (không cần の)",
+      "の",
+      "に",
+      "を"
+    ],
+    "correct_answer": "× (không cần の)",
+    "explanation": "Trước 「前に」, động từ ở thể từ điển (Vる) nối **trực tiếp**, KHÔNG thêm 「の」.",
+    "full_sentence_jp": "ご飯を食べる前に、手を洗います。"
+  },
+  {
+    "id": "g12_pc_02",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Nの + 前に và số lượng thời gian + 前に",
+    "question": "食事［ ① ］30分［ ② ］前に、薬を飲んでください。",
+    "options": [
+      "① の / ② ×",
+      "① を / ② の",
+      "① の / ② の",
+      "① × / ② ×"
+    ],
+    "correct_answer": "① の / ② ×",
+    "explanation": "Danh từ + 「の前に」 (食事の前に); nhưng **khoảng thời gian** (30分) đứng trực tiếp trước 「前に」 không có 「の」.",
+    "full_sentence_jp": "食事の30分前に、薬を飲んでください。"
+  },
+  {
+    "id": "g12_pc_03",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Tốt/không tốt cho cơ thể (体にいい／よくない)",
+    "question": "体［ 　 ］よくないですから、たばこを吸わないほうがいいです。",
+    "options": [
+      "に",
+      "が",
+      "を",
+      "で"
+    ],
+    "correct_answer": "に",
+    "explanation": "Mẫu câu: 「体（からだ）にいい／よくない」(tốt/không tốt cho cơ thể) dùng trợ từ 「に」.",
+    "full_sentence_jp": "体によくないので、たばこを吸わないほうがいいです。"
+  },
+  {
+    "id": "g12_pc_04",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Bị cảm (風邪をひきます)",
+    "question": "先週、風邪［ 　 ］ひきました。",
+    "options": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "correct_answer": "を",
+    "explanation": "Cụm từ cố định: 「風邪（かぜ）をひきます」(bị cảm cúm) dùng trợ từ 「を」.",
+    "full_sentence_jp": "先週、風邪をひきました。"
+  },
+  {
+    "id": "g12_pc_05",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Giải thích lý do với 〜んです (Danh từ)",
+    "question": "A：どうしたんですか。\nB：［ 　 ］んです。",
+    "options": [
+      "風邪な",
+      "風邪",
+      "風邪だ",
+      "風邪の"
+    ],
+    "correct_answer": "風邪な",
+    "explanation": "Với Danh từ hoặc Tính từ な trước 「んです」, phải thêm 「な」: **風邪なんです**.",
+    "full_sentence_jp": "A：どうしたんですか。B：風邪なんです。"
+  },
+  {
+    "id": "g12_pc_06",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Giải thích tình huống quá khứ với 〜んです",
+    "question": "A：昨日、アルバイトに来ませんでしたね。どうしたんですか。\nB：熱が［ 　 ］んです。",
+    "options": [
+      "あった",
+      "ある",
+      "あります",
+      "あって"
+    ],
+    "correct_answer": "あった",
+    "explanation": "Hỏi về sự việc hôm qua (昨日、来ませんでした) nên lý do cũng chia quá khứ thể thường: 「熱があったんです」.",
+    "full_sentence_jp": "A：昨日、アルバイトに来ませんでしたね。どうしたんですか。B：熱があったんです。"
+  },
+  {
+    "id": "g12_pc_07",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Lời khuyên khẳng định (Vたほうがいいです)",
+    "question": "できるだけ［ 　 ］ほうがいいですよ。",
+    "options": [
+      "運動した",
+      "運動して",
+      "運動する",
+      "運動しないの"
+    ],
+    "correct_answer": "運動した",
+    "explanation": "Khuyên nên làm gì dùng **Vた** + 「ほうがいいです」 (không dùng Vて).",
+    "full_sentence_jp": "できるだけ運動したほうがいいですよ。"
+  },
+  {
+    "id": "g12_pc_08",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Lời khuyên phủ định (Vないほうがいいです)",
+    "question": "体の調子がよくないとき、［ 　 ］ほうがいいですよ。",
+    "options": [
+      "出かけない",
+      "出かけた",
+      "出かけなくて",
+      "出かけるない"
+    ],
+    "correct_answer": "出かけない",
+    "explanation": "Khuyên KHÔNG nên làm gì dùng **Vない** + 「ほうがいいです」 (không nên ra ngoài khi trong người không khỏe).",
+    "full_sentence_jp": "体の調子がよくないとき、出かけないほうがいいですよ。"
+  },
+  {
+    "id": "g12_pc_09",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Vる前に (luôn là thể từ điển)",
+    "question": "［ 　 ］前に、シャワーを浴びます。",
+    "options": [
+      "寝る",
+      "寝た",
+      "寝て",
+      "寝ない"
+    ],
+    "correct_answer": "寝る",
+    "explanation": "「〜前に」 luôn đi với động từ **thể từ điển (Vる)** bất kể thì của câu: 寝る前に.",
+    "full_sentence_jp": "寝る前に、シャワーを浴びます。"
+  },
+  {
+    "id": "g12_pc_10",
+    "lesson": 12,
+    "section": "ポイントチェック",
+    "title": "Thứ tự hành động (Vてから)",
+    "question": "受付で名前を［ 　 ］から、保険証を出します。",
+    "options": [
+      "書いて",
+      "書いた",
+      "書く",
+      "書きます"
+    ],
+    "correct_answer": "書いて",
+    "explanation": "「〜てから」(sau khi làm xong việc 1 mới làm việc 2): dùng **Vて** + 「から」.",
+    "full_sentence_jp": "受付で名前を書いてから、保険証を出します。"
+  },
+  {
+    "id": "g13_ap_01",
+    "lesson": 13,
+    "section": "Ứng dụng & điền từ",
+    "title": "Sắp xếp câu có mệnh đề định ngữ (trang 82)",
+    "question": "Sắp xếp: 【探しています／今度／私は／旅行に／ところを／行く】",
+    "options": [
+      "私は今度旅行に行くところを探しています。",
+      "私は行くところを旅行に今度探しています。",
+      "今度私は探しています旅行に行くところを。",
+      "私は旅行に行く探していますところを今度。"
+    ],
+    "correct_answer": "私は今度旅行に行くところを探しています。",
+    "explanation": "Cụm định ngữ 「今度旅行に行くところ」 (nơi sẽ đi du lịch sắp tới) làm tân ngữ cho 「探しています」.",
+    "full_sentence_jp": "私は今度旅行に行くところを探しています。"
+  },
+  {
+    "id": "g13_ap_02",
+    "lesson": 13,
+    "section": "Ứng dụng & điền từ",
+    "title": "Điền trợ từ trong bài tập tổng hợp (trang 83)",
+    "question": "お菓子の材料（①）売っている店（②）知っていますか。",
+    "options": [
+      "①を ②を",
+      "①が ②を",
+      "①を ②が",
+      "①に ②を"
+    ],
+    "correct_answer": "①を ②を",
+    "explanation": "「材料を売っている」 (bán nguyên liệu) và 「店を知っていますか」 (biết cửa hàng).",
+    "full_sentence_jp": "お菓子の材料を売っている店を知っていますか。"
+  },
+  {
+    "id": "g13_dr_01",
+    "lesson": 13,
+    "section": "Luyện mẫu câu",
+    "title": "Kinh nghiệm cưỡi voi (trang 80)",
+    "question": "私は象に［ 　 ］ことがあります。",
+    "options": [
+      "乗った",
+      "入った",
+      "読んだ",
+      "食べた"
+    ],
+    "correct_answer": "乗った",
+    "explanation": "Cưỡi voi (象に乗る) → thể た: 「乗ったことがあります」.",
+    "full_sentence_jp": "私は象に乗ったことがあります。"
+  },
+  {
+    "id": "g13_dr_02",
+    "lesson": 13,
+    "section": "Luyện mẫu câu",
+    "title": "Chuyển sang mệnh đề định ngữ (trang 81)",
+    "question": "これは（恋人にもらいました→［ 　 ］）ネックレスです。",
+    "options": [
+      "恋人にもらった",
+      "恋人にもらう",
+      "恋人にもらいます",
+      "恋人にもらって"
+    ],
+    "correct_answer": "恋人にもらった",
+    "explanation": "「もらいました」 chuyển về thể thường quá khứ là 「もらった」.",
+    "full_sentence_jp": "これは恋人にもらったネックレスです。"
+  },
+  {
+    "id": "g13_dr_03",
+    "lesson": 13,
+    "section": "Luyện mẫu câu",
+    "title": "Phủ định trong mệnh đề định ngữ (trang 81)",
+    "question": "まだ（お金を払っていません→［ 　 ］）人は明日払ってください。",
+    "options": [
+      "お金を払っていない",
+      "お金を払わない",
+      "お金を払っていません",
+      "お金を払った"
+    ],
+    "correct_answer": "お金を払っていない",
+    "explanation": "Thể thường của 「払っていません」 là 「払っていない」.",
+    "full_sentence_jp": "まだお金を払っていない人は明日払ってください。"
+  },
+  {
+    "id": "g13_pc_01",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Kinh nghiệm (Vたことがあります)",
+    "question": "A：富士山［ ① ］登ったこと［ ② ］ありますか。\nB：はい、何回［ ③ ］登ったことがあります。\nC：私は1回［ ④ ］ありません。",
+    "options": [
+      "① に / ② が / ③ も / ④ も",
+      "① を / ② が / ③ × / ④ も",
+      "① に / ② を / ③ も / ④ ×",
+      "① を / ② を / ③ も / ④ も"
+    ],
+    "correct_answer": "① に / ② が / ③ も / ④ も",
+    "explanation": "「富士山に登る」 dùng 「に」; mẫu kinh nghiệm 「Vたことがある」; 「何回も」(nhiều lần), 「1回もありません」(chưa từng 1 lần nào).",
+    "full_sentence_jp": "A：富士山に登ったことがありますか。B：はい、何回も登ったことがあります。C：私は1回もありません。"
+  },
+  {
+    "id": "g13_pc_02",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Tân ngữ của 知っています",
+    "question": "紅葉がきれいなところ［ 　 ］知っていますか。",
+    "options": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "correct_answer": "を",
+    "explanation": "Động từ 「知っています」(biết) đi với trợ từ 「を」.",
+    "full_sentence_jp": "紅葉がきれいなところを知っていますか。"
+  },
+  {
+    "id": "g13_pc_03",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Mệnh đề định ngữ (không có の trước N)",
+    "question": "これは水の中で使うことができる［ 　 ］カメラです。",
+    "options": [
+      "× (nối trực tiếp)",
+      "の",
+      "な",
+      "を"
+    ],
+    "correct_answer": "× (nối trực tiếp)",
+    "explanation": "Mệnh đề động từ thể thường đứng trực tiếp trước danh từ 「カメラ」, không thêm 「の」.",
+    "full_sentence_jp": "これは水の中で使うことができるカメラです。"
+  },
+  {
+    "id": "g13_pc_04",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Chủ ngữ trong mệnh đề định ngữ (が)",
+    "question": "これは若い人［ 　 ］よく読む雑誌です。",
+    "options": [
+      "が",
+      "を",
+      "は",
+      "に"
+    ],
+    "correct_answer": "が",
+    "explanation": "Chủ ngữ của mệnh đề phụ bổ nghĩa danh từ dùng 「が」 (KHÔNG dùng は).",
+    "full_sentence_jp": "これは若い人がよく読む雑誌です。"
+  },
+  {
+    "id": "g13_pc_05",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Cụm danh từ làm chủ đề (〜は)",
+    "question": "新鮮な野菜を買うことができる店［ 　 ］どこですか。",
+    "options": [
+      "は",
+      "を",
+      "が",
+      "に"
+    ],
+    "correct_answer": "は",
+    "explanation": "Cả cụm 「新鮮な野菜を買うことができる店」 là chủ đề chính của câu → theo sau bằng 「は」.",
+    "full_sentence_jp": "新鮮な野菜を買うことができる店はどこですか。"
+  },
+  {
+    "id": "g13_pc_06",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Cấu trúc kinh nghiệm Vたことがあります",
+    "question": "私は1回、北海道へ［ 　 ］ことがあります。",
+    "options": [
+      "行った",
+      "行く",
+      "行って",
+      "行きます"
+    ],
+    "correct_answer": "行った",
+    "explanation": "Mẫu câu nói về kinh nghiệm đã từng trải qua dùng **Vた** + 「ことがあります」.",
+    "full_sentence_jp": "私は1回、北海道へ行ったことがあります。"
+  },
+  {
+    "id": "g13_pc_07",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Phân biệt kinh nghiệm (Vたことがある) và quá khứ đơn (Vました)",
+    "question": "A：日本のお祭りを［ ① ］か。\nB：はい、先月、浅草でお祭りを［ ② ］。",
+    "options": [
+      "① 見たことがあります / ② 見ました",
+      "① 見ます / ② 見たことがあります",
+      "① 見ます / ② 見ました",
+      "① 見たことがあります / ② 見たことがあります"
+    ],
+    "correct_answer": "① 見たことがあります / ② 見ました",
+    "explanation": "Hỏi về kinh nghiệm nói chung → 「見たことがありますか」; trả lời kèm mốc thời gian cụ thể 「先月」(tháng trước) → quá khứ đơn 「見ました」.",
+    "full_sentence_jp": "A：日本のお祭りを見たことがありますか。B：はい、先月、浅草でお祭りを見ました。"
+  },
+  {
+    "id": "g13_pc_08",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Phủ định của 知っています là 知りません",
+    "question": "A：ダニエルさん、この近くでいいホテルを［ ① ］か。\nB：いいえ、［ ② ］。",
+    "options": [
+      "① 知っています / ② 知りません",
+      "① 知ります / ② 知っていません",
+      "① 知っています / ② 知っていません",
+      "① 知ります / ② 知りません"
+    ],
+    "correct_answer": "① 知っています / ② 知りません",
+    "explanation": "Khẳng định nói 「知っています」, nhưng phủ định BẮT BUỘC là **知りません** (không nói 知っていません).",
+    "full_sentence_jp": "A：この近くでいいホテルを知っていますか。B：いいえ、知りません。"
+  },
+  {
+    "id": "g13_pc_09",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Tên gọi bổ nghĩa danh từ (という)",
+    "question": "田中愛［ 　 ］歌手は歌もダンスもとても上手ですよ。",
+    "options": [
+      "という",
+      "の",
+      "は",
+      "な"
+    ],
+    "correct_answer": "という",
+    "explanation": "Dùng 「[tên riêng] + という + [danh từ]」 để giải thích \"ca sĩ tên là Ai Tanaka\".",
+    "full_sentence_jp": "田中愛という歌手は歌もダンスもとても上手ですよ。"
+  },
+  {
+    "id": "g13_pc_10",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Thể thường trong mệnh đề định ngữ (泊まる)",
+    "question": "今度［ 　 ］ホテルを探しています。",
+    "options": [
+      "泊まる",
+      "泊まります",
+      "泊まって",
+      "泊まった"
+    ],
+    "correct_answer": "泊まる",
+    "explanation": "Trước danh từ 「ホテル」, động từ chia về **thể thường** (chưa ở → 「泊まるホテル」).",
+    "full_sentence_jp": "今度泊まるホテルを探しています。"
+  },
+  {
+    "id": "g13_pc_11",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Thể quá khứ thường bổ nghĩa danh từ (撮った)",
+    "question": "これは3年前に、京都で［ 　 ］写真です。",
+    "options": [
+      "撮った",
+      "撮る",
+      "撮ります",
+      "撮って"
+    ],
+    "correct_answer": "撮った",
+    "explanation": "Việc chụp ảnh đã xảy ra cách đây 3 năm → thể thường quá khứ 「撮った写真」.",
+    "full_sentence_jp": "これは3年前に、京都で撮った写真です。"
+  },
+  {
+    "id": "g13_pc_12",
+    "lesson": 13,
+    "section": "ポイントチェック",
+    "title": "Trạng thái mặc đồ đang diễn ra (はいている)",
+    "question": "メアリーさんはあの赤いスカートを［ 　 ］人です。",
+    "options": [
+      "はいている",
+      "はく",
+      "はきました",
+      "はいて"
+    ],
+    "correct_answer": "はいている",
+    "explanation": "Miêu tả đặc điểm trang phục đang mặc trên người để nhận diện → 「〜ている人」 (スカートをはいている人).",
+    "full_sentence_jp": "メアリーさんはあの赤いスカートをはいている人です。"
+  },
+  {
+    "id": "g14_ap_01",
+    "lesson": 14,
+    "section": "Ứng dụng & điền từ",
+    "title": "Quy tắc ký túc xá (trang 89)",
+    "question": "駅の前に自転車を［ ① ］。駐輪場に置いてください。\nお酒を飲んだとき、車を［ ② ］。",
+    "options": [
+      "① 置いてはいけません / ② 運転してはいけません",
+      "① 置かなくてもいいです / ② 運転しなければなりません",
+      "① 置いてもいいです / ② 運転してはいけません",
+      "① 置かなければなりません / ② 運転しなくてもいいです"
+    ],
+    "correct_answer": "① 置いてはいけません / ② 運転してはいけません",
+    "explanation": "Cả hai đều là điều cấm: không được để xe trước nhà ga và không được lái xe khi đã uống rượu.",
+    "full_sentence_jp": "駅の前に自転車を置いてはいけません。お酒を飲んだとき、車を運転してはいけません。"
+  },
+  {
+    "id": "g14_ap_02",
+    "lesson": 14,
+    "section": "Ứng dụng & điền từ",
+    "title": "Đoạn văn quy tắc ký túc xá (trang 89)",
+    "question": "夜、他の人に迷惑ですから、9時前に洗濯を［ ① ］。\n用事がある人は掃除に［ ② ］。",
+    "options": [
+      "① しなければなりません / ② 参加しなくてもいいです",
+      "① してはいけません / ② 参加しなければなりません",
+      "① しなくてもいいです / ② 参加してはいけません",
+      "① してもいいです / ② 参加しなくてもいいです"
+    ],
+    "correct_answer": "① しなければなりません / ② 参加しなくてもいいです",
+    "explanation": "Để không làm phiền người khác phải giặt trước 9 giờ; người có việc bận thì không cần tham gia dọn dẹp.",
+    "full_sentence_jp": "夜、他の人に迷惑ですから、9時前に洗濯をしなければなりません。用事がある人は掃除に参加しなくてもいいです。"
+  },
+  {
+    "id": "g14_dr_01",
+    "lesson": 14,
+    "section": "Luyện mẫu câu",
+    "title": "Mệnh đề と (trang 86)",
+    "question": "ここにコップを置きます・お茶が出ます → Nối bằng と:",
+    "options": [
+      "ここにコップを置くと、お茶が出ます。",
+      "ここにコップを置いてと、お茶が出ます。",
+      "ここにコップを置いたと、お茶が出ます。",
+      "ここにコップを置きますと、お茶が出ます。"
+    ],
+    "correct_answer": "ここにコップを置くと、お茶が出ます。",
+    "explanation": "Động từ thể từ điển 「置く」 + 「と」 diễn tả hoạt động tự động của máy.",
+    "full_sentence_jp": "ここにコップを置くと、お茶が出ます。"
+  },
+  {
+    "id": "g14_dr_02",
+    "lesson": 14,
+    "section": "Luyện mẫu câu",
+    "title": "Bắt buộc tuân thủ quy tắc (trang 87)",
+    "question": "電車を待つとき、ここに［ 　 ］。",
+    "options": [
+      "並ばなければなりません",
+      "並んでもいいです",
+      "並んではいけません",
+      "並ばなくてもいいです"
+    ],
+    "correct_answer": "並ばなければなりません",
+    "explanation": "Khi chờ tàu phải xếp hàng: 並びます → 並ばなければなりません.",
+    "full_sentence_jp": "電車を待つとき、ここに並ばなければなりません。"
+  },
+  {
+    "id": "g14_dr_03",
+    "lesson": 14,
+    "section": "Luyện mẫu câu",
+    "title": "Không bắt buộc (〜なくてもいいです) (trang 87)",
+    "question": "今日はこどもの日ですから、子どもは入場料を［ 　 ］。",
+    "options": [
+      "払わなくてもいいです",
+      "払わなければなりません",
+      "払ってはいけません",
+      "払ってもいいです"
+    ],
+    "correct_answer": "払わなくてもいいです",
+    "explanation": "Ngày trẻ em thì trẻ em KHÔNG cần trả vé vào cửa: 払いません → 払わなくてもいいです.",
+    "full_sentence_jp": "今日はこどもの日ですから、子どもは入場料を払わなくてもいいです。"
+  },
+  {
+    "id": "g14_dr_04",
+    "lesson": 14,
+    "section": "Luyện mẫu câu",
+    "title": "〜と思います với phủ định (trang 88)",
+    "question": "このゲームは（簡単じゃありません→［ 　 ］）と思います。",
+    "options": [
+      "簡単じゃない",
+      "簡単じゃありません",
+      "簡単だ",
+      "簡単な"
+    ],
+    "correct_answer": "簡単じゃない",
+    "explanation": "Thể thường của 「簡単じゃありません」 là 「簡単じゃない」 → 「簡単じゃないと思います」.",
+    "full_sentence_jp": "このゲームは簡単じゃないと思います。"
+  },
+  {
+    "id": "g14_pc_01",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Mệnh đề điều kiện tự nhiên với と (tự động từ ドアが開きます)",
+    "question": "このボタンを押すと、ドア［ 　 ］開きます。",
+    "options": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "correct_answer": "が",
+    "explanation": "「開きます（あきます）」 là tự động từ (cửa tự mở) nên đi với trợ từ 「が」.",
+    "full_sentence_jp": "このボタンを押すと、ドアが開きます。"
+  },
+  {
+    "id": "g14_pc_02",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Trích dẫn với 〜と言います",
+    "question": "「good night」は日本語で「おやすみなさい」［ 　 ］言います。",
+    "options": [
+      "と",
+      "を",
+      "が",
+      "に"
+    ],
+    "correct_answer": "と",
+    "explanation": "Động từ 「言います」(nói rằng) đi với trợ từ trích dẫn 「と」.",
+    "full_sentence_jp": "「good night」は日本語で「おやすみなさい」と言います。"
+  },
+  {
+    "id": "g14_pc_03",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "〜と思います với tính từ い",
+    "question": "このテレビ番組は［ 　 ］と思います。",
+    "options": [
+      "おもしろい",
+      "おもしろいだ",
+      "おもしろいな",
+      "おもしろいの"
+    ],
+    "correct_answer": "おもしろい",
+    "explanation": "Trước 「と思います」, tính từ い giữ nguyên (KHÔNG thêm だ): 「おもしろいと思います」.",
+    "full_sentence_jp": "このテレビ番組はおもしろいと思います。"
+  },
+  {
+    "id": "g14_pc_04",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "〜と思います với tính từ な",
+    "question": "ここから見る景色は［ 　 ］と思います。",
+    "options": [
+      "きれいだ",
+      "きれい",
+      "きれいな",
+      "きれいです"
+    ],
+    "correct_answer": "きれいだ",
+    "explanation": "「きれい」 là tính từ な → trước 「と思います」 BẮT BUỘC thêm **だ**: 「きれいだと思います」.",
+    "full_sentence_jp": "ここから見る景色はきれいだと思います。"
+  },
+  {
+    "id": "g14_pc_05",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "〜と思います với おしゃれ (tính từ な)",
+    "question": "最近の若い人のファッションは［ 　 ］と思います。",
+    "options": [
+      "おしゃれだ",
+      "おしゃれ",
+      "おしゃれな",
+      "おしゃれです"
+    ],
+    "correct_answer": "おしゃれだ",
+    "explanation": "「おしゃれ」 là tính từ な → trước 「と思います」 phải là **おしゃれだと思います**.",
+    "full_sentence_jp": "最近の若い人のファッションはおしゃれだと思います。"
+  },
+  {
+    "id": "g14_pc_06",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Cấu trúc điều kiện tất yếu Vる + と",
+    "question": "このレバーを［ 　 ］、水が出ます。",
+    "options": [
+      "回すと",
+      "回して",
+      "回したら",
+      "回した"
+    ],
+    "correct_answer": "回すと",
+    "explanation": "Diễn tả kết quả tự nhiên/máy móc luôn xảy ra khi bấm/xoay: **Vる + と** (回すと、水が出ます).",
+    "full_sentence_jp": "このレバーを回すと、水が出ます。"
+  },
+  {
+    "id": "g14_pc_07",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Cấm đoán (〜てはいけません)",
+    "question": "日本では20歳までたばこを［ 　 ］。",
+    "options": [
+      "吸ってはいけません",
+      "吸ってもいいです",
+      "吸わなければなりません",
+      "吸わなくてもいいです"
+    ],
+    "correct_answer": "吸ってはいけません",
+    "explanation": "Ở Nhật dưới 20 tuổi bị CẤM hút thuốc → dùng 「〜てはいけません」.",
+    "full_sentence_jp": "日本では20歳までたばこを吸ってはいけません。"
+  },
+  {
+    "id": "g14_pc_08",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Cấm làm phiền (〜てはいけません)",
+    "question": "迷惑ですから、夜、大きい声で［ 　 ］。",
+    "options": [
+      "話してはいけません",
+      "話さなければなりません",
+      "話してもいいです",
+      "話さなくてもいいです"
+    ],
+    "correct_answer": "話してはいけません",
+    "explanation": "Vì gây phiền nên ban đêm không được nói chuyện to tiếng → 「話してはいけません」.",
+    "full_sentence_jp": "迷惑ですから、夜、大きい声で話してはいけません。"
+  },
+  {
+    "id": "g14_pc_09",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Nghĩa vụ bắt buộc (〜なければなりません)",
+    "question": "日本では車に乗るときシートベルトを［ 　 ］。",
+    "options": [
+      "しなければなりません",
+      "してはいけません",
+      "しなくてもいいです",
+      "してもいいです"
+    ],
+    "correct_answer": "しなければなりません",
+    "explanation": "Đi ô tô ở Nhật BẮT BUỘC phải thắt dây an toàn → 「しなければなりません」.",
+    "full_sentence_jp": "日本では車に乗るときシートベルトをしなければなりません。"
+  },
+  {
+    "id": "g14_pc_10",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Không bắt buộc (〜なくてもいいです)",
+    "question": "ここでは靴を［ 　 ］。",
+    "options": [
+      "脱がなくてもいいです",
+      "脱がなければなりません",
+      "脱いではいけません",
+      "脱いでください"
+    ],
+    "correct_answer": "脱がなくてもいいです",
+    "explanation": "Trong tranh đánh dấu tròn ○ khi đi nguyên giày vào → không cần cởi giày: 「脱がなくてもいいです」.",
+    "full_sentence_jp": "ここでは靴を脱がなくてもいいです。"
+  },
+  {
+    "id": "g14_pc_11",
+    "lesson": 14,
+    "section": "ポイントチェック",
+    "title": "Đồng tình với ý kiến (私もそう思います)",
+    "question": "A：アルバイトはいい経験になりますから、いいと思います。パクさんは？\nB：［ 　 ］。",
+    "options": [
+      "私もそう思います",
+      "私も同じだと思います",
+      "私もそうします",
+      "私もそうですね"
+    ],
+    "correct_answer": "私もそう思います",
+    "explanation": "Biểu thị đồng ý với quan điểm/suy nghĩ của người khác dùng 「私もそう思います」(Tôi cũng nghĩ vậy).",
+    "full_sentence_jp": "B：私もそう思います。"
+  },
+  {
+    "id": "g15_ap_01",
+    "lesson": 15,
+    "section": "Ứng dụng & điền từ",
+    "title": "Hoàn thành hội thoại với たら/ても/そうです/と思います (trang 95)",
+    "question": "B：週末は台風が（来ます→［ ① ］）よ。\nA：台風が（来ます→［ ② ］）、お祭りがありますか。\nB：うーん、台風が（来ます→［ ③ ］）、たぶんお祭りは（ありません→［ ④ ］）。",
+    "options": [
+      "① 来るそうです / ② 来ても / ③ 来たら / ④ ないと思います",
+      "① 来たそうです / ② 来たら / ③ 来ても / ④ ありませんと思います",
+      "① 来るそうです / ② 来たら / ③ 来ても / ④ ないと思います",
+      "① 来ると思います / ② 来ても / ③ 来て / ④ ないそうです"
+    ],
+    "correct_answer": "① 来るそうです / ② 来ても / ③ 来たら / ④ ないと思います",
+    "explanation": "① nghe nói bão sẽ tới (来るそうです); ② dù bão tới thì lễ hội vẫn có không (来ても); ③ nếu bão tới thì (来たら); ④ chắc không có đâu (ないと思います).",
+    "full_sentence_jp": "週末は台風が来るそうですよ。台風が来ても、お祭りがありますか。うーん、台風が来たら、たぶんお祭りはないと思います。"
+  },
+  {
+    "id": "g15_ap_02",
+    "lesson": 15,
+    "section": "Ứng dụng & điền từ",
+    "title": "Điền trợ từ trong bài tập tổng hợp (trang 95)",
+    "question": "近く（①）新しいスーパー（②）できました。\n事故（③）人が亡くなったそうです。\n昨日の試合で日本はブラジル（④）負けました。",
+    "options": [
+      "①に ②が ③で ④に",
+      "①で ②を ③に ④を",
+      "①に ②を ③で ④に",
+      "①で ②が ③で ④と"
+    ],
+    "correct_answer": "①に ②が ③で ④に",
+    "explanation": "近くに〜ができました (có siêu thị mới ở gần), 事故で (vì tai nạn), ブラジルに負けました (thua Brazil).",
+    "full_sentence_jp": "近くに新しいスーパーができました。事故で人が亡くなったそうです。昨日の試合で日本はブラジルに負けました。"
+  },
+  {
+    "id": "g15_dr_01",
+    "lesson": 15,
+    "section": "Luyện mẫu câu",
+    "title": "Nghe nói (〜そうです) phủ định (trang 92)",
+    "question": "あの映画はあまり（おもしろくないです→［ 　 ］）。",
+    "options": [
+      "おもしろくないそうです",
+      "おもしろくないだそうです",
+      "おもしろくなかったそうです",
+      "おもしろいないそうです"
+    ],
+    "correct_answer": "おもしろくないそうです",
+    "explanation": "Tính từ い và thể phủ định 〜ない không thêm 「だ」 trước 「そうです」.",
+    "full_sentence_jp": "あの映画はあまりおもしろくないそうです。"
+  },
+  {
+    "id": "g15_dr_02",
+    "lesson": 15,
+    "section": "Luyện mẫu câu",
+    "title": "Nghe nói (〜そうです) quá khứ (trang 92)",
+    "question": "動物園のパンダが（死にました→［ 　 ］）。",
+    "options": [
+      "死んだそうです",
+      "死にたそうです",
+      "死ぬそうです",
+      "死んでそうです"
+    ],
+    "correct_answer": "死んだそうです",
+    "explanation": "「死にます」(nhóm 1 - ぬ) thể thường quá khứ là 「死んだ」 → 「死んだそうです」.",
+    "full_sentence_jp": "動物園のパンダが死んだそうです。"
+  },
+  {
+    "id": "g15_dr_03",
+    "lesson": 15,
+    "section": "Luyện mẫu câu",
+    "title": "たら vs ても (trang 93)",
+    "question": "薬を［ 　 ］、風邪が治りません。",
+    "options": [
+      "飲んでも",
+      "飲んだら",
+      "飲まなかったら",
+      "飲まなくても"
+    ],
+    "correct_answer": "飲んでも",
+    "explanation": "Kết quả ngược kỳ vọng (\"dù đã uống thuốc nhưng cảm vẫn chưa khỏi\") → **飲んでも**.",
+    "full_sentence_jp": "薬を飲んでも、風邪が治りません。"
+  },
+  {
+    "id": "g15_dr_04",
+    "lesson": 15,
+    "section": "Luyện mẫu câu",
+    "title": "たら vs ても với phủ định (trang 93)",
+    "question": "まだ時間がありますから、［ 　 ］、間に合いますよ。",
+    "options": [
+      "急がなくても",
+      "急いだら",
+      "急いでも",
+      "急がなかったら"
+    ],
+    "correct_answer": "急がなくても",
+    "explanation": "\"Vì vẫn còn thời gian nên dù không vội cũng kịp\" → **Vなくても** (**急がなくても**).",
+    "full_sentence_jp": "まだ時間がありますから、急がなくても、間に合いますよ。"
+  },
+  {
+    "id": "g15_dr_05",
+    "lesson": 15,
+    "section": "Luyện mẫu câu",
+    "title": "Tự động từ + ています (trang 94)",
+    "question": "あ、危ない！ このコップは［ 　 ］から、あのコップを使ってください。",
+    "options": [
+      "割れています",
+      "割っています",
+      "壊れています",
+      "汚れています"
+    ],
+    "correct_answer": "割れています",
+    "explanation": "Cốc thủy tinh bị nứt/vỡ dùng tự động từ 「割れます（われます）」 → 「割れています」.",
+    "full_sentence_jp": "あ、危ない！ このコップは割れていますから、あのコップを使ってください。"
+  },
+  {
+    "id": "g15_pc_01",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Nguyên nhân tự nhiên với trợ từ で",
+    "question": "雪［ 　 ］電車が止まりました。",
+    "options": [
+      "で",
+      "に",
+      "を",
+      "が"
+    ],
+    "correct_answer": "で",
+    "explanation": "Trợ từ 「で」 chỉ nguyên nhân khách quan/thiên tai: 雪で電車が止まりました (tàu dừng vì tuyết).",
+    "full_sentence_jp": "雪で電車が止まりました。"
+  },
+  {
+    "id": "g15_pc_02",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Trợ từ が với tự động từ できました",
+    "question": "駅の前に新しいレストラン［ 　 ］できたそうです。",
+    "options": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "correct_answer": "が",
+    "explanation": "「できる」(được xây/mở ra) là tự động từ nên chủ ngữ đi với trợ từ 「が」.",
+    "full_sentence_jp": "駅の前に新しいレストランができたそうです。"
+  },
+  {
+    "id": "g15_pc_03",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Trợ từ trích dẫn と với 思います",
+    "question": "ふじまるランドは週末、混む［ 　 ］思います。",
+    "options": [
+      "と",
+      "を",
+      "が",
+      "に"
+    ],
+    "correct_answer": "と",
+    "explanation": "Cấu trúc suy đoán/ý kiến: 「[Thể thường] + と思います」.",
+    "full_sentence_jp": "ふじまるランドは週末、混むと思います。"
+  },
+  {
+    "id": "g15_pc_04",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Chủ ngữ của hiện tượng đang quan sát (が)",
+    "question": "あ、あそこに人［ 　 ］集まっていますよ。",
+    "options": [
+      "が",
+      "は",
+      "を",
+      "に"
+    ],
+    "correct_answer": "が",
+    "explanation": "Khi miêu tả cảnh tượng đang diễn ra trước mắt (あ、〜), dùng trợ từ 「が」: 人が集まっていますよ。",
+    "full_sentence_jp": "あ、あそこに人が集まっていますよ。"
+  },
+  {
+    "id": "g15_pc_05",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Nghe nói (〜そうです) với danh từ",
+    "question": "A：今日、学校が終わってから、さくら病院へ行きます。\nB：あ、さくら病院は水曜日、［ 　 ］そうですよ。",
+    "options": [
+      "休みだ",
+      "休み",
+      "休みの",
+      "休みな"
+    ],
+    "correct_answer": "休みだ",
+    "explanation": "Trước 「そうです」(nghe nói rằng), Danh từ và Tính từ な BẮT BUỘC thêm **だ**: 「休みだそうです」.",
+    "full_sentence_jp": "B：あ、さくら病院は水曜日、休みだそうですよ。"
+  },
+  {
+    "id": "g15_pc_06",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Nghe nói chuyện đã xảy ra (Vたそうです)",
+    "question": "鈴木さんは先月［ 　 ］そうです。",
+    "options": [
+      "結婚した",
+      "結婚する",
+      "結婚して",
+      "結婚します"
+    ],
+    "correct_answer": "結婚した",
+    "explanation": "Có mốc thời gian 「先月」(tháng trước) nên chia thể thường quá khứ: 「結婚したそうです」.",
+    "full_sentence_jp": "鈴木さんは先月結婚したそうです。"
+  },
+  {
+    "id": "g15_pc_07",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "〜と思います với phủ định động từ",
+    "question": "約束の時間に［ 　 ］と思います。",
+    "options": [
+      "間に合わない",
+      "間に合わないだ",
+      "間に合いません",
+      "間に合わなくて"
+    ],
+    "correct_answer": "間に合わない",
+    "explanation": "Thể ない kết thúc giống tính từ い → KHÔNG thêm だ trước 「と思います」: 「間に合わないと思います」.",
+    "full_sentence_jp": "約束の時間に間に合わないと思います。"
+  },
+  {
+    "id": "g15_pc_08",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "〜と思います với tính từ な (きれい)",
+    "question": "京都の桜はきっと［ 　 ］と思います。",
+    "options": [
+      "きれいだ",
+      "きれい",
+      "きれいな",
+      "きれいです"
+    ],
+    "correct_answer": "きれいだ",
+    "explanation": "「きれい」 là tính từ な → trước 「と思います」 phải thêm **だ**: 「きれいだと思います」.",
+    "full_sentence_jp": "京都の桜はきっときれいだと思います。"
+  },
+  {
+    "id": "g15_pc_09",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "〜と思います dùng thể thường (できない)",
+    "question": "明日はアルバイトを休むことが［ 　 ］と思います。",
+    "options": [
+      "できない",
+      "できません",
+      "できないだ",
+      "できなくて"
+    ],
+    "correct_answer": "できない",
+    "explanation": "Trước 「と思います」 luôn phải dùng **thể thường** (plain form), không dùng thể lịch sự 〜ません.",
+    "full_sentence_jp": "明日はアルバイトを休むことができないと思います。"
+  },
+  {
+    "id": "g15_pc_10",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Điều kiện phủ định với 〜なかったら",
+    "question": "明日、もし雨が［ 　 ］、サッカーをしませんか。",
+    "options": [
+      "降らなかったら",
+      "降りなかったら",
+      "降ったら",
+      "降らなくても"
+    ],
+    "correct_answer": "降らなかったら",
+    "explanation": "「降ります」(rơi, nhóm 1) → thể ない là 「降らない」 → bỏ い thêm かったら → **降らなかったら**.",
+    "full_sentence_jp": "明日、もし雨が降らなかったら、サッカーをしませんか。"
+  },
+  {
+    "id": "g15_pc_11",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Thể たら của tính từ bất quy tắc いい",
+    "question": "天気が［ 　 ］、出かけます。",
+    "options": [
+      "よかったら",
+      "いいたら",
+      "よくたら",
+      "いいかったら"
+    ],
+    "correct_answer": "よかったら",
+    "explanation": "「いい」 chia bất quy tắc: quá khứ thường 「よかった」 → **よかったら**.",
+    "full_sentence_jp": "天気がよかったら、出かけます。"
+  },
+  {
+    "id": "g15_pc_12",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Thể たら của tính từ な (暇)",
+    "question": "週末、［ 　 ］、一緒に映画を見ませんか。",
+    "options": [
+      "暇だったら",
+      "暇かったら",
+      "暇てたら",
+      "暇ならたら"
+    ],
+    "correct_answer": "暇だったら",
+    "explanation": "Với Danh từ / Tính từ な, thêm 「だったら」: **暇だったら** (nếu rảnh).",
+    "full_sentence_jp": "週末、暇だったら、一緒に映画を見ませんか。"
+  },
+  {
+    "id": "g15_pc_13",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Nhượng bộ với tính từ い (〜くても)",
+    "question": "［ 　 ］、このパソコンがほしいです。",
+    "options": [
+      "高くても",
+      "高いでも",
+      "高かっても",
+      "高いても"
+    ],
+    "correct_answer": "高くても",
+    "explanation": "Tính từ い diễn tả \"dù... đi nữa\": bỏ い thêm **くても** → **高くても** (dù đắt).",
+    "full_sentence_jp": "高くても、このパソコンがほしいです。"
+  },
+  {
+    "id": "g15_pc_14",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Phân biệt たら (nếu) và ても (dù)",
+    "question": "今度、時間が［ 　 ］、箱根へ行きたいです。",
+    "options": [
+      "あったら",
+      "あっても",
+      "ありたら",
+      "ありても"
+    ],
+    "correct_answer": "あったら",
+    "explanation": "Ý nghĩa điều kiện thuận: \"nếu có thời gian thì muốn đi Hakone\" → dùng **あったら**.",
+    "full_sentence_jp": "今度、時間があったら、箱根へ行きたいです。"
+  },
+  {
+    "id": "g15_pc_15",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Nhượng bộ với danh từ (〜でも)",
+    "question": "［ 　 ］、仕事に行かなければなりません。",
+    "options": [
+      "病気でも",
+      "病気だったら",
+      "病気くても",
+      "病気なても"
+    ],
+    "correct_answer": "病気でも",
+    "explanation": "Ý tương phản/nhượng bộ: \"dù bị bệnh cũng phải đi làm\" → Danh từ + **でも**: **病気でも**.",
+    "full_sentence_jp": "病気でも、仕事に行かなければなりません。"
+  },
+  {
+    "id": "g15_pc_16",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Trạng thái kết quả đang tiếp diễn (Vています)",
+    "question": "A：レストランの前に人がたくさん［ 　 ］ね。\nB：じゃ、他のレストランへ行きましょう。",
+    "options": [
+      "並んでいます",
+      "並びます",
+      "並びました",
+      "並べます"
+    ],
+    "correct_answer": "並んでいます",
+    "explanation": "Miêu tả cảnh đông người đang xếp hàng trước mắt dùng **Vています**: 「並んでいます」.",
+    "full_sentence_jp": "A：レストランの前に人がたくさん並んでいますね。B：じゃ、他のレストランへ行きましょう。"
+  },
+  {
+    "id": "g15_pc_17",
+    "lesson": 15,
+    "section": "ポイントチェック",
+    "title": "Tự động từ vs tha động từ với 〜ています",
+    "question": "あ、部屋の電気が［ 　 ］います。",
+    "options": [
+      "消えて",
+      "消して",
+      "消えてて",
+      "消しって"
+    ],
+    "correct_answer": "消えて",
+    "explanation": "Trợ từ 「が」 đi với tự động từ 「消えます（きえます）」(tắt) → **消えています** (đang tắt sẵn). (Tha động từ 消します đi với を).",
+    "full_sentence_jp": "あ、部屋の電気が消えています。"
   }
 ]

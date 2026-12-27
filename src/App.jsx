@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { useSpeech } from './hooks/useSpeech';
 import Header from './components/Header';
+import { LEVELS, DEFAULT_LEVEL, LEVEL_STORAGE_KEY } from './data/levelRegistry';
 
 // Code-splitting: chỉ tải code & dữ liệu các tab khi người dùng chuyển sang
 const VocabPractice = lazy(() => import('./components/VocabPractice'));
+const KanjiPractice = lazy(() => import('./components/KanjiPractice'));
 const GrammarPractice = lazy(() => import('./components/GrammarPractice'));
 const AiLookupView = lazy(() => import('./components/AiLookupView'));
 const GeneralDrawer = lazy(() => import('./components/GeneralDrawer'));
@@ -23,8 +25,30 @@ function TabLoadingFallback({ label = 'Đang tải nội dung...' }) {
 }
 
 export default function App() {
-  // Tabs: 'vocabulary' | 'grammar' | 'ai-lookup'
+  // Tabs: 'vocabulary' | 'kanji' | 'grammar' | 'ai-lookup'
   const [activeTab, setActiveTab] = useState('vocabulary');
+
+  // JLPT Level: 'N5' | 'N4' | 'N3'
+  const [level, setLevel] = useState(() => {
+    try {
+      const saved = localStorage.getItem(LEVEL_STORAGE_KEY);
+      return LEVELS.includes(saved) ? saved : DEFAULT_LEVEL;
+    } catch {
+      return DEFAULT_LEVEL;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LEVEL_STORAGE_KEY, level);
+    } catch {
+      // ignore storage errors
+    }
+  }, [level]);
+
+  const handleSwitchToN5 = useCallback(() => {
+    setLevel('N5');
+  }, []);
 
   const [isGeneralDrawerOpen, setIsGeneralDrawerOpen] = useState(false);
   const [isAiSettingsOpen, setIsAiSettingsOpen] = useState(false);
@@ -74,6 +98,8 @@ export default function App() {
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        level={level}
+        setLevel={setLevel}
         speed={speed}
         setSpeed={setSpeed}
         showFurigana={showFurigana}
@@ -94,6 +120,8 @@ export default function App() {
               isOpen={isGeneralDrawerOpen}
               onClose={() => setIsGeneralDrawerOpen(false)}
               activeTab={activeTab}
+              level={level}
+              onSwitchToN5={handleSwitchToN5}
               onOpenAiSettings={() => setIsAiSettingsOpen(true)}
             />
           </Suspense>
@@ -104,6 +132,9 @@ export default function App() {
           {activeTab === 'vocabulary' && (
             <Suspense fallback={<TabLoadingFallback label="Đang tải kho từ vựng & bài tập..." />}>
               <VocabPractice
+                key={`vocab-${level}`}
+                level={level}
+                onSwitchToN5={handleSwitchToN5}
                 showFurigana={showFurigana}
                 speech={speech}
                 speed={speed}
@@ -112,9 +143,27 @@ export default function App() {
             </Suspense>
           )}
 
+          {activeTab === 'kanji' && (
+            <Suspense fallback={<TabLoadingFallback label={`Đang tải bộ Kanji ${level}...`} />}>
+              <KanjiPractice
+                key={`kanji-${level}`}
+                level={level}
+                onSwitchToN5={handleSwitchToN5}
+                speech={speech}
+                speed={speed}
+              />
+            </Suspense>
+          )}
+
           {activeTab === 'grammar' && (
             <Suspense fallback={<TabLoadingFallback label="Đang tải bài tập ngữ pháp & đáp án..." />}>
-              <GrammarPractice speech={speech} speed={speed} />
+              <GrammarPractice
+                key={`grammar-${level}`}
+                level={level}
+                onSwitchToN5={handleSwitchToN5}
+                speech={speech}
+                speed={speed}
+              />
             </Suspense>
           )}
 

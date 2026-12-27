@@ -7608,5 +7608,2105 @@
     "meaning_vi": "Lại",
     "example_jp": "",
     "example_vi": ""
+  },
+  {
+    "id": 762,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "けが",
+    "reading": "",
+    "meaning_vi": "Vết thương",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 763,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "食欲",
+    "reading": "しょくよく",
+    "meaning_vi": "Cảm giác muốn ăn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 764,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "調子",
+    "reading": "ちょうし",
+    "meaning_vi": "Tình trạng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 765,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "熱",
+    "reading": "ねつ",
+    "meaning_vi": "Nhiệt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 766,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "病気",
+    "reading": "びょうき",
+    "meaning_vi": "Bệnh",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 767,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "のど",
+    "reading": "",
+    "meaning_vi": "Họng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 768,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "歯",
+    "reading": "は",
+    "meaning_vi": "Răng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 769,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "飲み会",
+    "reading": "のみかい",
+    "meaning_vi": "Buổi ăn uống",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 770,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "～度",
+    "reading": "ど",
+    "meaning_vi": "~độ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 771,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "治ります［治る］",
+    "reading": "なおります",
+    "meaning_vi": "Khỏi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 772,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "悪い",
+    "reading": "わるい",
+    "meaning_vi": "Xấu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 773,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "気持ちが悪い",
+    "reading": "きもちがわるい",
+    "meaning_vi": "Khó chịu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 774,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "大丈夫（な）",
+    "reading": "だいじょうぶ",
+    "meaning_vi": "Không sao",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 775,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "早く",
+    "reading": "はやく",
+    "meaning_vi": "Sớm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 776,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "おかげさまで",
+    "reading": "",
+    "meaning_vi": "Nhờ có anh/chị",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 777,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "お大事に",
+    "reading": "おだいじに",
+    "meaning_vi": "Giữ gìn sức khỏe",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 778,
+    "lesson": 12,
+    "topic": "体の調子",
+    "word_jp": "それはいけませんね",
+    "reading": "",
+    "meaning_vi": "Thế thì không được",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 779,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "シャワー",
+    "reading": "",
+    "meaning_vi": "Vòi hoa sen",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 780,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "睡眠",
+    "reading": "すいみん",
+    "meaning_vi": "Ngủ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 781,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "歯医者",
+    "reading": "はいしゃ",
+    "meaning_vi": "Nha sĩ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 782,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "やけど",
+    "reading": "",
+    "meaning_vi": "Bỏng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 783,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "こと",
+    "reading": "",
+    "meaning_vi": "Việc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 784,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "もの",
+    "reading": "",
+    "meaning_vi": "Vật",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 785,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "以上",
+    "reading": "いじょう",
+    "meaning_vi": "Trên",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 786,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "出します［出す］",
+    "reading": "だします",
+    "meaning_vi": "Phát ra",
+    "example_jp": "声を出します。",
+    "example_vi": "Tôi nói ra tiếng."
+  },
+  {
+    "id": 787,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "塗ります［塗る］",
+    "reading": "ぬります",
+    "meaning_vi": "Bôi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 788,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "浴びます［浴びる］",
+    "reading": "あびます",
+    "meaning_vi": "Tắm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 789,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "出かけます［出かける］",
+    "reading": "でかけます",
+    "meaning_vi": "Đi ra ngoài",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 790,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "運動・します［運動・する］",
+    "reading": "うんどうします",
+    "meaning_vi": "Vận động",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 791,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "固い",
+    "reading": "かたい",
+    "meaning_vi": "Cứng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 792,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "柔らかい",
+    "reading": "やわらかい",
+    "meaning_vi": "Mềm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 793,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "体にいい",
+    "reading": "からだにいい",
+    "meaning_vi": "Tốt cho cơ thể",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 794,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "自分で",
+    "reading": "じぶんで",
+    "meaning_vi": "Tự mình",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 795,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "できるだけ",
+    "reading": "",
+    "meaning_vi": "Cố gắng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 796,
+    "lesson": 12,
+    "topic": "アドバイス",
+    "word_jp": "ゆっくり",
+    "reading": "",
+    "meaning_vi": "Thư thả",
+    "example_jp": "ゆっくり休んでください。",
+    "example_vi": "Hãy nghỉ ngơi thư thả."
+  },
+  {
+    "id": 797,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "薬剤師",
+    "reading": "やくざいし",
+    "meaning_vi": "Dược sĩ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 798,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "上着",
+    "reading": "うわぎ",
+    "meaning_vi": "Áo khoác",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 799,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "コンタクトレンズ",
+    "reading": "",
+    "meaning_vi": "Kính áp tròng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 800,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "説明書",
+    "reading": "せつめいしょ",
+    "meaning_vi": "Quyển hướng dẫn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 801,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "（お）風呂",
+    "reading": "ふろ",
+    "meaning_vi": "Bồn tắm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 802,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "保険証",
+    "reading": "ほけんしょう",
+    "meaning_vi": "Thẻ bảo hiểm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 803,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "待合室",
+    "reading": "まちあいしつ",
+    "meaning_vi": "Phòng đợi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 804,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "薬局",
+    "reading": "やっきょく",
+    "meaning_vi": "Cửa hàng thuốc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 805,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "出します［出す］",
+    "reading": "だします",
+    "meaning_vi": "Xuất trình",
+    "example_jp": "保険証を出してください。",
+    "example_vi": "Hãy xuất trình thẻ bảo hiểm."
+  },
+  {
+    "id": 806,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "脱ぎます［脱ぐ］",
+    "reading": "ぬぎます",
+    "meaning_vi": "Cởi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 807,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "走ります［走る］",
+    "reading": "はしります",
+    "meaning_vi": "Chạy",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 808,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "待ちます［待つ］",
+    "reading": "まちます",
+    "meaning_vi": "Đợi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 809,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "磨きます［磨く］",
+    "reading": "みがきます",
+    "meaning_vi": "Mài, đánh",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 810,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "横になります［横になる］",
+    "reading": "よこになります",
+    "meaning_vi": "Nằm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 811,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "準備・します［準備・する］",
+    "reading": "じゅんびします",
+    "meaning_vi": "Chuẩn bị",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 812,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "かゆい",
+    "reading": "",
+    "meaning_vi": "Ngứa",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 813,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "処方箋",
+    "reading": "しょほうせん",
+    "meaning_vi": "Đơn thuốc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 814,
+    "lesson": 12,
+    "topic": "病院で",
+    "word_jp": "赤い",
+    "reading": "あかい",
+    "meaning_vi": "Đỏ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 815,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "紅葉",
+    "reading": "こうよう",
+    "meaning_vi": "Lá đỏ (mùa thu)",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 816,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "サービス",
+    "reading": "",
+    "meaning_vi": "Dịch vụ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 817,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "相撲",
+    "reading": "すもう",
+    "meaning_vi": "Vật sumô",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 818,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "ホテル",
+    "reading": "",
+    "meaning_vi": "Khách sạn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 819,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "知ります［知る］",
+    "reading": "しります",
+    "meaning_vi": "Biết",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 820,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "デート・します［デート・する］",
+    "reading": "",
+    "meaning_vi": "Hẹn hò",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 821,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "１回も",
+    "reading": "いっかいも",
+    "meaning_vi": "Một lần cũng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 822,
+    "lesson": 13,
+    "topic": "経験から",
+    "word_jp": "何回も",
+    "reading": "なんかいも",
+    "meaning_vi": "Đến mấy lần",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 823,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "男の人",
+    "reading": "おとこのひと",
+    "meaning_vi": "Nam",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 824,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "女の人",
+    "reading": "おんなのひと",
+    "meaning_vi": "Nữ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 825,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "（お）店",
+    "reading": "みせ",
+    "meaning_vi": "Cửa hàng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 826,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "遊園地",
+    "reading": "ゆうえんち",
+    "meaning_vi": "Công viên giải trí",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 827,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "ジェットコースター",
+    "reading": "",
+    "meaning_vi": "Tàu lượn cao tốc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 828,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "電気製品",
+    "reading": "でんきせいひん",
+    "meaning_vi": "Đồ điện",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 829,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "サングラス",
+    "reading": "",
+    "meaning_vi": "Kính râm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 830,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "眼鏡",
+    "reading": "めがね",
+    "meaning_vi": "Cái kính",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 831,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "シャツ",
+    "reading": "",
+    "meaning_vi": "Áo sơ-mi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 832,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "スカート",
+    "reading": "",
+    "meaning_vi": "Váy ngắn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 833,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "ネクタイ",
+    "reading": "",
+    "meaning_vi": "Cà-vạt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 834,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "帽子",
+    "reading": "ぼうし",
+    "meaning_vi": "Mũ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 835,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "人気",
+    "reading": "にんき",
+    "meaning_vi": "Hâm mộ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 836,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "売ります［売る］",
+    "reading": "うります",
+    "meaning_vi": "Bán",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 837,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "かぶります［かぶる］",
+    "reading": "",
+    "meaning_vi": "Đội",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 838,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "泊まります［泊まる］",
+    "reading": "とまります",
+    "meaning_vi": "Trọ lại",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 839,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "はきます［はく］",
+    "reading": "",
+    "meaning_vi": "Đi (giầy)",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 840,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "かけます［かける］",
+    "reading": "",
+    "meaning_vi": "Đeo",
+    "example_jp": "眼鏡をかけます。",
+    "example_vi": "Đeo kính."
+  },
+  {
+    "id": 841,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "着ます［着る］",
+    "reading": "きます",
+    "meaning_vi": "Mặc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 842,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "します［する］",
+    "reading": "",
+    "meaning_vi": "Thắt",
+    "example_jp": "ネクタイをします。",
+    "example_vi": "Thắt cà-vạt."
+  },
+  {
+    "id": 843,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "青い",
+    "reading": "あおい",
+    "meaning_vi": "Xanh da trời",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 844,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "赤い",
+    "reading": "あかい",
+    "meaning_vi": "Đỏ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 845,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "黄色い",
+    "reading": "きいろい",
+    "meaning_vi": "Vàng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 846,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "若い",
+    "reading": "わかい",
+    "meaning_vi": "Trẻ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 847,
+    "lesson": 13,
+    "topic": "おすすめします",
+    "word_jp": "新鮮(な)",
+    "reading": "しんせん",
+    "meaning_vi": "Tươi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 848,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "材料",
+    "reading": "ざいりょう",
+    "meaning_vi": "Nguyên liệu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 849,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "場所",
+    "reading": "ばしょ",
+    "meaning_vi": "Địa điểm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 850,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "バスケットボール",
+    "reading": "",
+    "meaning_vi": "Bóng rổ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 851,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "浴衣",
+    "reading": "ゆかた",
+    "meaning_vi": "Áo yukata",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 852,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "どこか",
+    "reading": "",
+    "meaning_vi": "Ở đâu đó",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 853,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "練習・します［練習・する］",
+    "reading": "れんしゅうします",
+    "meaning_vi": "Luyện tập",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 854,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "みんなで",
+    "reading": "",
+    "meaning_vi": "Mọi người cùng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 855,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "手袋",
+    "reading": "てぶくろ",
+    "meaning_vi": "Găng tay",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 856,
+    "lesson": 13,
+    "topic": "教えてください",
+    "word_jp": "毛糸",
+    "reading": "けいと",
+    "meaning_vi": "Len",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 857,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "うどん",
+    "reading": "",
+    "meaning_vi": "Mì ư-đôn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 858,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "そば",
+    "reading": "",
+    "meaning_vi": "Mì sô-ba",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 859,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "カイロ",
+    "reading": "",
+    "meaning_vi": "Miếng dán / túi sưởi giữ nhiệt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 860,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "こたつ",
+    "reading": "",
+    "meaning_vi": "Bàn gắn lò sưởi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 861,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "字",
+    "reading": "じ",
+    "meaning_vi": "Chữ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 862,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "食券",
+    "reading": "しょっけん",
+    "meaning_vi": "Phiếu ăn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 863,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "（お）釣り",
+    "reading": "つり",
+    "meaning_vi": "Tiền lẻ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 864,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "電気",
+    "reading": "でんき",
+    "meaning_vi": "Điện",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 865,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "ドア",
+    "reading": "",
+    "meaning_vi": "Cửa",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 866,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "唐辛子",
+    "reading": "とうがらし",
+    "meaning_vi": "Ớt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 867,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "風鈴",
+    "reading": "ふうりん",
+    "meaning_vi": "Chuông gió",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 868,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "布団",
+    "reading": "ふとん",
+    "meaning_vi": "Cái chăn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 869,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "ポケット",
+    "reading": "",
+    "meaning_vi": "Túi (áo, quần)",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 870,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "ボタン",
+    "reading": "",
+    "meaning_vi": "Cái cúc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 871,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "（お）湯",
+    "reading": "ゆ",
+    "meaning_vi": "Nước nóng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 872,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "湯たんぽ",
+    "reading": "ゆたんぽ",
+    "meaning_vi": "Bình sưởi ấm đựng nước nóng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 873,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "レバー",
+    "reading": "",
+    "meaning_vi": "Cần gạt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 874,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "開きます［開く］",
+    "reading": "あきます",
+    "meaning_vi": "Mở",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 875,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "触ります［触る］",
+    "reading": "さわります",
+    "meaning_vi": "Sờ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 876,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "つきます［つく］",
+    "reading": "",
+    "meaning_vi": "Bật",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 877,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "回します［回す］",
+    "reading": "まわします",
+    "meaning_vi": "Xoay",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 878,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "出ます［出る］",
+    "reading": "でます",
+    "meaning_vi": "Ra",
+    "example_jp": "お釣りが出ます。",
+    "example_vi": "Có tiền lẻ trả lại."
+  },
+  {
+    "id": 879,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "あれ？",
+    "reading": "",
+    "meaning_vi": "Ô?",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 880,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "いただきます",
+    "reading": "",
+    "meaning_vi": "Tôi xin phép ăn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 881,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "おなかがいっぱいです",
+    "reading": "",
+    "meaning_vi": "Tôi no",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 882,
+    "lesson": 14,
+    "topic": "初めて見た！ 初めて聞いた！",
+    "word_jp": "ごちそうさまでした",
+    "reading": "",
+    "meaning_vi": "Xin phép tôi đã ăn xong",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 883,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "以下",
+    "reading": "いか",
+    "meaning_vi": "Dưới",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 884,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "玄関",
+    "reading": "げんかん",
+    "meaning_vi": "Cửa ra vào",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 885,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "シートベルト",
+    "reading": "",
+    "meaning_vi": "Dây an toàn ở ghế ngồi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 886,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "制服",
+    "reading": "せいふく",
+    "meaning_vi": "Đồng phục",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 887,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "バイク",
+    "reading": "",
+    "meaning_vi": "Xe máy",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 888,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "ヘルメット",
+    "reading": "",
+    "meaning_vi": "Mũ bảo hiểm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 889,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "パスポート",
+    "reading": "",
+    "meaning_vi": "Hộ chiếu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 890,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "身分証",
+    "reading": "みぶんしょう",
+    "meaning_vi": "Giấy chứng minh bản thân",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 891,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "料金",
+    "reading": "りょうきん",
+    "meaning_vi": "Tiền cước",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 892,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "入場料",
+    "reading": "にゅうじょうりょう",
+    "meaning_vi": "Lệ phí vào",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 893,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "並びます［並ぶ］",
+    "reading": "ならびます",
+    "meaning_vi": "Xếp hàng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 894,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "止めます［止める］",
+    "reading": "とめます",
+    "meaning_vi": "Dừng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 895,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "分けます［分ける］",
+    "reading": "わけます",
+    "meaning_vi": "Chia",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 896,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "きちんと",
+    "reading": "",
+    "meaning_vi": "Đúng, nghiêm túc",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 897,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "そうなんですか",
+    "reading": "",
+    "meaning_vi": "Thế à",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 898,
+    "lesson": 14,
+    "topic": "ルール・マナー",
+    "word_jp": "ほら",
+    "reading": "",
+    "meaning_vi": "Này, đây",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 899,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "田舎",
+    "reading": "いなか",
+    "meaning_vi": "Nhà quê",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 900,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "都会",
+    "reading": "とかい",
+    "meaning_vi": "Thành thị",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 901,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "空気",
+    "reading": "くうき",
+    "meaning_vi": "Không khí",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 902,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "交通",
+    "reading": "こうつう",
+    "meaning_vi": "Giao thông",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 903,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "時給",
+    "reading": "じきゅう",
+    "meaning_vi": "Lương giờ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 904,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "自由",
+    "reading": "じゆう",
+    "meaning_vi": "Tự do",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 905,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "デザイン",
+    "reading": "",
+    "meaning_vi": "Thiết kế",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 906,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "番組",
+    "reading": "ばんぐみ",
+    "meaning_vi": "Chương trình",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 907,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "ファストフード",
+    "reading": "",
+    "meaning_vi": "Đồ ăn nhanh",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 908,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "ファッション",
+    "reading": "",
+    "meaning_vi": "Mốt",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 909,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "フリープラン",
+    "reading": "",
+    "meaning_vi": "Chương trình tự do",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 910,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "思います［思う］",
+    "reading": "おもいます",
+    "meaning_vi": "Nghĩ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 911,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "化粧・します［化粧・する］",
+    "reading": "けしょうします",
+    "meaning_vi": "Trang điểm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 912,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "経験・します［経験・する］",
+    "reading": "けいけんします",
+    "meaning_vi": "Trải qua, có kinh nghiệm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 913,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "うるさい",
+    "reading": "",
+    "meaning_vi": "Ồn ào, khắt khe",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 914,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "おしゃれ（な）",
+    "reading": "",
+    "meaning_vi": "Điệu, diện",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 915,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "複雑（な）",
+    "reading": "ふくざつ",
+    "meaning_vi": "Phức tạp",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 916,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "便利（な）",
+    "reading": "べんり",
+    "meaning_vi": "Tiện lợi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 917,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "不便（な）",
+    "reading": "ふべん",
+    "meaning_vi": "Bất tiện",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 918,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "いつでも",
+    "reading": "",
+    "meaning_vi": "Lúc nào cũng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 919,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "うーん",
+    "reading": "",
+    "meaning_vi": "À, ừ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 920,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "～について",
+    "reading": "",
+    "meaning_vi": "Về~",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 921,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "私もそう思います",
+    "reading": "わたしもそうおもいます",
+    "meaning_vi": "Tôi cũng nghĩ thế",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 922,
+    "lesson": 14,
+    "topic": "私の意見",
+    "word_jp": "駐輪場",
+    "reading": "ちゅうりんじょう",
+    "meaning_vi": "Nơi để xe đạp",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 923,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "ガラス",
+    "reading": "",
+    "meaning_vi": "Thủy tinh",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 924,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "曇り",
+    "reading": "くもり",
+    "meaning_vi": "Có mây",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 925,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "台風",
+    "reading": "たいふう",
+    "meaning_vi": "Bão",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 926,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "地震",
+    "reading": "じしん",
+    "meaning_vi": "Động đất",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 927,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "事故",
+    "reading": "じこ",
+    "meaning_vi": "Tai nạn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 928,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "～大会（例：花火大会）",
+    "reading": "たいかい",
+    "meaning_vi": "Buổi~ (ví dụ: buổi bắn pháo hoa)",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 929,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "チーム",
+    "reading": "",
+    "meaning_vi": "Đội",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 930,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "中止",
+    "reading": "ちゅうし",
+    "meaning_vi": "Ngừng, thôi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 931,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "フリーマーケット",
+    "reading": "",
+    "meaning_vi": "Chợ đồ cũ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 932,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "本当",
+    "reading": "ほんとう",
+    "meaning_vi": "Thật",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 933,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "昔",
+    "reading": "むかし",
+    "meaning_vi": "Ngày xưa",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 934,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "無料",
+    "reading": "むりょう",
+    "meaning_vi": "Miễn phí",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 935,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "夕方",
+    "reading": "ゆうがた",
+    "meaning_vi": "Chiều tối",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 936,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "死にます［死ぬ］",
+    "reading": "しにます",
+    "meaning_vi": "Chết",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 937,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "亡くなります［亡くなる］",
+    "reading": "なくなります",
+    "meaning_vi": "Mất",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 938,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "止まります［止まる］",
+    "reading": "とまります",
+    "meaning_vi": "Dừng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 939,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "始まります［始まる］",
+    "reading": "はじまります",
+    "meaning_vi": "Bắt đầu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 940,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "降ります［降る］",
+    "reading": "ふります",
+    "meaning_vi": "Rơi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 941,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "勝ちます［勝つ］",
+    "reading": "かちます",
+    "meaning_vi": "Thắng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 942,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "負けます［負ける］",
+    "reading": "まけます",
+    "meaning_vi": "Thua",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 943,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "倒れます［倒れる］",
+    "reading": "たおれます",
+    "meaning_vi": "Đổ, ngã",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 944,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "できます［できる］",
+    "reading": "",
+    "meaning_vi": "Được mở ra",
+    "example_jp": "新しい店ができます。",
+    "example_vi": "Cửa hàng mới được mở ra."
+  },
+  {
+    "id": 945,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "割れます［割れる］",
+    "reading": "われます",
+    "meaning_vi": "Vỡ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 946,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "結婚・します［結婚・する］",
+    "reading": "けっこんします",
+    "meaning_vi": "Kết hôn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 947,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "入院・します［入院・する］",
+    "reading": "にゅういんします",
+    "meaning_vi": "Nhập viện",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 948,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "怖い",
+    "reading": "こわい",
+    "meaning_vi": "Sợ",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 949,
+    "lesson": 15,
+    "topic": "これ、知ってる？",
+    "word_jp": "心配（な）",
+    "reading": "しんぱい",
+    "meaning_vi": "Lo lắng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 950,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "風",
+    "reading": "かぜ",
+    "meaning_vi": "Gió",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 951,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "ストラップ",
+    "reading": "",
+    "meaning_vi": "Dây đeo",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 952,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "席",
+    "reading": "せき",
+    "meaning_vi": "Ghế",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 953,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "急ぎます［急ぐ］",
+    "reading": "いそぎます",
+    "meaning_vi": "Vội",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 954,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "混みます［混む］",
+    "reading": "こみます",
+    "meaning_vi": "Đông",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 955,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "間に合います［間に合う］",
+    "reading": "まにあいます",
+    "meaning_vi": "Kịp",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 956,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "やみます［やむ］",
+    "reading": "",
+    "meaning_vi": "Hết, ngừng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 957,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "晴れます［晴れる］",
+    "reading": "はれます",
+    "meaning_vi": "Trời quang",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 958,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "～パーセント",
+    "reading": "",
+    "meaning_vi": "Phần trăm",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 959,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "～引き（例：10パーセント引き）",
+    "reading": "～びき",
+    "meaning_vi": "Giảm (ví dụ: giảm 10%)",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 960,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "強い",
+    "reading": "つよい",
+    "meaning_vi": "Mạnh",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 961,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "きっと",
+    "reading": "",
+    "meaning_vi": "Nhất định",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 962,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "たぶん",
+    "reading": "",
+    "meaning_vi": "Có thể",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 963,
+    "lesson": 15,
+    "topic": "雑誌を見て町へ",
+    "word_jp": "もし",
+    "reading": "",
+    "meaning_vi": "Nếu",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 964,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "集まります［集まる］",
+    "reading": "あつまります",
+    "meaning_vi": "Tập trung",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 965,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "閉まります［閉まる］",
+    "reading": "しまります",
+    "meaning_vi": "Đóng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 966,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "すきます［すく］",
+    "reading": "",
+    "meaning_vi": "Vắng, ít người",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 967,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "落ちます［落ちる］",
+    "reading": "おちます",
+    "meaning_vi": "Rơi",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 968,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "消えます［消える］",
+    "reading": "きえます",
+    "meaning_vi": "Biến mất",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 969,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "壊れます［壊れる］",
+    "reading": "こわれます",
+    "meaning_vi": "Hỏng",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 970,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "汚れます［汚れる］",
+    "reading": "よごれます",
+    "meaning_vi": "Bẩn",
+    "example_jp": "",
+    "example_vi": ""
+  },
+  {
+    "id": 971,
+    "lesson": 15,
+    "topic": "町を歩いて",
+    "word_jp": "会場",
+    "reading": "かいじょう",
+    "meaning_vi": "Hội trường",
+    "example_jp": "",
+    "example_vi": ""
   }
 ]

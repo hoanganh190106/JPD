@@ -18,10 +18,8 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import grammarExercisesData from '../data/grammar_exercises.json';
-import grammarReferenceData from '../data/grammar_reference.json';
-
-const LESSONS = [5, 6, 7, 8, 9, 10, 11];
+import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
+import EmptyLevelState from './EmptyLevelState';
 
 const SECTION_FILTERS = [
   { id: 'all', label: 'Tất cả dạng' },
@@ -79,7 +77,16 @@ function getSectionCategory(section = '') {
   return 'drill';
 }
 
-export default function GrammarPractice({ speech, speed = 1 }) {
+export default function GrammarPractice({ level = 'N5', onSwitchToN5, speech, speed = 1 }) {
+  const levelData = useMemo(() => getLevelData(level), [level]);
+  const grammarExercisesData = levelData.grammarExercises;
+  const grammarReferenceData = levelData.grammarReference;
+  const lessons = useMemo(
+    () => getLessonNumbers(grammarExercisesData, grammarReferenceData),
+    [grammarExercisesData, grammarReferenceData]
+  );
+  const lessonRangeLabel = useMemo(() => getLessonRangeLabel(lessons), [lessons]);
+
   const [selectedLesson, setSelectedLesson] = useState('all');
   const [selectedSection, setSelectedSection] = useState('all');
   const [viewMode, setViewMode] = useState('quiz'); // 'quiz' | 'reference'
@@ -114,7 +121,7 @@ export default function GrammarPractice({ speech, speed = 1 }) {
       }
       return true;
     });
-  }, [selectedLesson, selectedSection]);
+  }, [grammarExercisesData, selectedLesson, selectedSection]);
 
   const activeExercises = useMemo(() => {
     if (shuffleSeed === 0) return baseFilteredExercises;
@@ -250,7 +257,7 @@ export default function GrammarPractice({ speech, speed = 1 }) {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [selectedLesson, searchQuery]);
+  }, [grammarReferenceData, selectedLesson, searchQuery]);
 
   const filteredAnswerKey = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -271,11 +278,23 @@ export default function GrammarPractice({ speech, speed = 1 }) {
     });
   }, [baseFilteredExercises, searchQuery]);
 
-  const lessonCountBadge = useCallback((lesson) => {
-    return grammarExercisesData.filter((ex) => ex.lesson === lesson).length;
-  }, []);
+  const lessonCountBadge = useCallback(
+    (lesson) => grammarExercisesData.filter((ex) => ex.lesson === lesson).length,
+    [grammarExercisesData]
+  );
 
   const currentImageUrl = currentExercise ? resolveGrammarImage(currentExercise.image) : null;
+
+  if (grammarExercisesData.length === 0 && grammarReferenceData.length === 0) {
+    return (
+      <EmptyLevelState
+        level={level}
+        tabLabel="Ngữ pháp & Đáp án"
+        filePaths={[levelData.filePaths.grammarExercises, levelData.filePaths.grammarReference]}
+        onSwitchToN5={onSwitchToN5}
+      />
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -288,7 +307,7 @@ export default function GrammarPractice({ speech, speed = 1 }) {
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">
-                Bài Tập Ngữ Pháp &amp; Đáp Án (Dekiru Bài 5–11)
+                Bài Tập Ngữ Pháp &amp; Đáp Án ({level} • {lessonRangeLabel})
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {grammarExercisesData.length} câu hỏi trắc nghiệm &amp; {grammarReferenceData.length} bảng chia thể / bài mẫu [解答例]
@@ -322,7 +341,7 @@ export default function GrammarPractice({ speech, speed = 1 }) {
           </div>
         </div>
 
-        {/* Bộ lọc Bài 5–11 */}
+        {/* Bộ lọc bài học động */}
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => handleLessonChange('all')}
@@ -332,9 +351,9 @@ export default function GrammarPractice({ speech, speed = 1 }) {
                 : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
             }`}
           >
-            Tất cả (Bài 5–11)
+            Tất cả ({lessonRangeLabel})
           </button>
-          {LESSONS.map((lesson) => (
+          {lessons.map((lesson) => (
             <button
               key={lesson}
               onClick={() => handleLessonChange(String(lesson))}

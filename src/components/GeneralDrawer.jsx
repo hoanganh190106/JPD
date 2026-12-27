@@ -1,19 +1,27 @@
 import React, { useMemo } from 'react';
-import { X, Layers, Bot, Sparkles, KeyRound } from 'lucide-react';
-import vocabData from '../data/vocabulary_b1_11.json';
+import { X, Layers, Bot, Sparkles, KeyRound, Languages, BookOpen, FolderOpen, ArrowLeft } from 'lucide-react';
+import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
 import { getDeletedVocabIds } from '../utils/aiClient';
 
-const VOCAB_STATUS_KEY = 'jpd133_vocab_status_v2';
+export default function GeneralDrawer({
+  isOpen,
+  onClose,
+  activeTab,
+  level = 'N5',
+  onSwitchToN5,
+  onOpenAiSettings,
+}) {
+  const levelData = useMemo(() => getLevelData(level), [level]);
 
-export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSettings }) {
   const activeVocab = useMemo(() => {
+    if (level !== 'N5') return levelData.vocabulary;
     const deletedIds = getDeletedVocabIds();
-    return vocabData.filter((v) => !deletedIds.has(v.id));
-  }, []);
+    return levelData.vocabulary.filter((v) => !deletedIds.has(v.id));
+  }, [level, levelData.vocabulary]);
 
   const vocabStats = useMemo(() => {
     try {
-      const saved = localStorage.getItem(VOCAB_STATUS_KEY);
+      const saved = localStorage.getItem(levelData.storageKeys.vocabStatus);
       const statusMap = saved ? JSON.parse(saved) : {};
       const activeIds = new Set(activeVocab.map((v) => v.id));
       let mastered = 0;
@@ -32,7 +40,10 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
     } catch {
       return { total: activeVocab.length, mastered: 0, review: 0, unseen: activeVocab.length };
     }
-  }, [activeVocab]);
+  }, [activeVocab, levelData.storageKeys.vocabStatus]);
+
+  const vocabLessons = useMemo(() => getLessonNumbers(activeVocab), [activeVocab]);
+  const vocabRangeLabel = useMemo(() => getLessonRangeLabel(vocabLessons), [vocabLessons]);
 
   const lessonCounts = useMemo(() => {
     const counts = {};
@@ -42,7 +53,53 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
     return counts;
   }, [activeVocab]);
 
+  const kanjiStats = useMemo(() => {
+    try {
+      const saved = localStorage.getItem(levelData.storageKeys.kanjiStatus);
+      const statusMap = saved ? JSON.parse(saved) : {};
+      let mastered = 0;
+      let review = 0;
+      levelData.kanji.forEach((item) => {
+        if (statusMap[item.id] === 'mastered') mastered++;
+        else if (statusMap[item.id] === 'review') review++;
+      });
+      return {
+        total: levelData.kanji.length,
+        mastered,
+        review,
+      };
+    } catch {
+      return { total: levelData.kanji.length, mastered: 0, review: 0 };
+    }
+  }, [levelData.kanji, levelData.storageKeys.kanjiStatus]);
+
+  const kanjiTopics = useMemo(() => {
+    const map = {};
+    levelData.kanji.forEach((k) => {
+      if (!map[k.topic_id]) map[k.topic_id] = { id: k.topic_id, name: k.topic, count: 0 };
+      map[k.topic_id].count++;
+    });
+    return Object.values(map).sort((a, b) => a.id.localeCompare(b.id));
+  }, [levelData.kanji]);
+
+  const grammarLessons = useMemo(
+    () => getLessonNumbers(levelData.grammarExercises),
+    [levelData.grammarExercises]
+  );
+  const grammarRangeLabel = useMemo(() => getLessonRangeLabel(grammarLessons), [grammarLessons]);
+
+  const grammarLessonCounts = useMemo(() => {
+    const counts = {};
+    levelData.grammarExercises.forEach((g) => {
+      counts[g.lesson] = (counts[g.lesson] || 0) + 1;
+    });
+    return counts;
+  }, [levelData.grammarExercises]);
+
   if (!isOpen) return null;
+
+  const pctVocab = vocabStats.total > 0 ? Math.round((vocabStats.mastered / vocabStats.total) * 100) : 0;
+  const pctKanji = kanjiStats.total > 0 ? Math.round((kanjiStats.mastered / kanjiStats.total) * 100) : 0;
 
   return (
     <>
@@ -60,7 +117,25 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
                   <Layers className="w-4 h-4" />
                 </div>
                 <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Tiến độ Từ vựng (B1–11)
+                  Từ vựng {level} ({vocabRangeLabel})
+                </h2>
+              </>
+            ) : activeTab === 'kanji' ? (
+              <>
+                <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <Languages className="w-4 h-4" />
+                </div>
+                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                  Tiến độ Kanji {level}
+                </h2>
+              </>
+            ) : activeTab === 'grammar' ? (
+              <>
+                <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <BookOpen className="w-4 h-4" />
+                </div>
+                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                  Ngữ pháp {level} ({grammarRangeLabel})
                 </h2>
               </>
             ) : (
@@ -83,44 +158,218 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
         </div>
 
         <div className="overflow-y-auto flex-1 p-4 space-y-4">
-          {activeTab === 'vocabulary' && (
-            <>
-              <div className="p-3.5 bg-violet-50/75 dark:bg-violet-950/35 border border-violet-100 dark:border-violet-800/50 rounded-2xl space-y-2">
-                <div className="flex items-center justify-between text-xs font-semibold text-violet-900 dark:text-violet-200">
-                  <span>Tiến độ học thuộc</span>
-                  <span className="font-bold text-violet-700 dark:text-violet-300">
-                    {Math.round((vocabStats.mastered / vocabStats.total) * 100)}%
-                  </span>
-                </div>
-                <div className="w-full bg-violet-200/60 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
-                  <div
-                    style={{ width: `${(vocabStats.mastered / vocabStats.total) * 100}%` }}
-                    className="bg-emerald-500 h-full transition-all duration-300"
-                  />
-                  <div
-                    style={{ width: `${(vocabStats.review / vocabStats.total) * 100}%` }}
-                    className="bg-amber-400 h-full transition-all duration-300"
-                  />
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
-                  <span>
-                    Đã thuộc: <b className="text-emerald-600 dark:text-emerald-400">{vocabStats.mastered}</b>
-                  </span>
-                  <span>
-                    Cần ôn: <b className="text-amber-600 dark:text-amber-400">{vocabStats.review}</b>
-                  </span>
-                  <span>
-                    Tổng từ: <b className="text-slate-800 dark:text-slate-200">{vocabStats.total}</b>
-                  </span>
-                </div>
+          {activeTab === 'vocabulary' &&
+            (vocabStats.total === 0 ? (
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  Chưa có từ vựng cho {level}
+                </p>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
+                  {levelData.filePaths.vocabulary}
+                </p>
+                {onSwitchToN5 && (
+                  <button
+                    onClick={() => {
+                      onSwitchToN5();
+                      onClose();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Về N5</span>
+                  </button>
+                )}
               </div>
+            ) : (
+              <>
+                <div className="p-3.5 bg-violet-50/75 dark:bg-violet-950/35 border border-violet-100 dark:border-violet-800/50 rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-violet-900 dark:text-violet-200">
+                    <span>Tiến độ học thuộc ({level})</span>
+                    <span className="font-bold text-violet-700 dark:text-violet-300">{pctVocab}%</span>
+                  </div>
+                  <div className="w-full bg-violet-200/60 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
+                    <div
+                      style={{ width: `${(vocabStats.mastered / vocabStats.total) * 100}%` }}
+                      className="bg-emerald-500 h-full transition-all duration-300"
+                    />
+                    <div
+                      style={{ width: `${(vocabStats.review / vocabStats.total) * 100}%` }}
+                      className="bg-amber-400 h-full transition-all duration-300"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                    <span>
+                      Đã thuộc: <b className="text-emerald-600 dark:text-emerald-400">{vocabStats.mastered}</b>
+                    </span>
+                    <span>
+                      Cần ôn: <b className="text-amber-600 dark:text-amber-400">{vocabStats.review}</b>
+                    </span>
+                    <span>
+                      Tổng từ: <b className="text-slate-800 dark:text-slate-200">{vocabStats.total}</b>
+                    </span>
+                  </div>
+                </div>
 
+                <div className="space-y-1.5">
+                  <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
+                    Phân bố từ vựng theo bài
+                  </h3>
+                  <div className="grid grid-cols-2 gap-1.5 text-xs">
+                    {vocabLessons.map((lesson) => (
+                      <div
+                        key={lesson}
+                        className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70"
+                      >
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">
+                          Bài {lesson}
+                        </span>
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                          {lessonCounts[lesson] || 0} từ
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                  <p className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Phím tắt Flashcard</span>
+                  </p>
+                  <div className="text-[11px] space-y-1.5 text-slate-500 dark:text-slate-400">
+                    <div>
+                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
+                        Space
+                      </kbd>{' '}
+                      Lật mặt trước / sau
+                    </div>
+                    <div>
+                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
+                        ←
+                      </kbd>{' '}
+                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
+                        →
+                      </kbd>{' '}
+                      Chuyển từ trước / sau
+                    </div>
+                    <div>
+                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
+                        S
+                      </kbd>{' '}
+                      Nghe phát âm tiếng Nhật
+                    </div>
+                  </div>
+                </div>
+              </>
+            ))}
+
+          {activeTab === 'kanji' &&
+            (kanjiStats.total === 0 ? (
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  Chưa có Kanji cho {level}
+                </p>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
+                  {levelData.filePaths.kanji}
+                </p>
+                {onSwitchToN5 && (
+                  <button
+                    onClick={() => {
+                      onSwitchToN5();
+                      onClose();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Về N5</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="p-3.5 bg-amber-50/75 dark:bg-amber-950/35 border border-amber-100 dark:border-amber-800/50 rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-amber-900 dark:text-amber-200">
+                    <span>Tiến độ Kanji JLPT {level}</span>
+                    <span className="font-bold text-amber-700 dark:text-amber-300">{pctKanji}%</span>
+                  </div>
+                  <div className="w-full bg-amber-200/60 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
+                    <div
+                      style={{ width: `${(kanjiStats.mastered / kanjiStats.total) * 100}%` }}
+                      className="bg-emerald-500 h-full transition-all duration-300"
+                    />
+                    <div
+                      style={{ width: `${(kanjiStats.review / kanjiStats.total) * 100}%` }}
+                      className="bg-amber-400 h-full transition-all duration-300"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                    <span>
+                      Đã thuộc: <b className="text-emerald-600 dark:text-emerald-400">{kanjiStats.mastered}</b>
+                    </span>
+                    <span>
+                      Cần ôn: <b className="text-amber-600 dark:text-amber-400">{kanjiStats.review}</b>
+                    </span>
+                    <span>
+                      Tổng: <b className="text-slate-800 dark:text-slate-200">{kanjiStats.total}</b>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
+                    {kanjiTopics.length} chủ đề Kanji {level}
+                  </h3>
+                  <div className="space-y-1.5 text-xs">
+                    {kanjiTopics.map((t) => (
+                      <div
+                        key={t.id}
+                        className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 gap-2"
+                      >
+                        <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                          {t.id} {t.name}
+                        </span>
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">
+                          {t.count} chữ
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ))}
+
+          {activeTab === 'grammar' &&
+            (levelData.grammarExercises.length === 0 ? (
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  Chưa có ngữ pháp cho {level}
+                </p>
+                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
+                  {levelData.filePaths.grammarExercises}
+                </p>
+                {onSwitchToN5 && (
+                  <button
+                    onClick={() => {
+                      onSwitchToN5();
+                      onClose();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Về N5</span>
+                  </button>
+                )}
+              </div>
+            ) : (
               <div className="space-y-1.5">
                 <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
-                  Phân bố từ vựng theo bài
+                  Phân bố bài tập ngữ pháp (Tổng {levelData.grammarExercises.length} câu)
                 </h3>
                 <div className="grid grid-cols-2 gap-1.5 text-xs">
-                  {Array.from({ length: 11 }, (_, i) => i + 1).map((lesson) => (
+                  {grammarLessons.map((lesson) => (
                     <div
                       key={lesson}
                       className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70"
@@ -129,44 +378,13 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
                         Bài {lesson}
                       </span>
                       <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                        {lessonCounts[lesson] || 0} từ
+                        {grammarLessonCounts[lesson] || 0} câu
                       </span>
                     </div>
                   ))}
                 </div>
               </div>
-
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                <p className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Phím tắt Flashcard</span>
-                </p>
-                <div className="text-[11px] space-y-1.5 text-slate-500 dark:text-slate-400">
-                  <div>
-                    <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                      Space
-                    </kbd>{' '}
-                    Lật mặt trước / sau
-                  </div>
-                  <div>
-                    <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                      ←
-                    </kbd>{' '}
-                    <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                      →
-                    </kbd>{' '}
-                    Chuyển từ trước / sau
-                  </div>
-                  <div>
-                    <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                      S
-                    </kbd>{' '}
-                    Nghe phát âm tiếng Nhật
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
+            ))}
 
           {activeTab === 'ai-lookup' && (
             <>
@@ -176,7 +394,7 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
                   <span>Cơ chế ưu tiên 2 tầng</span>
                 </div>
                 <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
-                  <b>Tầng 1:</b> Tự động tra cứu trong kho {activeVocab.length} từ vựng và 119 chữ Kanji Bài 1–11 có sẵn (miễn phí, 0ms).
+                  <b>Tầng 1:</b> Tự động tra cứu trong kho từ vựng &amp; Kanji giáo trình N5 có sẵn (miễn phí, 0ms).
                 </p>
                 <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
                   <b>Tầng 2:</b> Nếu từ hoặc câu nằm ngoài giáo trình, AI sẽ phân tích Furigana, dịch nghĩa và bóc tách Kanji chi tiết.

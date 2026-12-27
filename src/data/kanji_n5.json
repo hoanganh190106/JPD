@@ -566,7 +566,13 @@
     "kun_reading": "にし",
     "meaning_vi": "phía tây",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "西",
+        "reading": "にし",
+        "meaning": "Phía tây"
+      }
+    ]
   },
   {
     "id": "n5_k_18",
@@ -580,7 +586,13 @@
     "kun_reading": "みなみ",
     "meaning_vi": "phía nam",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "南",
+        "reading": "みなみ",
+        "meaning": "Phía nam"
+      }
+    ]
   },
   {
     "id": "n5_k_19",
@@ -594,7 +606,13 @@
     "kun_reading": "きた",
     "meaning_vi": "phía bắc",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "北",
+        "reading": "きた",
+        "meaning": "Phía bắc"
+      }
+    ]
   },
   {
     "id": "n5_k_20",
@@ -813,7 +831,33 @@
     "kun_reading": "なか",
     "meaning_vi": "bên trong, giữa",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "中国",
+        "reading": "ちゅうごく",
+        "meaning": "Trung Quốc"
+      },
+      {
+        "word": "真ん中",
+        "reading": "まんなか",
+        "meaning": "Chính giữa"
+      },
+      {
+        "word": "一年中",
+        "reading": "いちねんじゅう",
+        "meaning": "Suốt 1 năm"
+      },
+      {
+        "word": "中",
+        "reading": "なか",
+        "meaning": "Trong, bên trong"
+      },
+      {
+        "word": "中学生",
+        "reading": "ちゅうがくせい",
+        "meaning": "Học sinh trung học, cấp 2"
+      }
+    ]
   },
   {
     "id": "n5_k_28",
@@ -1002,7 +1046,13 @@
     "kun_reading": "あめ / あま",
     "meaning_vi": "mưa",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "雨",
+        "reading": "あめ",
+        "meaning": "Mưa"
+      }
+    ]
   },
   {
     "id": "n5_k_35",
@@ -1016,7 +1066,13 @@
     "kun_reading": "やま",
     "meaning_vi": "núi",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "山",
+        "reading": "やま",
+        "meaning": "Núi"
+      }
+    ]
   },
   {
     "id": "n5_k_36",
@@ -1030,7 +1086,13 @@
     "kun_reading": "かわ",
     "meaning_vi": "sông",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "川",
+        "reading": "かわ",
+        "meaning": "Sông"
+      }
+    ]
   },
   {
     "id": "n5_k_37",
@@ -1044,7 +1106,23 @@
     "kun_reading": "あめ / あま",
     "meaning_vi": "trời",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "天気がいい",
+        "reading": "てんきがいい",
+        "meaning": "Thời tiết đẹp"
+      },
+      {
+        "word": "天気がわるい",
+        "reading": "てんきがわるい",
+        "meaning": "Thời tiết xấu"
+      },
+      {
+        "word": "天気",
+        "reading": "てんき",
+        "meaning": "Thời tiết"
+      }
+    ]
   },
   {
     "id": "n5_k_38",
@@ -1058,7 +1136,13 @@
     "kun_reading": "そら / あく / から",
     "meaning_vi": "bầu trời, trống",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "空気",
+        "reading": "くうき",
+        "meaning": "Không khí"
+      }
+    ]
   },
   {
     "id": "n5_k_39",
@@ -1517,7 +1601,33 @@
     "kun_reading": "こ",
     "meaning_vi": "con, trẻ em",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "電子辞書",
+        "reading": "でんしじしょ",
+        "meaning": "Kim từ điển"
+      },
+      {
+        "word": "電子レンジ",
+        "reading": "でんしレンジ",
+        "meaning": "Lò vi sóng"
+      },
+      {
+        "word": "子ども",
+        "reading": "こども",
+        "meaning": "Con (của mình), trẻ con, trẻ em"
+      },
+      {
+        "word": "息子",
+        "reading": "むすこ",
+        "meaning": "Con trai (của mình)"
+      },
+      {
+        "word": "お子さん",
+        "reading": "おこさん",
+        "meaning": "Con (của người khác)"
+      }
+    ]
   },
   {
     "id": "n5_k_54",
@@ -1561,7 +1671,13 @@
     "kun_reading": "あし / たる / たりる",
     "meaning_vi": "chân, đủ",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "足",
+        "reading": "あし",
+        "meaning": "Chân"
+      }
+    ]
   },
   {
     "id": "n5_k_56",
@@ -1575,7 +1691,33 @@
     "kun_reading": "て",
     "meaning_vi": "tay",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "歌手",
+        "reading": "かしゅ",
+        "meaning": "Ca sỹ"
+      },
+      {
+        "word": "手伝います",
+        "reading": "てつだいます",
+        "meaning": "Giúp, giúp đỡ"
+      },
+      {
+        "word": "上手（な）",
+        "reading": "じょうず（な）",
+        "meaning": "Giỏi"
+      },
+      {
+        "word": "下手（な）",
+        "reading": "へた（な）",
+        "meaning": "Kém"
+      },
+      {
+        "word": "手紙",
+        "reading": "てがみ",
+        "meaning": "Thư, lá thư"
+      }
+    ]
   },
   {
     "id": "n5_k_57",
@@ -1589,7 +1731,13 @@
     "kun_reading": "みみ",
     "meaning_vi": "tai",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "耳",
+        "reading": "みみ",
+        "meaning": "Tai"
+      }
+    ]
   },
   {
     "id": "n5_k_58",
@@ -1603,7 +1751,13 @@
     "kun_reading": "め",
     "meaning_vi": "mắt",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "目",
+        "reading": "め",
+        "meaning": "Mắt"
+      }
+    ]
   },
   {
     "id": "n5_k_59",
@@ -1617,7 +1771,23 @@
     "kun_reading": "くち",
     "meaning_vi": "miệng, cửa ra vào",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "口",
+        "reading": "くち",
+        "meaning": "Miệng"
+      },
+      {
+        "word": "入り口",
+        "reading": "いりぐち",
+        "meaning": "Cửa vào / Lối vào"
+      },
+      {
+        "word": "出口",
+        "reading": "でぐち",
+        "meaning": "Cửa ra / Lối ra"
+      }
+    ]
   },
   {
     "id": "n5_k_60",
@@ -1631,7 +1801,33 @@
     "kun_reading": "—",
     "meaning_vi": "khí, tinh thần",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "天気がいい",
+        "reading": "てんきがいい",
+        "meaning": "Thời tiết đẹp"
+      },
+      {
+        "word": "天気がわるい",
+        "reading": "てんきがわるい",
+        "meaning": "Thời tiết xấu"
+      },
+      {
+        "word": "天気",
+        "reading": "てんき",
+        "meaning": "Thời tiết"
+      },
+      {
+        "word": "気持ちがいい",
+        "reading": "きもちがいい",
+        "meaning": "Cảm thấy sảng khoái"
+      },
+      {
+        "word": "元気（な）",
+        "reading": "げんき（な）",
+        "meaning": "Khỏe mạnh"
+      }
+    ]
   },
   {
     "id": "n5_k_61",
@@ -1945,7 +2141,13 @@
     "kun_reading": "たつ / たてる",
     "meaning_vi": "đứng, lập",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "立ちます",
+        "reading": "たちます",
+        "meaning": "Đứng"
+      }
+    ]
   },
   {
     "id": "n5_k_72",
@@ -2094,7 +2296,28 @@
     "kun_reading": "あたらしい",
     "meaning_vi": "mới",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "新聞",
+        "reading": "しんぶん",
+        "meaning": "Báo, tờ báo"
+      },
+      {
+        "word": "新幹線",
+        "reading": "しんかんせん",
+        "meaning": "Tàu cao tốc Shinkansen"
+      },
+      {
+        "word": "新しい",
+        "reading": "あたらしい",
+        "meaning": "Mới"
+      },
+      {
+        "word": "新鮮(な)",
+        "reading": "しんせん",
+        "meaning": "Tươi"
+      }
+    ]
   },
   {
     "id": "n5_k_77",
@@ -2108,7 +2331,13 @@
     "kun_reading": "ふるい",
     "meaning_vi": "cũ",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "古い",
+        "reading": "ふるい",
+        "meaning": "Cũ"
+      }
+    ]
   },
   {
     "id": "n5_k_78",
@@ -2122,7 +2351,28 @@
     "kun_reading": "でる / だす",
     "meaning_vi": "ra ngoài, đưa ra",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "出します",
+        "reading": "だします",
+        "meaning": "Nộp, lấy ra"
+      },
+      {
+        "word": "出口",
+        "reading": "でぐち",
+        "meaning": "Cửa ra / Lối ra"
+      },
+      {
+        "word": "出かけます",
+        "reading": "でかけます",
+        "meaning": "Đi ra ngoài"
+      },
+      {
+        "word": "出ます",
+        "reading": "でます",
+        "meaning": "Ra"
+      }
+    ]
   },
   {
     "id": "n5_k_79",
@@ -2136,7 +2386,33 @@
     "kun_reading": "はいる / いれる",
     "meaning_vi": "vào, cho vào",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "入ります",
+        "reading": "はいります",
+        "meaning": "Vào / Bước vào"
+      },
+      {
+        "word": "入れます",
+        "reading": "いれます",
+        "meaning": "Cho vào, bỏ vào"
+      },
+      {
+        "word": "入り口",
+        "reading": "いりぐち",
+        "meaning": "Cửa vào / Lối vào"
+      },
+      {
+        "word": "入学します",
+        "reading": "にゅうがくします",
+        "meaning": "Nhập học"
+      },
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "meaning": "Lệ phí vào"
+      }
+    ]
   },
   {
     "id": "n5_k_80",
@@ -2220,7 +2496,13 @@
     "kun_reading": "すくない / すこし",
     "meaning_vi": "ít, một chút",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "少し",
+        "reading": "すこし",
+        "meaning": "Một chút, ít"
+      }
+    ]
   },
   {
     "id": "n5_k_83",
@@ -2234,7 +2516,13 @@
     "kun_reading": "おおい",
     "meaning_vi": "nhiều",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "（～が）多い",
+        "reading": "（～が）おおい",
+        "meaning": "Nhiều ～"
+      }
+    ]
   },
   {
     "id": "n5_k_84",
@@ -2278,7 +2566,13 @@
     "kun_reading": "やすい",
     "meaning_vi": "rẻ, yên tâm",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "安い",
+        "reading": "やすい",
+        "meaning": "Rẻ"
+      }
+    ]
   },
   {
     "id": "n5_k_86",
@@ -2392,7 +2686,23 @@
     "kun_reading": "みせ",
     "meaning_vi": "cửa hàng",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "店員",
+        "reading": "てんいん",
+        "meaning": "Nhân viên bán hàng"
+      },
+      {
+        "word": "店長",
+        "reading": "てんちょう",
+        "meaning": "Chủ cửa hàng, cửa hàng trưởng"
+      },
+      {
+        "word": "（お）店",
+        "reading": "みせ",
+        "meaning": "Cửa hàng"
+      }
+    ]
   },
   {
     "id": "n5_k_91",
@@ -2561,7 +2871,13 @@
     "kun_reading": "さかな / うお",
     "meaning_vi": "con cá",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "魚",
+        "reading": "さかな",
+        "meaning": "Cá"
+      }
+    ]
   },
   {
     "id": "n5_k_97",
@@ -2575,7 +2891,13 @@
     "kun_reading": "とも",
     "meaning_vi": "bạn bè",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "友達",
+        "reading": "ともだち",
+        "meaning": "Bạn bè"
+      }
+    ]
   },
   {
     "id": "n5_k_98",
@@ -2654,7 +2976,13 @@
     "kun_reading": "しろ / しろい",
     "meaning_vi": "màu trắng",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "白い",
+        "reading": "しろい",
+        "meaning": "Trắng, màu trắng"
+      }
+    ]
   },
   {
     "id": "n5_k_101",
@@ -2668,7 +2996,33 @@
     "kun_reading": "—",
     "meaning_vi": "điện",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "携帯電話",
+        "reading": "けいたいでんわ",
+        "meaning": "Điện thoại di động"
+      },
+      {
+        "word": "電子辞書",
+        "reading": "でんしじしょ",
+        "meaning": "Kim từ điển"
+      },
+      {
+        "word": "電車",
+        "reading": "でんしゃ",
+        "meaning": "Tàu điện"
+      },
+      {
+        "word": "電子レンジ",
+        "reading": "でんしレンジ",
+        "meaning": "Lò vi sóng"
+      },
+      {
+        "word": "電話",
+        "reading": "でんわ",
+        "meaning": "Điện thoại"
+      }
+    ]
   },
   {
     "id": "n5_k_102",
@@ -2682,7 +3036,23 @@
     "kun_reading": "はな",
     "meaning_vi": "bông hoa",
     "dekiru_lesson": null,
-    "examples": []
+    "examples": [
+      {
+        "word": "花火",
+        "reading": "はなび",
+        "meaning": "Pháo hoa"
+      },
+      {
+        "word": "（お）花見",
+        "reading": "（お）はなみ",
+        "meaning": "Ngắm hoa (anh đào)"
+      },
+      {
+        "word": "花",
+        "reading": "はな",
+        "meaning": "Hoa"
+      }
+    ]
   },
   {
     "id": "n5_k_103",

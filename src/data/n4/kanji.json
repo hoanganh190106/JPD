@@ -1,0 +1,5345 @@
+[
+  {
+    "id": "n4_k_1",
+    "stt": 1,
+    "level": "N4",
+    "kanji": "朝",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "TRIÊU",
+    "on_reading": "チョウ",
+    "kun_reading": "あさ",
+    "meaning_vi": "buổi sáng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "朝食",
+        "reading": "ちょうしょく",
+        "meaning": "bữa sáng"
+      },
+      {
+        "word": "朝早く",
+        "reading": "あさはやく",
+        "meaning": "sáng sớm"
+      },
+      {
+        "word": "朝活",
+        "reading": "あさかつ",
+        "meaning": "hoạt động buổi sáng"
+      },
+      {
+        "word": "早朝",
+        "reading": "そうちょう",
+        "meaning": "sáng sớm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_2",
+    "stt": 2,
+    "level": "N4",
+    "kanji": "昼",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "TRÚ",
+    "on_reading": "チュウ",
+    "kun_reading": "ひる",
+    "meaning_vi": "buổi trưa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "昼食",
+        "reading": "ちゅうしょく",
+        "meaning": "cơm trưa"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_3",
+    "stt": 3,
+    "level": "N4",
+    "kanji": "夜",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "DẠ",
+    "on_reading": "ヤ",
+    "kun_reading": "よる / よ",
+    "meaning_vi": "buổi tối, đêm",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "今夜",
+        "reading": "こんや",
+        "meaning": "tối nay"
+      },
+      {
+        "word": "夜遅く",
+        "reading": "よるおそく",
+        "meaning": "buổi tối muộn"
+      },
+      {
+        "word": "徹夜する",
+        "reading": "てつやする",
+        "meaning": "thức trắng đêm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_4",
+    "stt": 4,
+    "level": "N4",
+    "kanji": "夕",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "TỊCH",
+    "on_reading": "セキ",
+    "kun_reading": "ゆう",
+    "meaning_vi": "chiều tối",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "夕食",
+        "reading": "ゆうしょく",
+        "meaning": "bữa tối"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_5",
+    "stt": 5,
+    "level": "N4",
+    "kanji": "春",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "XUÂN",
+    "on_reading": "シュン",
+    "kun_reading": "はる",
+    "meaning_vi": "mùa xuân",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_6",
+    "stt": 6,
+    "level": "N4",
+    "kanji": "夏",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "HẠ",
+    "on_reading": "カ",
+    "kun_reading": "なつ",
+    "meaning_vi": "mùa hè",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "夏バテ・する",
+        "reading": "なつバテ・する",
+        "meaning": "mệt mỏi, chán ăn vào mùa hè"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_7",
+    "stt": 7,
+    "level": "N4",
+    "kanji": "秋",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "THU",
+    "on_reading": "シュウ",
+    "kun_reading": "あき",
+    "meaning_vi": "mùa thu",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_8",
+    "stt": 8,
+    "level": "N4",
+    "kanji": "冬",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "ĐÔNG",
+    "on_reading": "トウ",
+    "kun_reading": "ふゆ",
+    "meaning_vi": "mùa đông",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "冬至",
+        "reading": "とうじ",
+        "meaning": "đông chí"
+      },
+      {
+        "word": "暖冬",
+        "reading": "だんとう",
+        "meaning": "mùa đông ấm áp"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_9",
+    "stt": 9,
+    "level": "N4",
+    "kanji": "曜",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "DIỆU",
+    "on_reading": "ヨウ",
+    "kun_reading": "—",
+    "meaning_vi": "thứ (trong tuần)",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_10",
+    "stt": 10,
+    "level": "N4",
+    "kanji": "去",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "KHỨ",
+    "on_reading": "キョ / コ",
+    "kun_reading": "さる",
+    "meaning_vi": "đã qua, rời đi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "過去",
+        "reading": "かこ",
+        "meaning": "quá khứ, từ trước đến nay"
+      },
+      {
+        "word": "消去する",
+        "reading": "しょうきょする",
+        "meaning": "xóa bỏ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_11",
+    "stt": 11,
+    "level": "N4",
+    "kanji": "風",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "PHONG",
+    "on_reading": "フウ",
+    "kun_reading": "かぜ",
+    "meaning_vi": "gió",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "風景",
+        "reading": "ふうけい",
+        "meaning": "phong cảnh"
+      },
+      {
+        "word": "風力",
+        "reading": "ふうりょく",
+        "meaning": "lực gió / năng lượng gió"
+      },
+      {
+        "word": "空っ風",
+        "reading": "からっかぜ",
+        "meaning": "gió khô (lạnh/nóng)"
+      },
+      {
+        "word": "扇風機",
+        "reading": "せんぷうき",
+        "meaning": "quạt gió"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_12",
+    "stt": 12,
+    "level": "N4",
+    "kanji": "海",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "HẢI",
+    "on_reading": "カイ",
+    "kun_reading": "うみ",
+    "meaning_vi": "biển",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "海外",
+        "reading": "かいがい",
+        "meaning": "nước ngoài"
+      },
+      {
+        "word": "海洋",
+        "reading": "かいよう",
+        "meaning": "đại dương / biển"
+      },
+      {
+        "word": "海岸",
+        "reading": "かいがん",
+        "meaning": "bờ biển"
+      },
+      {
+        "word": "海岸線",
+        "reading": "かいがんせん",
+        "meaning": "tuyến dọc bờ biển"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_13",
+    "stt": 13,
+    "level": "N4",
+    "kanji": "池",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "TRÌ",
+    "on_reading": "チ",
+    "kun_reading": "いけ",
+    "meaning_vi": "ao",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "池",
+        "reading": "いけ",
+        "meaning": "ao"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_14",
+    "stt": 14,
+    "level": "N4",
+    "kanji": "地",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "ĐỊA",
+    "on_reading": "チ / ジ",
+    "kun_reading": "—",
+    "meaning_vi": "đất, mặt đất",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "地域",
+        "reading": "ちいき",
+        "meaning": "khu vực"
+      },
+      {
+        "word": "地球",
+        "reading": "ちきゅう",
+        "meaning": "trái đất"
+      },
+      {
+        "word": "観光地",
+        "reading": "かんこうち",
+        "meaning": "nơi tham quan"
+      },
+      {
+        "word": "世界地図",
+        "reading": "せかいちず",
+        "meaning": "bản đồ thế giới"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_15",
+    "stt": 15,
+    "level": "N4",
+    "kanji": "野",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "DÃ",
+    "on_reading": "ヤ",
+    "kun_reading": "の",
+    "meaning_vi": "cánh đồng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "野外ライブ",
+        "reading": "やがいライブ",
+        "meaning": "buổi trình diễn nhạc sống"
+      },
+      {
+        "word": "平野",
+        "reading": "へいや",
+        "meaning": "đồng bằng"
+      },
+      {
+        "word": "分野",
+        "reading": "ぶんや",
+        "meaning": "lĩnh vực"
+      },
+      {
+        "word": "視野",
+        "reading": "しや",
+        "meaning": "tầm nhìn / tầm mắt"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_16",
+    "stt": 16,
+    "level": "N4",
+    "kanji": "林",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "LÂM",
+    "on_reading": "リン",
+    "kun_reading": "はやし",
+    "meaning_vi": "rừng thưa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "山林",
+        "reading": "さんりん",
+        "meaning": "rừng núi"
+      },
+      {
+        "word": "森林",
+        "reading": "しんりん",
+        "meaning": "rừng"
+      },
+      {
+        "word": "雑木林",
+        "reading": "ぞうきばやし",
+        "meaning": "khu rừng nhỏ (nhiều loại cây)"
+      },
+      {
+        "word": "植林する",
+        "reading": "しょくりんする",
+        "meaning": "trồng rừng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_17",
+    "stt": 17,
+    "level": "N4",
+    "kanji": "森",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "SÂM",
+    "on_reading": "シン",
+    "kun_reading": "もり",
+    "meaning_vi": "rừng rậm",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "森",
+        "reading": "もり",
+        "meaning": "rừng rậm"
+      },
+      {
+        "word": "森林",
+        "reading": "しんりん",
+        "meaning": "rừng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_18",
+    "stt": 18,
+    "level": "N4",
+    "kanji": "光",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "QUANG",
+    "on_reading": "コウ",
+    "kun_reading": "ひかり / ひかる",
+    "meaning_vi": "ánh sáng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "観光地",
+        "reading": "かんこうち",
+        "meaning": "nơi tham quan"
+      },
+      {
+        "word": "観光・する",
+        "reading": "かんこう・する",
+        "meaning": "tham quan"
+      },
+      {
+        "word": "光景",
+        "reading": "こうけい",
+        "meaning": "quang cảnh / cảnh tượng"
+      },
+      {
+        "word": "光る",
+        "reading": "ひかる",
+        "meaning": "phát sáng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_19",
+    "stt": 19,
+    "level": "N4",
+    "kanji": "犬",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "KHUYỂN",
+    "on_reading": "ケン",
+    "kun_reading": "いぬ",
+    "meaning_vi": "con chó",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "介助犬",
+        "reading": "かいじょけん",
+        "meaning": "chó hỗ trợ người khuyết tật"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_20",
+    "stt": 20,
+    "level": "N4",
+    "kanji": "牛",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "NGƯU",
+    "on_reading": "ギュウ",
+    "kun_reading": "うし",
+    "meaning_vi": "con bò",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "牛丼",
+        "reading": "ぎゅうどん",
+        "meaning": "món Gyudon (cơm thịt bò)"
+      },
+      {
+        "word": "牛",
+        "reading": "うし",
+        "meaning": "con bò"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_21",
+    "stt": 21,
+    "level": "N4",
+    "kanji": "鳥",
+    "topic_id": "2.1",
+    "topic": "Thời gian, Mùa & Thiên nhiên",
+    "han_viet": "ĐIỂU",
+    "on_reading": "チョウ",
+    "kun_reading": "とり",
+    "meaning_vi": "con chim",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "焼き鳥",
+        "reading": "やきとり",
+        "meaning": "thịt gà xiên nướng"
+      },
+      {
+        "word": "小鳥",
+        "reading": "ことり",
+        "meaning": "chim non / chim nhỏ"
+      },
+      {
+        "word": "害鳥",
+        "reading": "がいちょう",
+        "meaning": "chim gây hại"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_22",
+    "stt": 22,
+    "level": "N4",
+    "kanji": "親",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "THÂN",
+    "on_reading": "シン",
+    "kun_reading": "おや / したしい",
+    "meaning_vi": "cha mẹ, thân thiết",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "親",
+        "reading": "おや",
+        "meaning": "bố mẹ"
+      },
+      {
+        "word": "父親",
+        "reading": "ちちおや",
+        "meaning": "bố"
+      },
+      {
+        "word": "母親",
+        "reading": "ははおや",
+        "meaning": "mẹ"
+      },
+      {
+        "word": "親子丼",
+        "reading": "おやこどん",
+        "meaning": "món Oyakodon (cơm gà trứng)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_23",
+    "stt": 23,
+    "level": "N4",
+    "kanji": "族",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "TỘC",
+    "on_reading": "ゾク",
+    "kun_reading": "—",
+    "meaning_vi": "gia tộc, gia đình",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "水族館",
+        "reading": "すいぞくかん",
+        "meaning": "thủy cung"
+      },
+      {
+        "word": "貴族",
+        "reading": "きぞく",
+        "meaning": "quý tộc / vương giả"
+      },
+      {
+        "word": "遺族",
+        "reading": "いぞく",
+        "meaning": "gia quyến (người đã khuất)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_24",
+    "stt": 24,
+    "level": "N4",
+    "kanji": "兄",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "HUYNH",
+    "on_reading": "ケイ / キョウ",
+    "kun_reading": "あに",
+    "meaning_vi": "anh trai",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_25",
+    "stt": 25,
+    "level": "N4",
+    "kanji": "姉",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "TỶ",
+    "on_reading": "シ",
+    "kun_reading": "あね",
+    "meaning_vi": "chị gái",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_26",
+    "stt": 26,
+    "level": "N4",
+    "kanji": "弟",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "ĐỆ",
+    "on_reading": "テイ / ダイ",
+    "kun_reading": "おとうと",
+    "meaning_vi": "em trai",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_27",
+    "stt": 27,
+    "level": "N4",
+    "kanji": "妹",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "MUỘI",
+    "on_reading": "マイ",
+    "kun_reading": "いもうと",
+    "meaning_vi": "em gái",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_28",
+    "stt": 28,
+    "level": "N4",
+    "kanji": "者",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "GIẢ",
+    "on_reading": "シャ",
+    "kun_reading": "もの",
+    "meaning_vi": "người (chỉ đối tượng)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "者",
+        "reading": "もの",
+        "meaning": "người (cách nói khiêm nhường)"
+      },
+      {
+        "word": "筆者",
+        "reading": "ひっしゃ",
+        "meaning": "tác giả / người viết"
+      },
+      {
+        "word": "患者",
+        "reading": "かんじゃ",
+        "meaning": "bệnh nhân"
+      },
+      {
+        "word": "若者",
+        "reading": "わかもの",
+        "meaning": "giới trẻ / thanh niên"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_29",
+    "stt": 29,
+    "level": "N4",
+    "kanji": "員",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "VIÊN",
+    "on_reading": "イン",
+    "kun_reading": "—",
+    "meaning_vi": "nhân viên, thành viên",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "駅員",
+        "reading": "えきいん",
+        "meaning": "nhân viên nhà ga"
+      },
+      {
+        "word": "定員",
+        "reading": "ていいん",
+        "meaning": "hạn chế số người"
+      },
+      {
+        "word": "職員",
+        "reading": "しょくいん",
+        "meaning": "công chức / nhân viên"
+      },
+      {
+        "word": "代員",
+        "reading": "だいいん",
+        "meaning": "người thay thế"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_30",
+    "stt": 30,
+    "level": "N4",
+    "kanji": "医",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "Y",
+    "on_reading": "イ",
+    "kun_reading": "—",
+    "meaning_vi": "y học, bác sĩ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "医師",
+        "reading": "いし",
+        "meaning": "bác sĩ"
+      },
+      {
+        "word": "医療",
+        "reading": "いりょう",
+        "meaning": "y tế"
+      },
+      {
+        "word": "医学",
+        "reading": "いがく",
+        "meaning": "y học"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_31",
+    "stt": 31,
+    "level": "N4",
+    "kanji": "私",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "TƯ",
+    "on_reading": "シ",
+    "kun_reading": "わたし",
+    "meaning_vi": "tôi, riêng tư",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "私立大学",
+        "reading": "しりつだいがく",
+        "meaning": "trường đại học tư"
+      },
+      {
+        "word": "向く（私に向いている）",
+        "reading": "むく（わたしにむいている）",
+        "meaning": "phù hợp (hợp với tôi)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_32",
+    "stt": 32,
+    "level": "N4",
+    "kanji": "自",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "TỰ",
+    "on_reading": "ジ / シ",
+    "kun_reading": "みずから",
+    "meaning_vi": "tự mình",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "自分",
+        "reading": "じぶん",
+        "meaning": "bản thân"
+      },
+      {
+        "word": "自然",
+        "reading": "しぜん",
+        "meaning": "tự nhiên"
+      },
+      {
+        "word": "自信",
+        "reading": "じしん",
+        "meaning": "tự tin"
+      },
+      {
+        "word": "自宅",
+        "reading": "じたく",
+        "meaning": "nhà riêng của bản thân"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_33",
+    "stt": 33,
+    "level": "N4",
+    "kanji": "主",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "CHỦ",
+    "on_reading": "シュ",
+    "kun_reading": "ぬし / おも",
+    "meaning_vi": "chủ nhân, chính",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "主婦",
+        "reading": "しゅふ",
+        "meaning": "người nội trợ"
+      },
+      {
+        "word": "主人公",
+        "reading": "しゅじんこう",
+        "meaning": "nhân vật chính"
+      },
+      {
+        "word": "資本主義",
+        "reading": "しほんしゅぎ",
+        "meaning": "chủ nghĩa tư bản"
+      },
+      {
+        "word": "主(な)",
+        "reading": "おも(な)",
+        "meaning": "chủ yếu"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_34",
+    "stt": 34,
+    "level": "N4",
+    "kanji": "体",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "THỂ",
+    "on_reading": "タイ",
+    "kun_reading": "からだ",
+    "meaning_vi": "cơ thể",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "体脂肪計",
+        "reading": "たいしぼうけい",
+        "meaning": "máy đo lượng mỡ trong cơ thể"
+      },
+      {
+        "word": "体脂肪率",
+        "reading": "たいしぼうりつ",
+        "meaning": "tỉ lệ mỡ trong cơ thể"
+      },
+      {
+        "word": "体験・する",
+        "reading": "たいけん・する",
+        "meaning": "trải nghiệm"
+      },
+      {
+        "word": "体調",
+        "reading": "たいちょう",
+        "meaning": "tình trạng sức khỏe"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_35",
+    "stt": 35,
+    "level": "N4",
+    "kanji": "頭",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "ĐẦU",
+    "on_reading": "トウ / ズ",
+    "kun_reading": "あたま",
+    "meaning_vi": "cái đầu",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "浮かぶ（頭に浮かぶ）",
+        "reading": "うかぶ（あたまにうかぶ）",
+        "meaning": "nghĩ ra / nổi lên (nghĩ ra trong đầu)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_36",
+    "stt": 36,
+    "level": "N4",
+    "kanji": "顔",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "NHAN",
+    "on_reading": "ガン",
+    "kun_reading": "かお",
+    "meaning_vi": "khuôn mặt",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "笑顔",
+        "reading": "えがお",
+        "meaning": "gương mặt tươi cười"
+      },
+      {
+        "word": "顔が広い",
+        "reading": "かおがひろい",
+        "meaning": "quen biết rộng"
+      },
+      {
+        "word": "顔から火が出る",
+        "reading": "かおからひがでる",
+        "meaning": "xấu hổ / ngượng chín mặt"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_37",
+    "stt": 37,
+    "level": "N4",
+    "kanji": "首",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "THỦ",
+    "on_reading": "シュ",
+    "kun_reading": "くび",
+    "meaning_vi": "cái cổ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "首",
+        "reading": "くび",
+        "meaning": "cổ"
+      },
+      {
+        "word": "手首",
+        "reading": "てくび",
+        "meaning": "cổ tay"
+      },
+      {
+        "word": "足首",
+        "reading": "あしくび",
+        "meaning": "cổ chân"
+      },
+      {
+        "word": "首都圏",
+        "reading": "しゅとけん",
+        "meaning": "thủ đô và các vùng lân cận"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_38",
+    "stt": 38,
+    "level": "N4",
+    "kanji": "心",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "TÂM",
+    "on_reading": "シン",
+    "kun_reading": "こころ",
+    "meaning_vi": "trái tim, tấm lòng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "熱心(な)",
+        "reading": "ねっしん(な)",
+        "meaning": "nhiệt tình"
+      },
+      {
+        "word": "心配・する",
+        "reading": "しんぱい・する",
+        "meaning": "lo lắng"
+      },
+      {
+        "word": "安心・する",
+        "reading": "あんしん・する",
+        "meaning": "yên tâm"
+      },
+      {
+        "word": "心",
+        "reading": "こころ",
+        "meaning": "trái tim / tâm trí / đáy lòng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_39",
+    "stt": 39,
+    "level": "N4",
+    "kanji": "病",
+    "topic_id": "2.2",
+    "topic": "Con người, Gia đình & Cơ thể",
+    "han_viet": "BỆNH",
+    "on_reading": "ビョウ",
+    "kun_reading": "やむ / やまい",
+    "meaning_vi": "bệnh tật",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "急病",
+        "reading": "きゅうびょう",
+        "meaning": "bệnh cấp tính / bệnh đột ngột"
+      },
+      {
+        "word": "難病",
+        "reading": "なんびょう",
+        "meaning": "bệnh nan y"
+      },
+      {
+        "word": "生活習慣病",
+        "reading": "せいかつしゅうかんびょう",
+        "meaning": "bệnh do thói quen cuộc sống"
+      },
+      {
+        "word": "かかる（病気にかかる）",
+        "reading": "かかる（びょうきにかかる）",
+        "meaning": "mắc (mắc bệnh)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_40",
+    "stt": 40,
+    "level": "N4",
+    "kanji": "家",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "GIA",
+    "on_reading": "カ / ケ",
+    "kun_reading": "いえ / や",
+    "meaning_vi": "nhà",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "家事",
+        "reading": "かじ",
+        "meaning": "việc nhà"
+      },
+      {
+        "word": "建築家",
+        "reading": "けんちくか",
+        "meaning": "kiến trúc sư"
+      },
+      {
+        "word": "漫画家",
+        "reading": "まんがか",
+        "meaning": "nhà viết truyện tranh"
+      },
+      {
+        "word": "家具",
+        "reading": "かぐ",
+        "meaning": "đồ gỗ / đồ nội thất"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_41",
+    "stt": 41,
+    "level": "N4",
+    "kanji": "屋",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "ỐC",
+    "on_reading": "オク",
+    "kun_reading": "や",
+    "meaning_vi": "cửa tiệm, mái nhà",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "屋根",
+        "reading": "やね",
+        "meaning": "mái nhà"
+      },
+      {
+        "word": "八百屋",
+        "reading": "やおや",
+        "meaning": "quầy bán rau quả"
+      },
+      {
+        "word": "お化け屋敷",
+        "reading": "おばけやしき",
+        "meaning": "nhà ma"
+      },
+      {
+        "word": "向き（部屋の向き）",
+        "reading": "むき（へやのむき）",
+        "meaning": "hướng (hướng nhà / hướng phòng)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_42",
+    "stt": 42,
+    "level": "N4",
+    "kanji": "室",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "THẤT",
+    "on_reading": "シツ",
+    "kun_reading": "むろ",
+    "meaning_vi": "phòng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "事務室",
+        "reading": "じむしつ",
+        "meaning": "văn phòng"
+      },
+      {
+        "word": "個室",
+        "reading": "こしつ",
+        "meaning": "phòng riêng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_43",
+    "stt": 43,
+    "level": "N4",
+    "kanji": "堂",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "ĐƯỜNG",
+    "on_reading": "ドウ",
+    "kun_reading": "—",
+    "meaning_vi": "hội trường, sảnh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "食堂",
+        "reading": "しょくどう",
+        "meaning": "nhà ăn"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_44",
+    "stt": 44,
+    "level": "N4",
+    "kanji": "館",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "QUÁN",
+    "on_reading": "カン",
+    "kun_reading": "—",
+    "meaning_vi": "tòa nhà, quán",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "旅館",
+        "reading": "りょかん",
+        "meaning": "nhà khách (kiểu Nhật)"
+      },
+      {
+        "word": "大使館",
+        "reading": "たいしかん",
+        "meaning": "đại sứ quán"
+      },
+      {
+        "word": "水族館",
+        "reading": "すいぞくかん",
+        "meaning": "thủy cung"
+      },
+      {
+        "word": "博物館",
+        "reading": "はくぶつかん",
+        "meaning": "viện bảo tàng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_45",
+    "stt": 45,
+    "level": "N4",
+    "kanji": "院",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "VIỆN",
+    "on_reading": "イン",
+    "kun_reading": "—",
+    "meaning_vi": "bệnh viện, học viện",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "美容院",
+        "reading": "びよういん",
+        "meaning": "thẩm mỹ viện"
+      },
+      {
+        "word": "退院・する",
+        "reading": "たいいん・する",
+        "meaning": "xuất viện"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_46",
+    "stt": 46,
+    "level": "N4",
+    "kanji": "門",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "MÔN",
+    "on_reading": "モン",
+    "kun_reading": "かど",
+    "meaning_vi": "cổng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "専門学校",
+        "reading": "せんもんがっこう",
+        "meaning": "trường chuyên môn"
+      },
+      {
+        "word": "門",
+        "reading": "もん",
+        "meaning": "cổng"
+      },
+      {
+        "word": "専門家",
+        "reading": "せんもんか",
+        "meaning": "chuyên gia"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_47",
+    "stt": 47,
+    "level": "N4",
+    "kanji": "場",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "TRƯỜNG",
+    "on_reading": "ジョウ",
+    "kun_reading": "ば",
+    "meaning_vi": "nơi, địa điểm",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "牧場",
+        "reading": "ぼくじょう",
+        "meaning": "đồng cỏ / trang trại"
+      },
+      {
+        "word": "会場",
+        "reading": "かいじょう",
+        "meaning": "hội trường"
+      },
+      {
+        "word": "工場",
+        "reading": "こうじょう",
+        "meaning": "nhà máy"
+      },
+      {
+        "word": "売り場",
+        "reading": "うりば",
+        "meaning": "nơi bán hàng / quầy hàng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_48",
+    "stt": 48,
+    "level": "N4",
+    "kanji": "所",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "SỞ",
+    "on_reading": "ショ",
+    "kun_reading": "ところ",
+    "meaning_vi": "nơi chốn, chỗ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "近所",
+        "reading": "きんじょ",
+        "meaning": "hàng xóm"
+      },
+      {
+        "word": "市役所",
+        "reading": "しやくしょ",
+        "meaning": "ủy ban nhân dân thành phố"
+      },
+      {
+        "word": "区役所",
+        "reading": "くやくしょ",
+        "meaning": "ủy ban nhân dân quận"
+      },
+      {
+        "word": "名所",
+        "reading": "めいしょ",
+        "meaning": "thắng cảnh / địa điểm nổi tiếng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_49",
+    "stt": 49,
+    "level": "N4",
+    "kanji": "公",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "CÔNG",
+    "on_reading": "コウ",
+    "kun_reading": "おおやけ",
+    "meaning_vi": "công cộng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "公共",
+        "reading": "こうきょう",
+        "meaning": "công cộng"
+      },
+      {
+        "word": "公民",
+        "reading": "こうみん",
+        "meaning": "môn công dân"
+      },
+      {
+        "word": "公民館",
+        "reading": "こうみんかん",
+        "meaning": "nhà văn hóa công cộng"
+      },
+      {
+        "word": "公務員",
+        "reading": "こうむいん",
+        "meaning": "viên chức nhà nước"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_50",
+    "stt": 50,
+    "level": "N4",
+    "kanji": "園",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "VIÊN",
+    "on_reading": "エン",
+    "kun_reading": "その",
+    "meaning_vi": "vườn, công viên",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "名園",
+        "reading": "めいえん",
+        "meaning": "khu vườn nổi tiếng"
+      },
+      {
+        "word": "学園祭",
+        "reading": "がくえんさい",
+        "meaning": "ngày hội trường"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_51",
+    "stt": 51,
+    "level": "N4",
+    "kanji": "町",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "ĐINH",
+    "on_reading": "チョウ",
+    "kun_reading": "まち",
+    "meaning_vi": "thị trấn, khu phố",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "町内",
+        "reading": "ちょうない",
+        "meaning": "trong khu vực / khu phố"
+      },
+      {
+        "word": "市町村",
+        "reading": "しちょうそん",
+        "meaning": "địa phương (thành phố, thị trấn, làng)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_52",
+    "stt": 52,
+    "level": "N4",
+    "kanji": "村",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "THÔN",
+    "on_reading": "ソン",
+    "kun_reading": "むら",
+    "meaning_vi": "làng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "村",
+        "reading": "むら",
+        "meaning": "làng"
+      },
+      {
+        "word": "村人",
+        "reading": "むらびと",
+        "meaning": "dân làng"
+      },
+      {
+        "word": "農村",
+        "reading": "のうそん",
+        "meaning": "nông thôn"
+      },
+      {
+        "word": "市町村",
+        "reading": "しちょうそん",
+        "meaning": "địa phương (thành phố, thị trấn, làng)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_53",
+    "stt": 53,
+    "level": "N4",
+    "kanji": "市",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "THỊ",
+    "on_reading": "シ",
+    "kun_reading": "いち",
+    "meaning_vi": "thành phố, chợ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "市民",
+        "reading": "しみん",
+        "meaning": "người dân thành phố"
+      },
+      {
+        "word": "市内",
+        "reading": "しない",
+        "meaning": "trong thành phố"
+      },
+      {
+        "word": "市役所",
+        "reading": "しやくしょ",
+        "meaning": "ủy ban nhân dân thành phố"
+      },
+      {
+        "word": "都市",
+        "reading": "とし",
+        "meaning": "thành phố / đô thị"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_54",
+    "stt": 54,
+    "level": "N4",
+    "kanji": "京",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "KINH",
+    "on_reading": "キョウ / ケイ",
+    "kun_reading": "—",
+    "meaning_vi": "kinh đô",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_55",
+    "stt": 55,
+    "level": "N4",
+    "kanji": "都",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "ĐÔ",
+    "on_reading": "ト / ツ",
+    "kun_reading": "みやこ",
+    "meaning_vi": "thủ đô, đô thị",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "都合",
+        "reading": "つごう",
+        "meaning": "điều kiện / thuận tiện"
+      },
+      {
+        "word": "都市",
+        "reading": "とし",
+        "meaning": "thành phố / đô thị"
+      },
+      {
+        "word": "都心",
+        "reading": "としん",
+        "meaning": "trung tâm đô thị"
+      },
+      {
+        "word": "首都圏",
+        "reading": "しゅとけん",
+        "meaning": "thủ đô và các vùng lân cận"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_56",
+    "stt": 56,
+    "level": "N4",
+    "kanji": "県",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "HUYỆN",
+    "on_reading": "ケン",
+    "kun_reading": "—",
+    "meaning_vi": "tỉnh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "県庁",
+        "reading": "けんちょう",
+        "meaning": "ủy ban hành chính tỉnh / tòa thị chính tỉnh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_57",
+    "stt": 57,
+    "level": "N4",
+    "kanji": "世",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "THẾ",
+    "on_reading": "セイ / セ",
+    "kun_reading": "よ",
+    "meaning_vi": "đời, thế giới",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "世界",
+        "reading": "せかい",
+        "meaning": "thế giới"
+      },
+      {
+        "word": "世界地図",
+        "reading": "せかいちず",
+        "meaning": "bản đồ thế giới"
+      },
+      {
+        "word": "世話・する",
+        "reading": "せわ・する",
+        "meaning": "chăm sóc"
+      },
+      {
+        "word": "世代",
+        "reading": "せだい",
+        "meaning": "thế hệ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_58",
+    "stt": 58,
+    "level": "N4",
+    "kanji": "界",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "GIỚI",
+    "on_reading": "カイ",
+    "kun_reading": "—",
+    "meaning_vi": "thế giới, ranh giới",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "世界",
+        "reading": "せかい",
+        "meaning": "thế giới"
+      },
+      {
+        "word": "世界地図",
+        "reading": "せかいちず",
+        "meaning": "bản đồ thế giới"
+      },
+      {
+        "word": "界面活性剤",
+        "reading": "かいめんかっせいざい",
+        "meaning": "chất hoạt tính bề mặt"
+      },
+      {
+        "word": "世界自然遺産",
+        "reading": "せかいしぜんいさん",
+        "meaning": "di sản thiên nhiên thế giới"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_59",
+    "stt": 59,
+    "level": "N4",
+    "kanji": "方",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "PHƯƠNG",
+    "on_reading": "ホウ",
+    "kun_reading": "かた",
+    "meaning_vi": "phía, hướng, vị",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "方",
+        "reading": "かた",
+        "meaning": "người (cách nói lịch sự)"
+      },
+      {
+        "word": "方法",
+        "reading": "ほうほう",
+        "meaning": "phương pháp"
+      },
+      {
+        "word": "仕方がない",
+        "reading": "しかたがない",
+        "meaning": "không còn cách nào khác"
+      },
+      {
+        "word": "方針",
+        "reading": "ほうしん",
+        "meaning": "phương châm / định hướng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_60",
+    "stt": 60,
+    "level": "N4",
+    "kanji": "台",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "ĐÀI",
+    "on_reading": "ダイ / タイ",
+    "kun_reading": "—",
+    "meaning_vi": "bệ, chiếc (đếm máy/xe)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "展望台",
+        "reading": "てんぼうだい",
+        "meaning": "đài quan sát"
+      },
+      {
+        "word": "洗面台",
+        "reading": "せんめんだい",
+        "meaning": "bồn rửa mặt"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_61",
+    "stt": 61,
+    "level": "N4",
+    "kanji": "洋",
+    "topic_id": "2.3",
+    "topic": "Địa điểm, Công trình & Địa lý",
+    "han_viet": "DƯƠNG",
+    "on_reading": "ヨウ",
+    "kun_reading": "—",
+    "meaning_vi": "đại dương, phương Tây",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "洋服",
+        "reading": "ようふく",
+        "meaning": "quần áo âu"
+      },
+      {
+        "word": "海洋",
+        "reading": "かいよう",
+        "meaning": "đại dương / biển"
+      },
+      {
+        "word": "洋品店",
+        "reading": "ようひんてん",
+        "meaning": "tiệm đồ Tây Âu (quần áo)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_62",
+    "stt": 62,
+    "level": "N4",
+    "kanji": "始",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THỦY",
+    "on_reading": "シ",
+    "kun_reading": "はじめる / はじまる",
+    "meaning_vi": "bắt đầu",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "開始する",
+        "reading": "かいしする",
+        "meaning": "bắt đầu"
+      },
+      {
+        "word": "年末年始",
+        "reading": "ねんまつねんし",
+        "meaning": "cuối năm cũ đầu năm mới"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_63",
+    "stt": 63,
+    "level": "N4",
+    "kanji": "終",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "CHUNG",
+    "on_reading": "シュウ",
+    "kun_reading": "おわる / おえる",
+    "meaning_vi": "kết thúc",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "終点",
+        "reading": "しゅうてん",
+        "meaning": "bến cuối cùng"
+      },
+      {
+        "word": "終電",
+        "reading": "しゅうでん",
+        "meaning": "chuyến tàu điện cuối cùng"
+      },
+      {
+        "word": "終える",
+        "reading": "おえる",
+        "meaning": "kết thúc / làm xong"
+      },
+      {
+        "word": "終了する",
+        "reading": "しゅうりょうする",
+        "meaning": "kết thúc"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_64",
+    "stt": 64,
+    "level": "N4",
+    "kanji": "起",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "KHỞI",
+    "on_reading": "キ",
+    "kun_reading": "おきる / おこす",
+    "meaning_vi": "thức dậy, xảy ra",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "起こる",
+        "reading": "おこる",
+        "meaning": "xảy ra"
+      },
+      {
+        "word": "起業する",
+        "reading": "きぎょうする",
+        "meaning": "mở công ty / khởi nghiệp"
+      },
+      {
+        "word": "早起きは三文の徳",
+        "reading": "はやおきはさんもんのとく",
+        "meaning": "tục ngữ về lợi ích của việc dậy sớm"
+      },
+      {
+        "word": "起きる（変化が起きる）",
+        "reading": "おきる（へんかがおきる）",
+        "meaning": "có / xảy ra (có thay đổi)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_65",
+    "stt": 65,
+    "level": "N4",
+    "kanji": "帰",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "QUY",
+    "on_reading": "キ",
+    "kun_reading": "かえる / かえす",
+    "meaning_vi": "trở về",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "お帰りなさい",
+        "reading": "おかえりなさい",
+        "meaning": "đã về rồi à?"
+      },
+      {
+        "word": "一時帰国",
+        "reading": "いちじきこく",
+        "meaning": "về nước tạm thời"
+      },
+      {
+        "word": "帰国する",
+        "reading": "きこくする",
+        "meaning": "về nước"
+      },
+      {
+        "word": "帰宅する",
+        "reading": "きたくする",
+        "meaning": "về nhà"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_66",
+    "stt": 66,
+    "level": "N4",
+    "kanji": "発",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "PHÁT",
+    "on_reading": "ハツ / ホツ",
+    "kun_reading": "—",
+    "meaning_vi": "xuất phát, phát ra",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "出発・する",
+        "reading": "しゅっぱつ・する",
+        "meaning": "xuất phát"
+      },
+      {
+        "word": "発売・する",
+        "reading": "はつばい・する",
+        "meaning": "bán ra / phát hành"
+      },
+      {
+        "word": "発見・する",
+        "reading": "はっけん・する",
+        "meaning": "phát hiện"
+      },
+      {
+        "word": "発明・する",
+        "reading": "はつめい・する",
+        "meaning": "phát minh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_67",
+    "stt": 67,
+    "level": "N4",
+    "kanji": "通",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THÔNG",
+    "on_reading": "ツウ",
+    "kun_reading": "とおる / かよう",
+    "meaning_vi": "đi qua, đi lại",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "通訳",
+        "reading": "つうやく",
+        "meaning": "dịch / phiên dịch"
+      },
+      {
+        "word": "通る",
+        "reading": "とおる",
+        "meaning": "đi qua"
+      },
+      {
+        "word": "通学・する",
+        "reading": "つうがく・する",
+        "meaning": "đi học"
+      },
+      {
+        "word": "通路",
+        "reading": "つうろ",
+        "meaning": "đường đi / lối đi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_68",
+    "stt": 68,
+    "level": "N4",
+    "kanji": "乗",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THỪA",
+    "on_reading": "ジョウ",
+    "kun_reading": "のる / のせる",
+    "meaning_vi": "lên xe",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "乗馬",
+        "reading": "じょうば",
+        "meaning": "cưỡi ngựa / đua ngựa"
+      },
+      {
+        "word": "乗り場",
+        "reading": "のりば",
+        "meaning": "bến xe / nơi lên xe"
+      },
+      {
+        "word": "乗り過ごす",
+        "reading": "のりすごす",
+        "meaning": "đi quá"
+      },
+      {
+        "word": "乗り換える",
+        "reading": "のりかえる",
+        "meaning": "chuyển, đổi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_69",
+    "stt": 69,
+    "level": "N4",
+    "kanji": "歩",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "BỘ",
+    "on_reading": "ホ / ブ",
+    "kun_reading": "あるく",
+    "meaning_vi": "đi bộ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "万歩計",
+        "reading": "まんぽけい",
+        "meaning": "máy đo bước đi bộ"
+      },
+      {
+        "word": "横断歩道",
+        "reading": "おうだんほどう",
+        "meaning": "đường cho người đi bộ sang đường"
+      },
+      {
+        "word": "歩行距離",
+        "reading": "ほこうきょり",
+        "meaning": "khoảng cách đi bộ"
+      },
+      {
+        "word": "歩行する",
+        "reading": "ほこうする",
+        "meaning": "đi bộ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_70",
+    "stt": 70,
+    "level": "N4",
+    "kanji": "走",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TẨU",
+    "on_reading": "ソウ",
+    "kun_reading": "はしる",
+    "meaning_vi": "chạy",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_71",
+    "stt": 71,
+    "level": "N4",
+    "kanji": "急",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "CẤP",
+    "on_reading": "キュウ",
+    "kun_reading": "いそぐ",
+    "meaning_vi": "vội, khẩn cấp",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "急に",
+        "reading": "きゅうに",
+        "meaning": "gấp, nhanh chóng / đột ngột"
+      },
+      {
+        "word": "特急",
+        "reading": "とっきゅう",
+        "meaning": "tàu nhanh (đặc biệt)"
+      },
+      {
+        "word": "急行",
+        "reading": "きゅうこう",
+        "meaning": "tàu nhanh"
+      },
+      {
+        "word": "急用",
+        "reading": "きゅうよう",
+        "meaning": "việc gấp"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_72",
+    "stt": 72,
+    "level": "N4",
+    "kanji": "進",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TIẾN",
+    "on_reading": "シン",
+    "kun_reading": "すすむ / すすめる",
+    "meaning_vi": "tiến lên",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "進む",
+        "reading": "すすむ",
+        "meaning": "tiến triển"
+      },
+      {
+        "word": "進学・する",
+        "reading": "しんがく・する",
+        "meaning": "học lên"
+      },
+      {
+        "word": "進める",
+        "reading": "すすめる",
+        "meaning": "tiến hành / xúc tiến"
+      },
+      {
+        "word": "先進国",
+        "reading": "せんしんこく",
+        "meaning": "nước tiên tiến"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_73",
+    "stt": 73,
+    "level": "N4",
+    "kanji": "止",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "CHỈ",
+    "on_reading": "シ",
+    "kun_reading": "とまる / とめる",
+    "meaning_vi": "dừng lại",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "止まる",
+        "reading": "とまる",
+        "meaning": "dừng lại"
+      },
+      {
+        "word": "立入禁止",
+        "reading": "たちいりきんし",
+        "meaning": "cấm lại gần / cấm vào"
+      },
+      {
+        "word": "泣き止む",
+        "reading": "なきやむ",
+        "meaning": "nín khóc"
+      },
+      {
+        "word": "立ち止まる",
+        "reading": "たちどまる",
+        "meaning": "dừng lại / đứng lại"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_74",
+    "stt": 74,
+    "level": "N4",
+    "kanji": "動",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "ĐỘNG",
+    "on_reading": "ドウ",
+    "kun_reading": "うごく / うごかす",
+    "meaning_vi": "chuyển động",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "動く",
+        "reading": "うごく",
+        "meaning": "cử động, di chuyển"
+      },
+      {
+        "word": "不動産",
+        "reading": "ふどうさん",
+        "meaning": "bất động sản"
+      },
+      {
+        "word": "動かす",
+        "reading": "うごかす",
+        "meaning": "làm di chuyển, hoạt động"
+      },
+      {
+        "word": "資格外活動許可書",
+        "reading": "しかくがいかつどうきょかしょ",
+        "meaning": "giấy phép làm thêm ngoài"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_75",
+    "stt": 75,
+    "level": "N4",
+    "kanji": "転",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "CHUYỂN",
+    "on_reading": "テン",
+    "kun_reading": "ころがる / ころぶ",
+    "meaning_vi": "lăn, ngã, chuyển",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "転ぶ",
+        "reading": "ころぶ",
+        "meaning": "ngã"
+      },
+      {
+        "word": "運転手",
+        "reading": "うんてんしゅ",
+        "meaning": "lái xe"
+      },
+      {
+        "word": "転じる",
+        "reading": "てんじる",
+        "meaning": "chuyển sang"
+      },
+      {
+        "word": "回転する",
+        "reading": "かいてんする",
+        "meaning": "quay vòng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_76",
+    "stt": 76,
+    "level": "N4",
+    "kanji": "運",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "VẬN",
+    "on_reading": "ウン",
+    "kun_reading": "はこぶ",
+    "meaning_vi": "vận chuyển, vận may",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "運ぶ",
+        "reading": "はこぶ",
+        "meaning": "mang, vận chuyển"
+      },
+      {
+        "word": "運転手",
+        "reading": "うんてんしゅ",
+        "meaning": "lái xe"
+      },
+      {
+        "word": "運",
+        "reading": "うん",
+        "meaning": "vận mệnh / may mắn"
+      },
+      {
+        "word": "運営する",
+        "reading": "うんえいする",
+        "meaning": "vận hành"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_77",
+    "stt": 77,
+    "level": "N4",
+    "kanji": "働",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "ĐỘNG",
+    "on_reading": "ドウ",
+    "kun_reading": "はたらく",
+    "meaning_vi": "làm việc",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "協働する",
+        "reading": "きょうどうする",
+        "meaning": "cùng tham gia hợp tác"
+      },
+      {
+        "word": "労働する",
+        "reading": "ろうどうする",
+        "meaning": "lao động"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_78",
+    "stt": 78,
+    "level": "N4",
+    "kanji": "送",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TỐNG",
+    "on_reading": "ソウ",
+    "kun_reading": "おくる",
+    "meaning_vi": "gửi, tiễn",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "送料",
+        "reading": "そうりょう",
+        "meaning": "tiền vận chuyển"
+      },
+      {
+        "word": "送る",
+        "reading": "おくる",
+        "meaning": "đưa, tiễn"
+      },
+      {
+        "word": "放送する",
+        "reading": "ほうそうする",
+        "meaning": "phát thanh / thông báo qua loa"
+      },
+      {
+        "word": "送る（避難生活を送る）",
+        "reading": "おくる（ひなんせいかつをおくる）",
+        "meaning": "sống / trải qua (sống cuộc sống tị nạn)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_79",
+    "stt": 79,
+    "level": "N4",
+    "kanji": "待",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "ĐÃI",
+    "on_reading": "タイ",
+    "kun_reading": "まつ",
+    "meaning_vi": "đợi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "お待たせ",
+        "reading": "おまたせ",
+        "meaning": "xin lỗi đã bắt anh (chị) chờ"
+      },
+      {
+        "word": "待ち合わせる",
+        "reading": "まちあわせる",
+        "meaning": "gặp gỡ / hẹn gặp"
+      },
+      {
+        "word": "少々お待ちください",
+        "reading": "しょうしょうおまちください",
+        "meaning": "xin chờ một lát"
+      },
+      {
+        "word": "招待・する",
+        "reading": "しょうたい・する",
+        "meaning": "mời"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_80",
+    "stt": 80,
+    "level": "N4",
+    "kanji": "持",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TRÌ",
+    "on_reading": "ジ",
+    "kun_reading": "もつ",
+    "meaning_vi": "cầm, giữ, mang",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "持つ",
+        "reading": "もつ",
+        "meaning": "cầm, nắm"
+      },
+      {
+        "word": "(お)金持ち",
+        "reading": "(お)かねもち",
+        "meaning": "giàu có"
+      },
+      {
+        "word": "持参する",
+        "reading": "じさんする",
+        "meaning": "mang theo"
+      },
+      {
+        "word": "持ち出す",
+        "reading": "もちだす",
+        "meaning": "mang ra ngoài"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_81",
+    "stt": 81,
+    "level": "N4",
+    "kanji": "開",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "KHAI",
+    "on_reading": "カイ",
+    "kun_reading": "あく / あける / ひらく",
+    "meaning_vi": "mở",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "開く",
+        "reading": "ひらく",
+        "meaning": "mở"
+      },
+      {
+        "word": "開催する",
+        "reading": "かいさいする",
+        "meaning": "tổ chức (sự kiện)"
+      },
+      {
+        "word": "開発する",
+        "reading": "かいはつする",
+        "meaning": "khai thác / phát triển mới"
+      },
+      {
+        "word": "展開する",
+        "reading": "てんかいする",
+        "meaning": "triển khai / diễn biến"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_82",
+    "stt": 82,
+    "level": "N4",
+    "kanji": "閉",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "BẾ",
+    "on_reading": "ヘイ",
+    "kun_reading": "しまる / しめる",
+    "meaning_vi": "đóng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "閉店する",
+        "reading": "へいてんする",
+        "meaning": "đóng cửa hàng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_83",
+    "stt": 83,
+    "level": "N4",
+    "kanji": "消",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TIÊU",
+    "on_reading": "ショウ",
+    "kun_reading": "きえる / けす",
+    "meaning_vi": "tắt, xóa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "消防署",
+        "reading": "しょうぼうしょ",
+        "meaning": "trạm cứu hỏa / cục phòng cháy"
+      },
+      {
+        "word": "解消する",
+        "reading": "かいしょうする",
+        "meaning": "xóa bỏ / giải quyết / giải tỏa"
+      },
+      {
+        "word": "消費する",
+        "reading": "しょうひする",
+        "meaning": "tiêu dùng / tiêu thụ"
+      },
+      {
+        "word": "消去する",
+        "reading": "しょうきょする",
+        "meaning": "xóa bỏ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_84",
+    "stt": 84,
+    "level": "N4",
+    "kanji": "切",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THIẾT",
+    "on_reading": "セツ",
+    "kun_reading": "きる / きれる",
+    "meaning_vi": "cắt",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "切符",
+        "reading": "きっぷ",
+        "meaning": "vé"
+      },
+      {
+        "word": "大切さ",
+        "reading": "たいせつさ",
+        "meaning": "tầm quan trọng"
+      },
+      {
+        "word": "切れる",
+        "reading": "きれる",
+        "meaning": "đứt / hết hạn"
+      },
+      {
+        "word": "乗り切る",
+        "reading": "のりきる",
+        "meaning": "vượt qua"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_85",
+    "stt": 85,
+    "level": "N4",
+    "kanji": "建",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "KIẾN",
+    "on_reading": "ケン",
+    "kun_reading": "たてる / たつ",
+    "meaning_vi": "xây dựng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "建物",
+        "reading": "たてもの",
+        "meaning": "tòa nhà"
+      },
+      {
+        "word": "建築家",
+        "reading": "けんちくか",
+        "meaning": "kiến trúc sư"
+      },
+      {
+        "word": "建てる",
+        "reading": "たてる",
+        "meaning": "xây dựng"
+      },
+      {
+        "word": "建設する",
+        "reading": "けんせつする",
+        "meaning": "xây dựng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_86",
+    "stt": 86,
+    "level": "N4",
+    "kanji": "作",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TÁC",
+    "on_reading": "サク / サ",
+    "kun_reading": "つくる",
+    "meaning_vi": "làm, chế tạo",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "作品",
+        "reading": "さくひん",
+        "meaning": "tác phẩm"
+      },
+      {
+        "word": "作戦",
+        "reading": "さくせん",
+        "meaning": "tác chiến / chiến dịch"
+      },
+      {
+        "word": "作家",
+        "reading": "さっか",
+        "meaning": "tác giả / nhà văn"
+      },
+      {
+        "word": "手作り",
+        "reading": "てづくり",
+        "meaning": "tự tay làm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_87",
+    "stt": 87,
+    "level": "N4",
+    "kanji": "使",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "SỬ",
+    "on_reading": "シ",
+    "kun_reading": "つかう",
+    "meaning_vi": "sử dụng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "大使館",
+        "reading": "たいしかん",
+        "meaning": "đại sứ quán"
+      },
+      {
+        "word": "使命",
+        "reading": "しめい",
+        "meaning": "sứ mệnh"
+      },
+      {
+        "word": "使い道",
+        "reading": "つかいみち",
+        "meaning": "cách dùng"
+      },
+      {
+        "word": "召使い",
+        "reading": "めしつかい",
+        "meaning": "người hầu việc"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_88",
+    "stt": 88,
+    "level": "N4",
+    "kanji": "借",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TÁ",
+    "on_reading": "シャク",
+    "kun_reading": "かりる",
+    "meaning_vi": "mượn, vay",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "借金する",
+        "reading": "しゃっきんする",
+        "meaning": "vay tiền / nợ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_89",
+    "stt": 89,
+    "level": "N4",
+    "kanji": "貸",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THẢI",
+    "on_reading": "タイ",
+    "kun_reading": "かす",
+    "meaning_vi": "cho mượn",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "貸し出し",
+        "reading": "かしだし",
+        "meaning": "cho mượn"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_90",
+    "stt": 90,
+    "level": "N4",
+    "kanji": "売",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "MẠI",
+    "on_reading": "バイ",
+    "kun_reading": "うる / うれる",
+    "meaning_vi": "bán",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "売り場",
+        "reading": "うりば",
+        "meaning": "nơi bán hàng / quầy hàng"
+      },
+      {
+        "word": "発売・する",
+        "reading": "はつばい・する",
+        "meaning": "bán ra / phát hành"
+      },
+      {
+        "word": "売り上げ",
+        "reading": "うりあげ",
+        "meaning": "doanh thu"
+      },
+      {
+        "word": "販売する",
+        "reading": "はんばいする",
+        "meaning": "bán hàng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_91",
+    "stt": 91,
+    "level": "N4",
+    "kanji": "洗",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TẨY",
+    "on_reading": "セン",
+    "kun_reading": "あらう",
+    "meaning_vi": "rửa, giặt",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "洗剤",
+        "reading": "せんざい",
+        "meaning": "xà phòng / nước rửa"
+      },
+      {
+        "word": "お手洗い",
+        "reading": "おてあらい",
+        "meaning": "nhà vệ sinh"
+      },
+      {
+        "word": "洗面台",
+        "reading": "せんめんだい",
+        "meaning": "bồn rửa mặt"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_92",
+    "stt": 92,
+    "level": "N4",
+    "kanji": "着",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TRƯỚC",
+    "on_reading": "チャク",
+    "kun_reading": "きる / つく",
+    "meaning_vi": "mặc, đến nơi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "着く",
+        "reading": "つく",
+        "meaning": "tới nơi"
+      },
+      {
+        "word": "着物",
+        "reading": "きもの",
+        "meaning": "kimono"
+      },
+      {
+        "word": "着替える",
+        "reading": "きがえる",
+        "meaning": "thay (quần, áo)"
+      },
+      {
+        "word": "先着",
+        "reading": "せんちゃく",
+        "meaning": "đăng ký trước tiên"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_93",
+    "stt": 93,
+    "level": "N4",
+    "kanji": "住",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TRÚ",
+    "on_reading": "ジュウ",
+    "kun_reading": "すむ",
+    "meaning_vi": "cư trú, sinh sống",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "住居",
+        "reading": "じゅうきょ",
+        "meaning": "nhà ở"
+      },
+      {
+        "word": "住民",
+        "reading": "じゅうみん",
+        "meaning": "dân cư / cư dân"
+      },
+      {
+        "word": "衣食住",
+        "reading": "いしょくじゅう",
+        "meaning": "ăn mặc ở"
+      },
+      {
+        "word": "在住する",
+        "reading": "ざいじゅうする",
+        "meaning": "đang sinh sống ở..."
+      }
+    ]
+  },
+  {
+    "id": "n4_k_94",
+    "stt": 94,
+    "level": "N4",
+    "kanji": "死",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TỬ",
+    "on_reading": "シ",
+    "kun_reading": "しぬ",
+    "meaning_vi": "chết",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "死亡する",
+        "reading": "しぼうする",
+        "meaning": "tử vong"
+      },
+      {
+        "word": "必死(な)",
+        "reading": "ひっし(な)",
+        "meaning": "cố hết sức / liều mạng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_95",
+    "stt": 95,
+    "level": "N4",
+    "kanji": "知",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TRI",
+    "on_reading": "チ",
+    "kun_reading": "しる",
+    "meaning_vi": "biết",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "知らせる",
+        "reading": "しらせる",
+        "meaning": "cho biết"
+      },
+      {
+        "word": "知り合い",
+        "reading": "しりあい",
+        "meaning": "người quen"
+      },
+      {
+        "word": "知識",
+        "reading": "ちしき",
+        "meaning": "tri thức / kiến thức"
+      },
+      {
+        "word": "知恵",
+        "reading": "ちえ",
+        "meaning": "trí tuệ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_96",
+    "stt": 96,
+    "level": "N4",
+    "kanji": "思",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TƯ",
+    "on_reading": "シ",
+    "kun_reading": "おもう",
+    "meaning_vi": "nghĩ, cảm thấy",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "思い出す",
+        "reading": "おもいだす",
+        "meaning": "nhớ ra"
+      },
+      {
+        "word": "思い",
+        "reading": "おもい",
+        "meaning": "tâm tư / tình cảm / suy nghĩ"
+      },
+      {
+        "word": "片思い",
+        "reading": "かたおもい",
+        "meaning": "yêu đơn phương"
+      },
+      {
+        "word": "思わず",
+        "reading": "おもわず",
+        "meaning": "vô tình / vô ý"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_97",
+    "stt": 97,
+    "level": "N4",
+    "kanji": "考",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "KHẢO",
+    "on_reading": "コウ",
+    "kun_reading": "かんがえる",
+    "meaning_vi": "suy nghĩ, cân nhắc",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "考える",
+        "reading": "かんがえる",
+        "meaning": "suy nghĩ"
+      },
+      {
+        "word": "参考",
+        "reading": "さんこう",
+        "meaning": "tham khảo"
+      },
+      {
+        "word": "参考書",
+        "reading": "さんこうしょ",
+        "meaning": "tài liệu / sách tham khảo"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_98",
+    "stt": 98,
+    "level": "N4",
+    "kanji": "教",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "GIÁO",
+    "on_reading": "キョウ",
+    "kun_reading": "おしえる / おそわる",
+    "meaning_vi": "dạy, được dạy",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "教授",
+        "reading": "きょうじゅ",
+        "meaning": "giáo sư"
+      },
+      {
+        "word": "教育",
+        "reading": "きょういく",
+        "meaning": "giáo dục"
+      },
+      {
+        "word": "教科書",
+        "reading": "きょうかしょ",
+        "meaning": "sách giáo khoa"
+      },
+      {
+        "word": "教える",
+        "reading": "おしえる",
+        "meaning": "dạy, chỉ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_99",
+    "stt": 99,
+    "level": "N4",
+    "kanji": "習",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TẬP",
+    "on_reading": "シュウ",
+    "kun_reading": "ならう",
+    "meaning_vi": "học tập, luyện tập",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "習慣",
+        "reading": "しゅうかん",
+        "meaning": "tập quán, thói quen"
+      },
+      {
+        "word": "復習・する",
+        "reading": "ふくしゅう・する",
+        "meaning": "ôn tập"
+      },
+      {
+        "word": "予習・する",
+        "reading": "よしゅう・する",
+        "meaning": "học trước"
+      },
+      {
+        "word": "講習",
+        "reading": "こうしゅう",
+        "meaning": "buổi hướng dẫn / tập huấn"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_100",
+    "stt": 100,
+    "level": "N4",
+    "kanji": "集",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TẬP",
+    "on_reading": "シュウ",
+    "kun_reading": "あつまる / あつめる",
+    "meaning_vi": "tập hợp",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "募集・する",
+        "reading": "ぼしゅう・する",
+        "meaning": "tuyển dụng"
+      },
+      {
+        "word": "集中する",
+        "reading": "しゅうちゅうする",
+        "meaning": "tập trung"
+      },
+      {
+        "word": "収集する",
+        "reading": "しゅうしゅうする",
+        "meaning": "thu thập / thu gom"
+      },
+      {
+        "word": "結集する",
+        "reading": "けっしゅうする",
+        "meaning": "tập trung lại / quy tụ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_101",
+    "stt": 101,
+    "level": "N4",
+    "kanji": "試",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "THÍ",
+    "on_reading": "シ",
+    "kun_reading": "ためす",
+    "meaning_vi": "thử, thi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "試験",
+        "reading": "しけん",
+        "meaning": "kỳ thi"
+      },
+      {
+        "word": "日本語能力試験",
+        "reading": "にほんごのうりょくしけん",
+        "meaning": "cuộc thi năng lực tiếng Nhật"
+      },
+      {
+        "word": "試す",
+        "reading": "ためす",
+        "meaning": "thử / thử nghiệm"
+      },
+      {
+        "word": "試み",
+        "reading": "こころみ",
+        "meaning": "thử nghiệm / nỗ lực"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_102",
+    "stt": 102,
+    "level": "N4",
+    "kanji": "写",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "TẢ",
+    "on_reading": "シャ",
+    "kun_reading": "うつす / うつる",
+    "meaning_vi": "sao chép, chụp ảnh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "試写会",
+        "reading": "ししゃかい",
+        "meaning": "hội chiếu phim thử trước khi công khai"
+      },
+      {
+        "word": "写真立て",
+        "reading": "しゃしんたて",
+        "meaning": "khung ảnh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_103",
+    "stt": 103,
+    "level": "N4",
+    "kanji": "映",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "ÁNH",
+    "on_reading": "エイ",
+    "kun_reading": "うつる / うつす",
+    "meaning_vi": "phản chiếu, chiếu phim",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "上映する",
+        "reading": "じょうえいする",
+        "meaning": "chiếu phim"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_104",
+    "stt": 104,
+    "level": "N4",
+    "kanji": "歌",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "CA",
+    "on_reading": "カ",
+    "kun_reading": "うた / うたう",
+    "meaning_vi": "bài hát, hát",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_105",
+    "stt": 105,
+    "level": "N4",
+    "kanji": "泳",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "VỊNH",
+    "on_reading": "エイ",
+    "kun_reading": "およぐ",
+    "meaning_vi": "bơi",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_106",
+    "stt": 106,
+    "level": "N4",
+    "kanji": "答",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "ĐÁP",
+    "on_reading": "トウ",
+    "kun_reading": "こたえる / こたえ",
+    "meaning_vi": "trả lời",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "答え",
+        "reading": "こたえ",
+        "meaning": "câu trả lời"
+      },
+      {
+        "word": "回答する",
+        "reading": "かいとうする",
+        "meaning": "trả lời / hồi đáp"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_107",
+    "stt": 107,
+    "level": "N4",
+    "kanji": "問",
+    "topic_id": "2.4",
+    "topic": "Động từ & Hành động",
+    "han_viet": "VẤN",
+    "on_reading": "モン",
+    "kun_reading": "とう / とい",
+    "meaning_vi": "hỏi, câu hỏi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "問題",
+        "reading": "もんだい",
+        "meaning": "vấn đề"
+      },
+      {
+        "word": "問い合わせ",
+        "reading": "といあわせ",
+        "meaning": "hỏi đáp"
+      },
+      {
+        "word": "質問・する",
+        "reading": "しつもん・する",
+        "meaning": "đặt câu hỏi"
+      },
+      {
+        "word": "疑問",
+        "reading": "ぎもん",
+        "meaning": "sự nghi vấn / thắc mắc"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_108",
+    "stt": 108,
+    "level": "N4",
+    "kanji": "早",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "TẢO",
+    "on_reading": "ソウ",
+    "kun_reading": "はやい",
+    "meaning_vi": "sớm",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "早割",
+        "reading": "はやわり",
+        "meaning": "khuyến mãi (đặt sớm)"
+      },
+      {
+        "word": "朝早く",
+        "reading": "あさはやく",
+        "meaning": "sáng sớm"
+      },
+      {
+        "word": "早朝",
+        "reading": "そうちょう",
+        "meaning": "sáng sớm"
+      },
+      {
+        "word": "早速",
+        "reading": "さっそく",
+        "meaning": "nhanh chóng / ngay"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_109",
+    "stt": 109,
+    "level": "N4",
+    "kanji": "明",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "MINH",
+    "on_reading": "メイ / ミョウ",
+    "kun_reading": "あかるい",
+    "meaning_vi": "sáng sủa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "説明会",
+        "reading": "せつめいかい",
+        "meaning": "buổi thuyết trình"
+      },
+      {
+        "word": "明るい",
+        "reading": "あかるい",
+        "meaning": "sáng sủa"
+      },
+      {
+        "word": "説明・する",
+        "reading": "せつめい・する",
+        "meaning": "giải thích"
+      },
+      {
+        "word": "発明・する",
+        "reading": "はつめい・する",
+        "meaning": "phát minh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_110",
+    "stt": 110,
+    "level": "N4",
+    "kanji": "暗",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "ÁM",
+    "on_reading": "アン",
+    "kun_reading": "くらい",
+    "meaning_vi": "tối",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_111",
+    "stt": 111,
+    "level": "N4",
+    "kanji": "暑",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "THỬ",
+    "on_reading": "ショ",
+    "kun_reading": "あつい",
+    "meaning_vi": "nóng (thời tiết)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "猛暑",
+        "reading": "もうしょ",
+        "meaning": "rất nóng / cực nóng"
+      },
+      {
+        "word": "蒸し暑い",
+        "reading": "むしあつい",
+        "meaning": "oi bức / nóng ẩm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_112",
+    "stt": 112,
+    "level": "N4",
+    "kanji": "寒",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "HÀN",
+    "on_reading": "カン",
+    "kun_reading": "さむい",
+    "meaning_vi": "lạnh (thời tiết)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "肌寒い",
+        "reading": "はだざむい",
+        "meaning": "hơi lạnh, hơi gai lạnh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_113",
+    "stt": 113,
+    "level": "N4",
+    "kanji": "楽",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "LẠC",
+    "on_reading": "ラク / ガク",
+    "kun_reading": "たのしい",
+    "meaning_vi": "vui vẻ, thoải mái",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "楽器",
+        "reading": "がっき",
+        "meaning": "nhạc cụ"
+      },
+      {
+        "word": "楽しむ",
+        "reading": "たのしむ",
+        "meaning": "vui vẻ / tận hưởng"
+      },
+      {
+        "word": "娯楽",
+        "reading": "ごらく",
+        "meaning": "giải trí / du hý"
+      },
+      {
+        "word": "楽(な)",
+        "reading": "らく(な)",
+        "meaning": "thoải mái / dễ chịu"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_114",
+    "stt": 114,
+    "level": "N4",
+    "kanji": "悪",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "ÁC",
+    "on_reading": "アク",
+    "kun_reading": "わるい",
+    "meaning_vi": "xấu, tệ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "悪意",
+        "reading": "あくい",
+        "meaning": "ý đồ xấu"
+      },
+      {
+        "word": "悪影響",
+        "reading": "あくえいきょう",
+        "meaning": "ảnh hưởng xấu"
+      },
+      {
+        "word": "悪いけど",
+        "reading": "わるいけど",
+        "meaning": "xin lỗi nhưng mà... (trước khi nhờ vả)"
+      },
+      {
+        "word": "悪用する",
+        "reading": "あくようする",
+        "meaning": "dùng vào mục đích xấu / lợi dụng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_115",
+    "stt": 115,
+    "level": "N4",
+    "kanji": "正",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "CHÍNH",
+    "on_reading": "セイ / ショウ",
+    "kun_reading": "ただしい",
+    "meaning_vi": "đúng, chính xác",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "正しい",
+        "reading": "ただしい",
+        "meaning": "đúng, chính xác"
+      },
+      {
+        "word": "(お)正月",
+        "reading": "(お)しょうがつ",
+        "meaning": "Tết"
+      },
+      {
+        "word": "正面",
+        "reading": "しょうめん",
+        "meaning": "chính diện / mặt tiền"
+      },
+      {
+        "word": "正体",
+        "reading": "しょうたい",
+        "meaning": "thực chất / chân tướng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_116",
+    "stt": 116,
+    "level": "N4",
+    "kanji": "強",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "CƯỜNG",
+    "on_reading": "キョウ / ゴウ",
+    "kun_reading": "つよい",
+    "meaning_vi": "mạnh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "強火",
+        "reading": "つよび",
+        "meaning": "lửa to"
+      },
+      {
+        "word": "強み",
+        "reading": "つよみ",
+        "meaning": "sở trường / điểm mạnh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_117",
+    "stt": 117,
+    "level": "N4",
+    "kanji": "弱",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "NHƯỢC",
+    "on_reading": "ジャク",
+    "kun_reading": "よわい",
+    "meaning_vi": "yếu",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "弱火",
+        "reading": "よわび",
+        "meaning": "lửa nhỏ"
+      },
+      {
+        "word": "弱い",
+        "reading": "よわい",
+        "meaning": "yếu"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_118",
+    "stt": 118,
+    "level": "N4",
+    "kanji": "重",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "TRỌNG",
+    "on_reading": "ジュウ / チョウ",
+    "kun_reading": "おもい / かさねる",
+    "meaning_vi": "nặng, chồng lên",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "重い",
+        "reading": "おもい",
+        "meaning": "nặng"
+      },
+      {
+        "word": "体重",
+        "reading": "たいじゅう",
+        "meaning": "cân nặng cơ thể"
+      },
+      {
+        "word": "重点",
+        "reading": "じゅうてん",
+        "meaning": "trọng điểm"
+      },
+      {
+        "word": "重視する",
+        "reading": "じゅうしする",
+        "meaning": "chú trọng / coi trọng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_119",
+    "stt": 119,
+    "level": "N4",
+    "kanji": "軽",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "KHINH",
+    "on_reading": "ケイ",
+    "kun_reading": "かるい",
+    "meaning_vi": "nhẹ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "軽い",
+        "reading": "かるい",
+        "meaning": "nhẹ"
+      },
+      {
+        "word": "気軽(な)",
+        "reading": "きがる(な)",
+        "meaning": "dễ dàng / thoải mái / không ngại"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_120",
+    "stt": 120,
+    "level": "N4",
+    "kanji": "広",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "QUẢNG",
+    "on_reading": "コウ",
+    "kun_reading": "ひろい",
+    "meaning_vi": "rộng",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "広場",
+        "reading": "ひろば",
+        "meaning": "quảng trường"
+      },
+      {
+        "word": "広がる",
+        "reading": "ひろがる",
+        "meaning": "trải rộng ra"
+      },
+      {
+        "word": "広げる",
+        "reading": "ひろげる",
+        "meaning": "mở rộng ra / giang rộng"
+      },
+      {
+        "word": "顔が広い",
+        "reading": "かおがひろい",
+        "meaning": "quen biết rộng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_121",
+    "stt": 121,
+    "level": "N4",
+    "kanji": "低",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "ĐÊ",
+    "on_reading": "テイ",
+    "kun_reading": "ひくい",
+    "meaning_vi": "thấp",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "低成長",
+        "reading": "ていせいちょう",
+        "meaning": "tăng trưởng thấp"
+      },
+      {
+        "word": "最低(な)",
+        "reading": "さいてい(な)",
+        "meaning": "thấp nhất, tồi tệ nhất"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_122",
+    "stt": 122,
+    "level": "N4",
+    "kanji": "短",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "ĐOẢN",
+    "on_reading": "タン",
+    "kun_reading": "みじかい",
+    "meaning_vi": "ngắn",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "短期",
+        "reading": "たんき",
+        "meaning": "ngắn hạn"
+      },
+      {
+        "word": "短大",
+        "reading": "たんだい",
+        "meaning": "đại học ngắn hạn / cao đẳng"
+      },
+      {
+        "word": "気が短い",
+        "reading": "きがみじかい",
+        "meaning": "nóng tính"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_123",
+    "stt": 123,
+    "level": "N4",
+    "kanji": "太",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "THÁI",
+    "on_reading": "タイ / タ",
+    "kun_reading": "ふとい / ふとる",
+    "meaning_vi": "to, béo, dày",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "太る",
+        "reading": "ふとる",
+        "meaning": "béo"
+      },
+      {
+        "word": "太鼓",
+        "reading": "たいこ",
+        "meaning": "trống (môn đánh trống)"
+      },
+      {
+        "word": "太陽",
+        "reading": "たいよう",
+        "meaning": "mặt trời"
+      },
+      {
+        "word": "太陽光",
+        "reading": "たいようこう",
+        "meaning": "ánh sáng mặt trời / năng lượng mặt trời"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_124",
+    "stt": 124,
+    "level": "N4",
+    "kanji": "近",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "CẬN",
+    "on_reading": "キン",
+    "kun_reading": "ちかい",
+    "meaning_vi": "gần",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "近所",
+        "reading": "きんじょ",
+        "meaning": "hàng xóm"
+      },
+      {
+        "word": "近年",
+        "reading": "きんねん",
+        "meaning": "những năm gần đây"
+      },
+      {
+        "word": "近況",
+        "reading": "きんきょう",
+        "meaning": "tình hình gần đây"
+      },
+      {
+        "word": "近づく",
+        "reading": "ちかづく",
+        "meaning": "đến gần / lại gần"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_125",
+    "stt": 125,
+    "level": "N4",
+    "kanji": "遠",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "VIỄN",
+    "on_reading": "エン",
+    "kun_reading": "とおい",
+    "meaning_vi": "xa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "遠く",
+        "reading": "とおく",
+        "meaning": "xa"
+      },
+      {
+        "word": "遠慮・する",
+        "reading": "えんりょ・する",
+        "meaning": "làm khách / ngại ngùng"
+      },
+      {
+        "word": "遠足",
+        "reading": "えんそく",
+        "meaning": "tham quan / dã ngoại"
+      },
+      {
+        "word": "遠方",
+        "reading": "えんぽう",
+        "meaning": "vùng xa"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_126",
+    "stt": 126,
+    "level": "N4",
+    "kanji": "赤",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "XÍCH",
+    "on_reading": "セキ",
+    "kun_reading": "あか / あかい",
+    "meaning_vi": "màu đỏ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "赤ちゃん",
+        "reading": "あかちゃん",
+        "meaning": "đứa bé sơ sinh"
+      },
+      {
+        "word": "(お)赤飯",
+        "reading": "(お)せきはん",
+        "meaning": "cơm gạo đỏ (xôi đậu đỏ)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_127",
+    "stt": 127,
+    "level": "N4",
+    "kanji": "青",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "THANH",
+    "on_reading": "セイ / ショウ",
+    "kun_reading": "あお / あおい",
+    "meaning_vi": "màu xanh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "青空",
+        "reading": "あおぞら",
+        "meaning": "trời xanh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_128",
+    "stt": 128,
+    "level": "N4",
+    "kanji": "黒",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "HẮC",
+    "on_reading": "コク",
+    "kun_reading": "くろ / くろい",
+    "meaning_vi": "màu đen",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "黒字",
+        "reading": "くろじ",
+        "meaning": "có lãi / thặng dư"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_129",
+    "stt": 129,
+    "level": "N4",
+    "kanji": "色",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "SẮC",
+    "on_reading": "ショク / シキ",
+    "kun_reading": "いろ",
+    "meaning_vi": "màu sắc",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "色",
+        "reading": "いろ",
+        "meaning": "màu sắc"
+      },
+      {
+        "word": "灰色",
+        "reading": "はいいろ",
+        "meaning": "màu xám"
+      },
+      {
+        "word": "色違い",
+        "reading": "いろちがい",
+        "meaning": "màu khác / khác màu"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_130",
+    "stt": 130,
+    "level": "N4",
+    "kanji": "便",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "TIỆN",
+    "on_reading": "ベン / ビン",
+    "kun_reading": "たより",
+    "meaning_vi": "tiện lợi, chuyến/thư",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "便箋",
+        "reading": "びんせん",
+        "meaning": "giấy viết thư"
+      },
+      {
+        "word": "郵便物",
+        "reading": "ゆうびんぶつ",
+        "meaning": "bưu phẩm"
+      },
+      {
+        "word": "宅配便",
+        "reading": "たくはいびん",
+        "meaning": "chuyển phát nhanh"
+      },
+      {
+        "word": "簡易便器",
+        "reading": "かんいべんき",
+        "meaning": "bồn vệ sinh đơn giản"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_131",
+    "stt": 131,
+    "level": "N4",
+    "kanji": "利",
+    "topic_id": "2.5",
+    "topic": "Tính từ, Màu sắc & Trạng thái",
+    "han_viet": "LỢI",
+    "on_reading": "リ",
+    "kun_reading": "きく",
+    "meaning_vi": "lợi ích, thuận lợi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "不利(な)",
+        "reading": "ふり(な)",
+        "meaning": "bất lợi"
+      },
+      {
+        "word": "利用・する",
+        "reading": "りよう・する",
+        "meaning": "sử dụng"
+      },
+      {
+        "word": "利点",
+        "reading": "りてん",
+        "meaning": "lợi điểm / ưu điểm"
+      },
+      {
+        "word": "利益",
+        "reading": "りえき",
+        "meaning": "lợi ích / lợi nhuận"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_132",
+    "stt": 132,
+    "level": "N4",
+    "kanji": "勉",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "MIỄN",
+    "on_reading": "ベン",
+    "kun_reading": "—",
+    "meaning_vi": "gắng sức (勉強)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "〜以外（勉強以外）",
+        "reading": "〜いがい（べんきょういがい）",
+        "meaning": "ngoài ~ (ngoài việc học)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_133",
+    "stt": 133,
+    "level": "N4",
+    "kanji": "研",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "NGHIÊN",
+    "on_reading": "ケン",
+    "kun_reading": "とぐ",
+    "meaning_vi": "nghiên cứu, mài",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "研究・する",
+        "reading": "けんきゅう・する",
+        "meaning": "nghiên cứu"
+      },
+      {
+        "word": "研修する",
+        "reading": "けんしゅうする",
+        "meaning": "đào tạo, huấn luyện"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_134",
+    "stt": 134,
+    "level": "N4",
+    "kanji": "究",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "CỨU",
+    "on_reading": "キュウ",
+    "kun_reading": "—",
+    "meaning_vi": "nghiên cứu",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "研究・する",
+        "reading": "けんきゅう・する",
+        "meaning": "nghiên cứu"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_135",
+    "stt": 135,
+    "level": "N4",
+    "kanji": "験",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "NGHIỆM",
+    "on_reading": "ケン",
+    "kun_reading": "—",
+    "meaning_vi": "kiểm tra, thi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "試験",
+        "reading": "しけん",
+        "meaning": "kỳ thi"
+      },
+      {
+        "word": "日本語能力試験",
+        "reading": "にほんごのうりょくしけん",
+        "meaning": "cuộc thi năng lực tiếng Nhật"
+      },
+      {
+        "word": "体験・する",
+        "reading": "たいけん・する",
+        "meaning": "trải nghiệm"
+      },
+      {
+        "word": "受験・する",
+        "reading": "じゅけん・する",
+        "meaning": "dự thi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_136",
+    "stt": 136,
+    "level": "N4",
+    "kanji": "文",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "VĂN",
+    "on_reading": "ブン / モン",
+    "kun_reading": "ふみ",
+    "meaning_vi": "câu, văn chương",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "文化",
+        "reading": "ぶんか",
+        "meaning": "văn hóa"
+      },
+      {
+        "word": "注文・する",
+        "reading": "ちゅうもん・する",
+        "meaning": "đặt hàng / đặt món"
+      },
+      {
+        "word": "文章",
+        "reading": "ぶんしょう",
+        "meaning": "câu văn / đoạn văn"
+      },
+      {
+        "word": "回文",
+        "reading": "かいぶん",
+        "meaning": "câu đối xứng (đọc xuôi ngược giống nhau)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_137",
+    "stt": 137,
+    "level": "N4",
+    "kanji": "字",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "TỰ",
+    "on_reading": "ジ",
+    "kun_reading": "あざ",
+    "meaning_vi": "chữ viết",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "字幕",
+        "reading": "じまく",
+        "meaning": "phụ đề"
+      },
+      {
+        "word": "数字",
+        "reading": "すうじ",
+        "meaning": "số / chữ số"
+      },
+      {
+        "word": "文字",
+        "reading": "もじ",
+        "meaning": "chữ / ký tự"
+      },
+      {
+        "word": "黒字",
+        "reading": "くろじ",
+        "meaning": "có lãi / thặng dư"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_138",
+    "stt": 138,
+    "level": "N4",
+    "kanji": "漢",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "HÁN",
+    "on_reading": "カン",
+    "kun_reading": "—",
+    "meaning_vi": "chữ Hán",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_139",
+    "stt": 139,
+    "level": "N4",
+    "kanji": "英",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "ANH",
+    "on_reading": "エイ",
+    "kun_reading": "—",
+    "meaning_vi": "nước Anh, tiếng Anh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "英会話",
+        "reading": "えいかいわ",
+        "meaning": "hội thoại tiếng Anh"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_140",
+    "stt": 140,
+    "level": "N4",
+    "kanji": "意",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "Ý",
+    "on_reading": "イ",
+    "kun_reading": "—",
+    "meaning_vi": "ý nghĩa, ý kiến",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "意見",
+        "reading": "いけん",
+        "meaning": "ý kiến"
+      },
+      {
+        "word": "意味",
+        "reading": "いみ",
+        "meaning": "ý nghĩa"
+      },
+      {
+        "word": "ご注意ください",
+        "reading": "ごちゅういください",
+        "meaning": "hãy chú ý"
+      },
+      {
+        "word": "得意(な)",
+        "reading": "とくい(な)",
+        "meaning": "giỏi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_141",
+    "stt": 141,
+    "level": "N4",
+    "kanji": "説",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "THUYẾT",
+    "on_reading": "セツ",
+    "kun_reading": "とく",
+    "meaning_vi": "giải thích",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "説明会",
+        "reading": "せつめいかい",
+        "meaning": "buổi thuyết trình"
+      },
+      {
+        "word": "説明・する",
+        "reading": "せつめい・する",
+        "meaning": "giải thích"
+      },
+      {
+        "word": "解説する",
+        "reading": "かいせつする",
+        "meaning": "giải thích / bình luận"
+      },
+      {
+        "word": "説得する",
+        "reading": "せっとくする",
+        "meaning": "thuyết phục"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_142",
+    "stt": 142,
+    "level": "N4",
+    "kanji": "題",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "ĐỀ",
+    "on_reading": "ダイ",
+    "kun_reading": "—",
+    "meaning_vi": "đề bài, chủ đề",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "問題",
+        "reading": "もんだい",
+        "meaning": "vấn đề"
+      },
+      {
+        "word": "飲み放題",
+        "reading": "のみほうだい",
+        "meaning": "uống thoải mái (bufef t đồ uống)"
+      },
+      {
+        "word": "話題",
+        "reading": "わだい",
+        "meaning": "đề tài / chủ đề trò chuyện"
+      },
+      {
+        "word": "本題",
+        "reading": "ほんだい",
+        "meaning": "chủ đề chính"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_143",
+    "stt": 143,
+    "level": "N4",
+    "kanji": "図",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "ĐỒ",
+    "on_reading": "ズ / ト",
+    "kun_reading": "はかる",
+    "meaning_vi": "hình vẽ, bản đồ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "世界地図",
+        "reading": "せかいちず",
+        "meaning": "bản đồ thế giới"
+      },
+      {
+        "word": "意図する",
+        "reading": "いとする",
+        "meaning": "ý đồ / định hướng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_144",
+    "stt": 144,
+    "level": "N4",
+    "kanji": "画",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "HỌA",
+    "on_reading": "ガ / カク",
+    "kun_reading": "—",
+    "meaning_vi": "tranh, kế hoạch",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "画面",
+        "reading": "がめん",
+        "meaning": "màn hình"
+      },
+      {
+        "word": "漫画家",
+        "reading": "まんがか",
+        "meaning": "nhà viết truyện tranh"
+      },
+      {
+        "word": "絵画",
+        "reading": "かいが",
+        "meaning": "tranh vẽ / hội họa"
+      },
+      {
+        "word": "画家",
+        "reading": "がか",
+        "meaning": "họa sĩ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_145",
+    "stt": 145,
+    "level": "N4",
+    "kanji": "真",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "CHÂN",
+    "on_reading": "シン",
+    "kun_reading": "ま",
+    "meaning_vi": "thật, chính giữa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "写真立て",
+        "reading": "しゃしんたて",
+        "meaning": "khung ảnh"
+      },
+      {
+        "word": "真似する",
+        "reading": "まねする",
+        "meaning": "bắt chước"
+      },
+      {
+        "word": "真剣(な)",
+        "reading": "しんけん(な)",
+        "meaning": "nghiêm túc / thận trọng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_146",
+    "stt": 146,
+    "level": "N4",
+    "kanji": "紙",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "CHỈ",
+    "on_reading": "シ",
+    "kun_reading": "かみ",
+    "meaning_vi": "giấy",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "紙",
+        "reading": "かみ",
+        "meaning": "tờ giấy"
+      },
+      {
+        "word": "和紙",
+        "reading": "わし",
+        "meaning": "giấy Nhật"
+      },
+      {
+        "word": "紙面",
+        "reading": "しめん",
+        "meaning": "mặt giấy / mặt báo"
+      },
+      {
+        "word": "包装紙",
+        "reading": "ほうそうし",
+        "meaning": "giấy bọc / giấy gói quà"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_147",
+    "stt": 147,
+    "level": "N4",
+    "kanji": "音",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "ÂM",
+    "on_reading": "オン",
+    "kun_reading": "おと / ね",
+    "meaning_vi": "âm thanh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "発音・する",
+        "reading": "はつおん・する",
+        "meaning": "phát âm"
+      },
+      {
+        "word": "音声",
+        "reading": "おんせい",
+        "meaning": "âm thanh"
+      },
+      {
+        "word": "本音",
+        "reading": "ほんね",
+        "meaning": "bản chất / suy nghĩ thật lòng"
+      },
+      {
+        "word": "立てる（音を立てる）",
+        "reading": "たてる（おとをたてる）",
+        "meaning": "gây (gây ra tiếng)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_148",
+    "stt": 148,
+    "level": "N4",
+    "kanji": "声",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "THANH",
+    "on_reading": "セイ / ショウ",
+    "kun_reading": "こえ",
+    "meaning_vi": "giọng nói",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "音声",
+        "reading": "おんせい",
+        "meaning": "âm thanh"
+      },
+      {
+        "word": "歓声",
+        "reading": "かんせい",
+        "meaning": "tiếng cổ vũ / reo hò"
+      },
+      {
+        "word": "大声",
+        "reading": "おおごえ",
+        "meaning": "tiếng hét / tiếng lớn"
+      },
+      {
+        "word": "掛け声",
+        "reading": "かけごえ",
+        "meaning": "tiếng hô cổ vũ / tiếng hò hét"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_149",
+    "stt": 149,
+    "level": "N4",
+    "kanji": "仕",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "SĨ",
+    "on_reading": "シ",
+    "kun_reading": "つかえる",
+    "meaning_vi": "phục vụ (仕事)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "仕方がない",
+        "reading": "しかたがない",
+        "meaning": "không còn cách nào khác"
+      },
+      {
+        "word": "仕方",
+        "reading": "しかた",
+        "meaning": "cách làm"
+      },
+      {
+        "word": "仕組み",
+        "reading": "しくみ",
+        "meaning": "cơ cấu / cơ chế"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_150",
+    "stt": 150,
+    "level": "N4",
+    "kanji": "事",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "SỰ",
+    "on_reading": "ジ",
+    "kun_reading": "こと",
+    "meaning_vi": "sự việc",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "家事",
+        "reading": "かじ",
+        "meaning": "việc nhà"
+      },
+      {
+        "word": "行事",
+        "reading": "ぎょうじ",
+        "meaning": "lễ hội, sự kiện"
+      },
+      {
+        "word": "火事",
+        "reading": "かじ",
+        "meaning": "hỏa hoạn"
+      },
+      {
+        "word": "事情",
+        "reading": "じじょう",
+        "meaning": "tình hình"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_151",
+    "stt": 151,
+    "level": "N4",
+    "kanji": "業",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "NGHIỆP",
+    "on_reading": "ギョウ",
+    "kun_reading": "わざ",
+    "meaning_vi": "công việc, ngành nghề",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "営業中",
+        "reading": "えいぎょうちゅう",
+        "meaning": "đang hoạt động / đang mở cửa"
+      },
+      {
+        "word": "商業",
+        "reading": "しょうぎょう",
+        "meaning": "thương mại"
+      },
+      {
+        "word": "産業",
+        "reading": "さんぎょう",
+        "meaning": "ngành sản xuất / công nghiệp"
+      },
+      {
+        "word": "企業",
+        "reading": "きぎょう",
+        "meaning": "doanh nghiệp"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_152",
+    "stt": 152,
+    "level": "N4",
+    "kanji": "工",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "CÔNG",
+    "on_reading": "コウ / ク",
+    "kun_reading": "—",
+    "meaning_vi": "công nghiệp",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "工場",
+        "reading": "こうじょう",
+        "meaning": "nhà máy"
+      },
+      {
+        "word": "工業",
+        "reading": "こうぎょう",
+        "meaning": "công nghiệp"
+      },
+      {
+        "word": "工事する",
+        "reading": "こうじする",
+        "meaning": "xây dựng, thi công"
+      },
+      {
+        "word": "工夫する",
+        "reading": "くふうする",
+        "meaning": "bố trí công phu / sáng tạo cách làm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_153",
+    "stt": 153,
+    "level": "N4",
+    "kanji": "銀",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "NGÂN",
+    "on_reading": "ギン",
+    "kun_reading": "—",
+    "meaning_vi": "bạc, ngân hàng",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_154",
+    "stt": 154,
+    "level": "N4",
+    "kanji": "計",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "KẾ",
+    "on_reading": "ケイ",
+    "kun_reading": "はかる",
+    "meaning_vi": "tính toán, đồng hồ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "腕時計",
+        "reading": "うでどけい",
+        "meaning": "đồng hồ đeo tay"
+      },
+      {
+        "word": "万歩計",
+        "reading": "まんぽけい",
+        "meaning": "máy đo bước đi bộ"
+      },
+      {
+        "word": "体脂肪計",
+        "reading": "たいしぼうけい",
+        "meaning": "máy đo lượng mỡ trong cơ thể"
+      },
+      {
+        "word": "計算・する",
+        "reading": "けいさん・する",
+        "meaning": "tính toán"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_155",
+    "stt": 155,
+    "level": "N4",
+    "kanji": "品",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "PHẨM",
+    "on_reading": "ヒン",
+    "kun_reading": "しな",
+    "meaning_vi": "sản phẩm, hàng hóa",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "商品",
+        "reading": "しょうひん",
+        "meaning": "sản phẩm"
+      },
+      {
+        "word": "食品",
+        "reading": "しょくひん",
+        "meaning": "thực phẩm"
+      },
+      {
+        "word": "化粧品",
+        "reading": "けしょうひん",
+        "meaning": "mỹ phẩm"
+      },
+      {
+        "word": "食料品",
+        "reading": "しょくりょうひん",
+        "meaning": "thực phẩm"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_156",
+    "stt": 156,
+    "level": "N4",
+    "kanji": "物",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "VẬT",
+    "on_reading": "ブツ / モツ",
+    "kun_reading": "もの",
+    "meaning_vi": "đồ vật",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "建物",
+        "reading": "たてもの",
+        "meaning": "tòa nhà"
+      },
+      {
+        "word": "着物",
+        "reading": "きもの",
+        "meaning": "kimono"
+      },
+      {
+        "word": "物価",
+        "reading": "ぶっか",
+        "meaning": "giá cả"
+      },
+      {
+        "word": "置物",
+        "reading": "おきもの",
+        "meaning": "đồ trang trí"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_157",
+    "stt": 157,
+    "level": "N4",
+    "kanji": "服",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "PHỤC",
+    "on_reading": "フク",
+    "kun_reading": "—",
+    "meaning_vi": "quần áo",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "洋服",
+        "reading": "ようふく",
+        "meaning": "quần áo âu"
+      },
+      {
+        "word": "服装",
+        "reading": "ふくそう",
+        "meaning": "trang phục"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_158",
+    "stt": 158,
+    "level": "N4",
+    "kanji": "薬",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "DƯỢC",
+    "on_reading": "ヤク",
+    "kun_reading": "くすり",
+    "meaning_vi": "thuốc",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_159",
+    "stt": 159,
+    "level": "N4",
+    "kanji": "飯",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "PHẠN",
+    "on_reading": "ハン",
+    "kun_reading": "めし",
+    "meaning_vi": "cơm, bữa ăn",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "(お)赤飯",
+        "reading": "(お)せきはん",
+        "meaning": "cơm gạo đỏ (xôi đậu đỏ)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_160",
+    "stt": 160,
+    "level": "N4",
+    "kanji": "肉",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "NHỤC",
+    "on_reading": "ニク",
+    "kun_reading": "—",
+    "meaning_vi": "thịt",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "肉じゃが",
+        "reading": "にくじゃが",
+        "meaning": "thịt và khoai tây"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_161",
+    "stt": 161,
+    "level": "N4",
+    "kanji": "菜",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "THÁI",
+    "on_reading": "サイ",
+    "kun_reading": "な",
+    "meaning_vi": "rau",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n4_k_162",
+    "stt": 162,
+    "level": "N4",
+    "kanji": "茶",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "TRÀ",
+    "on_reading": "チャ / サ",
+    "kun_reading": "—",
+    "meaning_vi": "trà",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "茶道",
+        "reading": "さどう",
+        "meaning": "trà đạo"
+      },
+      {
+        "word": "茶碗",
+        "reading": "ちゃわん",
+        "meaning": "cái bát"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_163",
+    "stt": 163,
+    "level": "N4",
+    "kanji": "味",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "VỊ",
+    "on_reading": "ミ",
+    "kun_reading": "あじ",
+    "meaning_vi": "hương vị",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "味",
+        "reading": "あじ",
+        "meaning": "vị"
+      },
+      {
+        "word": "意味",
+        "reading": "いみ",
+        "meaning": "ý nghĩa"
+      },
+      {
+        "word": "興味",
+        "reading": "きょうみ",
+        "meaning": "sở thích, quan tâm"
+      },
+      {
+        "word": "三味線",
+        "reading": "しゃみせん",
+        "meaning": "đàn tam vị tuyến"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_164",
+    "stt": 164,
+    "level": "N4",
+    "kanji": "料",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "LIỆU",
+    "on_reading": "リョウ",
+    "kun_reading": "—",
+    "meaning_vi": "nguyên liệu, chi phí",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "送料",
+        "reading": "そうりょう",
+        "meaning": "tiền vận chuyển"
+      },
+      {
+        "word": "給料",
+        "reading": "きゅうりょう",
+        "meaning": "lương"
+      },
+      {
+        "word": "資料",
+        "reading": "しりょう",
+        "meaning": "tài liệu"
+      },
+      {
+        "word": "調味料",
+        "reading": "ちょうみりょう",
+        "meaning": "gia vị"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_165",
+    "stt": 165,
+    "level": "N4",
+    "kanji": "理",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "LÝ",
+    "on_reading": "リ",
+    "kun_reading": "—",
+    "meaning_vi": "lý do, chế biến (料理)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "無理",
+        "reading": "むり",
+        "meaning": "những điều vô nghĩa / quá sức"
+      },
+      {
+        "word": "理由",
+        "reading": "りゆう",
+        "meaning": "lý do"
+      },
+      {
+        "word": "調理場",
+        "reading": "ちょうりば",
+        "meaning": "nhà bếp"
+      },
+      {
+        "word": "おせち料理",
+        "reading": "おせちりょうり",
+        "meaning": "món ăn osechi (món ăn chủ yếu ăn trong ngày lễ Tết)"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_166",
+    "stt": 166,
+    "level": "N4",
+    "kanji": "旅",
+    "topic_id": "2.6",
+    "topic": "Học tập, Công việc, Văn hóa & Đời sống",
+    "han_viet": "LỮ",
+    "on_reading": "リョ",
+    "kun_reading": "たび",
+    "meaning_vi": "du lịch",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "旅館",
+        "reading": "りょかん",
+        "meaning": "nhà khách (kiểu Nhật)"
+      },
+      {
+        "word": "旅行記",
+        "reading": "りょこうき",
+        "meaning": "hồi ký du lịch"
+      },
+      {
+        "word": "旅（する）",
+        "reading": "たび（する）",
+        "meaning": "(tiến hành) chuyến đi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_167",
+    "stt": 167,
+    "level": "N4",
+    "kanji": "力",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "LỰC",
+    "on_reading": "リョク / リキ",
+    "kun_reading": "ちから",
+    "meaning_vi": "sức mạnh",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "日本語能力試験",
+        "reading": "にほんごのうりょくしけん",
+        "meaning": "cuộc thi năng lực tiếng Nhật"
+      },
+      {
+        "word": "入力・する",
+        "reading": "にゅうりょく・する",
+        "meaning": "nhập vào"
+      },
+      {
+        "word": "力",
+        "reading": "ちから",
+        "meaning": "sức lực / sức mạnh"
+      },
+      {
+        "word": "風力",
+        "reading": "ふうりょく",
+        "meaning": "lực gió / năng lượng gió"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_168",
+    "stt": 168,
+    "level": "N4",
+    "kanji": "元",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "NGUYÊN",
+    "on_reading": "ゲン / ガン",
+    "kun_reading": "もと",
+    "meaning_vi": "gốc rễ, khỏe (元気)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "元気",
+        "reading": "げんき",
+        "meaning": "khỏe mạnh"
+      },
+      {
+        "word": "元",
+        "reading": "もと",
+        "meaning": "ban đầu / gốc"
+      },
+      {
+        "word": "地元",
+        "reading": "じもと",
+        "meaning": "địa phương"
+      },
+      {
+        "word": "親元",
+        "reading": "おやもと",
+        "meaning": "nhà bố mẹ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_169",
+    "stt": 169,
+    "level": "N4",
+    "kanji": "有",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "HỮU",
+    "on_reading": "ユウ",
+    "kun_reading": "ある",
+    "meaning_vi": "có",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "有無",
+        "reading": "うむ",
+        "meaning": "có hay không"
+      },
+      {
+        "word": "共有する",
+        "reading": "きょうゆうする",
+        "meaning": "chia sẻ / dùng chung"
+      },
+      {
+        "word": "有効(な)",
+        "reading": "ゆうこう(な)",
+        "meaning": "hữu hiệu / có hiệu quả"
+      },
+      {
+        "word": "有利(な)",
+        "reading": "ゆうり(な)",
+        "meaning": "có lợi"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_170",
+    "stt": 170,
+    "level": "N4",
+    "kanji": "無",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "VÔ",
+    "on_reading": "ム / ブ",
+    "kun_reading": "ない",
+    "meaning_vi": "không có",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "無理",
+        "reading": "むり",
+        "meaning": "những điều vô nghĩa / quá sức"
+      },
+      {
+        "word": "無理(な)",
+        "reading": "むり(な)",
+        "meaning": "không thể / quá sức"
+      },
+      {
+        "word": "有無",
+        "reading": "うむ",
+        "meaning": "có hay không"
+      },
+      {
+        "word": "無駄遣いする",
+        "reading": "むだづかいする",
+        "meaning": "dùng lãng phí"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_171",
+    "stt": 171,
+    "level": "N4",
+    "kanji": "不",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "BẤT",
+    "on_reading": "フ / ブ",
+    "kun_reading": "—",
+    "meaning_vi": "không (phủ định)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "不動産",
+        "reading": "ふどうさん",
+        "meaning": "bất động sản"
+      },
+      {
+        "word": "不利(な)",
+        "reading": "ふり(な)",
+        "meaning": "bất lợi"
+      },
+      {
+        "word": "不況",
+        "reading": "ふきょう",
+        "meaning": "tình hình kinh tế khó khăn / suy thoái"
+      },
+      {
+        "word": "寝不足",
+        "reading": "ねぶそく",
+        "meaning": "thiếu ngủ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_172",
+    "stt": 172,
+    "level": "N4",
+    "kanji": "以",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "DĨ",
+    "on_reading": "イ",
+    "kun_reading": "—",
+    "meaning_vi": "từ, trở đi (以上/以下)",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "以前",
+        "reading": "いぜん",
+        "meaning": "trước đây"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_173",
+    "stt": 173,
+    "level": "N4",
+    "kanji": "同",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "ĐỒNG",
+    "on_reading": "ドウ",
+    "kun_reading": "おなじ",
+    "meaning_vi": "giống nhau",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "同僚",
+        "reading": "どうりょう",
+        "meaning": "đồng nghiệp"
+      },
+      {
+        "word": "同年代",
+        "reading": "どうねんだい",
+        "meaning": "cùng độ tuổi / cùng thế hệ"
+      },
+      {
+        "word": "同意する",
+        "reading": "どういする",
+        "meaning": "đồng ý"
+      },
+      {
+        "word": "共同する",
+        "reading": "きょうどうする",
+        "meaning": "chung / cùng"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_174",
+    "stt": 174,
+    "level": "N4",
+    "kanji": "別",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "BIỆT",
+    "on_reading": "ベツ",
+    "kun_reading": "わかれる",
+    "meaning_vi": "khác, chia tay",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "特別(な)",
+        "reading": "とくべつ(な)",
+        "meaning": "đặc biệt"
+      },
+      {
+        "word": "別",
+        "reading": "べつ",
+        "meaning": "khác"
+      },
+      {
+        "word": "性別",
+        "reading": "せいべつ",
+        "meaning": "giới tính"
+      },
+      {
+        "word": "別荘",
+        "reading": "べっそう",
+        "meaning": "biệt thự"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_175",
+    "stt": 175,
+    "level": "N4",
+    "kanji": "特",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "ĐẶC",
+    "on_reading": "トク",
+    "kun_reading": "—",
+    "meaning_vi": "đặc biệt",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "特急",
+        "reading": "とっきゅう",
+        "meaning": "tàu nhanh (đặc biệt)"
+      },
+      {
+        "word": "特別(な)",
+        "reading": "とくべつ(な)",
+        "meaning": "đặc biệt"
+      },
+      {
+        "word": "特徴",
+        "reading": "とくちょう",
+        "meaning": "đặc trưng / đặc điểm"
+      },
+      {
+        "word": "特産物",
+        "reading": "とくさんぶつ",
+        "meaning": "đặc sản"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_176",
+    "stt": 176,
+    "level": "N4",
+    "kanji": "用",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "DỤNG",
+    "on_reading": "ヨウ",
+    "kun_reading": "もちいる",
+    "meaning_vi": "dùng, việc cần làm",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "土用の丑の日",
+        "reading": "どようのうしのひ",
+        "meaning": "Ngày Sửu mùa hè"
+      },
+      {
+        "word": "利用・する",
+        "reading": "りよう・する",
+        "meaning": "sử dụng"
+      },
+      {
+        "word": "用意・する",
+        "reading": "ようい・する",
+        "meaning": "chuẩn bị"
+      },
+      {
+        "word": "急用",
+        "reading": "きゅうよう",
+        "meaning": "việc gấp"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_177",
+    "stt": 177,
+    "level": "N4",
+    "kanji": "代",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "ĐẠI",
+    "on_reading": "ダイ",
+    "kun_reading": "かわる / よ",
+    "meaning_vi": "thay thế, thời đại",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "代金",
+        "reading": "だいきん",
+        "meaning": "tiền phí, phí"
+      },
+      {
+        "word": "代わり",
+        "reading": "かわり",
+        "meaning": "thay thế"
+      },
+      {
+        "word": "代わる",
+        "reading": "かわる",
+        "meaning": "thay đổi / làm thay"
+      },
+      {
+        "word": "年代",
+        "reading": "ねんだい",
+        "meaning": "niên đại / độ tuổi / thế hệ"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_178",
+    "stt": 178,
+    "level": "N4",
+    "kanji": "質",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "CHẤT",
+    "on_reading": "シツ",
+    "kun_reading": "—",
+    "meaning_vi": "chất lượng, câu hỏi",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "質問・する",
+        "reading": "しつもん・する",
+        "meaning": "đặt câu hỏi"
+      },
+      {
+        "word": "物質",
+        "reading": "ぶっしつ",
+        "meaning": "vật chất"
+      },
+      {
+        "word": "水質",
+        "reading": "すいしつ",
+        "meaning": "chất lượng nước"
+      },
+      {
+        "word": "性質",
+        "reading": "せいしつ",
+        "meaning": "tính năng / bản chất / tính chất"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_179",
+    "stt": 179,
+    "level": "N4",
+    "kanji": "注",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "CHÚ",
+    "on_reading": "チュウ",
+    "kun_reading": "そそぐ",
+    "meaning_vi": "chú ý, rót",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "ご注意ください",
+        "reading": "ごちゅういください",
+        "meaning": "hãy chú ý"
+      },
+      {
+        "word": "注文・する",
+        "reading": "ちゅうもん・する",
+        "meaning": "đặt hàng / đặt món"
+      },
+      {
+        "word": "注意・する",
+        "reading": "ちゅうい・する",
+        "meaning": "chú ý"
+      },
+      {
+        "word": "注目する",
+        "reading": "ちゅうもくする",
+        "meaning": "chú ý / quan tâm đặc biệt"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_180",
+    "stt": 180,
+    "level": "N4",
+    "kanji": "度",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "ĐỘ",
+    "on_reading": "ド",
+    "kun_reading": "たび",
+    "meaning_vi": "lần, độ",
+    "dekiru_lesson": null,
+    "examples": [
+      {
+        "word": "温度",
+        "reading": "おんど",
+        "meaning": "nhiệt độ"
+      },
+      {
+        "word": "何度も",
+        "reading": "なんども",
+        "meaning": "nhiều lần"
+      },
+      {
+        "word": "もう一度",
+        "reading": "もういちど",
+        "meaning": "thêm một lần nữa"
+      },
+      {
+        "word": "震度",
+        "reading": "しんど",
+        "meaning": "cường độ địa chấn"
+      }
+    ]
+  },
+  {
+    "id": "n4_k_181",
+    "stt": 181,
+    "level": "N4",
+    "kanji": "才",
+    "topic_id": "2.7",
+    "topic": "Khái niệm, Mức độ & Chữ ghép ngữ pháp",
+    "han_viet": "TÀI",
+    "on_reading": "サイ",
+    "kun_reading": "—",
+    "meaning_vi": "tuổi, tài năng",
+    "dekiru_lesson": null,
+    "examples": []
+  }
+]

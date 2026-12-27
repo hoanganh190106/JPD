@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   Menu,
   Settings,
@@ -9,41 +9,21 @@ import {
   Sparkles,
   Sun,
   Moon,
+  Languages as LanguagesIcon,
 } from 'lucide-react';
+import { LEVELS, getLevelSummary } from '../data/levelRegistry';
 
-const MODE_TABS = [
-  {
-    id: 'vocabulary',
-    label: 'Từ vựng',
-    count: 'B1–11',
-    Icon: Layers,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-violet-600 dark:text-violet-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300',
-  },
-  {
-    id: 'grammar',
-    label: 'Ngữ pháp',
-    count: 'B5–11',
-    Icon: BookOpen,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
-  },
-  {
-    id: 'ai-lookup',
-    label: 'Dịch AI',
-    count: 'AI',
-    Icon: Sparkles,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300',
-  },
-];
+const LEVEL_ACTIVE_STYLES = {
+  N5: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
+  N4: 'bg-teal-600 text-white border-teal-600 shadow-xs',
+  N3: 'bg-rose-600 text-white border-rose-600 shadow-xs',
+};
 
 export default function Header({
   activeTab,
   setActiveTab,
+  level = 'N5',
+  setLevel,
   speed,
   setSpeed,
   showFurigana,
@@ -54,12 +34,64 @@ export default function Header({
   isSidebarOpen,
   onOpenAiSettings,
 }) {
+  const levelSummaries = useMemo(
+    () =>
+      Object.fromEntries(
+        LEVELS.map((lv) => [lv, getLevelSummary(lv)])
+      ),
+    []
+  );
+
+  const activeSummary = levelSummaries[level] || levelSummaries.N5;
+
+  const modeTabs = useMemo(
+    () => [
+      {
+        id: 'vocabulary',
+        label: 'Từ vựng',
+        count: activeSummary.vocabBadge,
+        Icon: Layers,
+        activeClass:
+          'bg-white dark:bg-slate-800 text-violet-600 dark:text-violet-300 shadow-sm border-slate-200/80 dark:border-slate-700',
+        badgeClass: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300',
+      },
+      {
+        id: 'kanji',
+        label: 'Kanji',
+        count: activeSummary.kanjiBadge,
+        Icon: LanguagesIcon,
+        activeClass:
+          'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-300 shadow-sm border-slate-200/80 dark:border-slate-700',
+        badgeClass: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300',
+      },
+      {
+        id: 'grammar',
+        label: 'Ngữ pháp',
+        count: activeSummary.grammarBadge,
+        Icon: BookOpen,
+        activeClass:
+          'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-300 shadow-sm border-slate-200/80 dark:border-slate-700',
+        badgeClass: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
+      },
+      {
+        id: 'ai-lookup',
+        label: 'Dịch AI',
+        count: 'AI',
+        Icon: Sparkles,
+        activeClass:
+          'bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-300 shadow-sm border-slate-200/80 dark:border-slate-700',
+        badgeClass: 'bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300',
+      },
+    ],
+    [activeSummary]
+  );
+
   return (
     <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/90 shadow-2xs transition-colors">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-3">
-          {/* Left: Menu + Brand + 3 Mode Tabs */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          {/* Left: Menu + Brand + Level Switcher + Mode Tabs */}
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <button
               onClick={toggleSidebar}
               className={`p-2 rounded-xl transition-all flex items-center justify-center shrink-0 active:scale-95 ${
@@ -83,17 +115,58 @@ export default function Header({
                   JPD
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5">
-                  Speaking Studio
+                  JLPT Studio
                 </span>
               </div>
+            </div>
+
+            {/* JLPT Level Switcher */}
+            <div
+              role="group"
+              aria-label="Chọn bậc JLPT"
+              className="flex items-center gap-0.5 p-1 bg-slate-100/90 dark:bg-slate-800/80 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 shrink-0"
+            >
+              {LEVELS.map((lv) => {
+                const isActive = level === lv;
+                const sum = levelSummaries[lv];
+                return (
+                  <button
+                    key={lv}
+                    onClick={() => setLevel && setLevel(lv)}
+                    className={`flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition-all border whitespace-nowrap ${
+                      isActive
+                        ? LEVEL_ACTIVE_STYLES[lv]
+                        : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/60 dark:hover:bg-slate-700/50'
+                    }`}
+                    title={
+                      sum.hasAnyData
+                        ? `JLPT ${lv} — ${sum.vocabCount} từ, ${sum.kanjiCount} Kanji, ${sum.grammarExCount} câu ngữ pháp`
+                        : `JLPT ${lv} — Chưa có dữ liệu (Sắp có)`
+                    }
+                  >
+                    <span>{lv}</span>
+                    {!sum.hasAnyData && (
+                      <span
+                        className={`hidden xl:inline text-[9px] px-1 py-0.5 rounded font-bold leading-none ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-slate-200/70 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        Trống
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Mode Switcher Tabs */}
             <nav
               aria-label="Chế độ học"
-              className="flex items-center gap-1 p-1 bg-slate-100/90 dark:bg-slate-800/80 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto no-scrollbar max-w-full"
+              className="flex items-center gap-1 p-1 bg-slate-100/90 dark:bg-slate-800/80 rounded-2xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto max-w-full"
             >
-              {MODE_TABS.map((tab) => {
+              {modeTabs.map((tab) => {
                 const isActive = activeTab === tab.id;
                 const TabIcon = tab.Icon;
                 return (

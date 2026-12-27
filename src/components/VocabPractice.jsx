@@ -28,9 +28,8 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import vocabData from '../data/vocabulary_b1_11.json';
-import exercisesData from '../data/vocab_exercises.json';
-import exerciseExamplesData from '../data/exercise_examples.json';
+import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
+import EmptyLevelState from './EmptyLevelState';
 import {
   getCustomVocab,
   removeCustomVocab,
@@ -41,9 +40,6 @@ import {
   saveEditedVocabItem,
   removeEditedVocabItem,
 } from '../utils/aiClient';
-
-const VOCAB_STATUS_KEY = 'jpd133_vocab_status_v2';
-const VOCAB_DIRECTION_KEY = 'jpd133_vocab_direction_v1';
 
 const EXERCISE_IMAGE_ASSETS = import.meta.glob('../assets/exercises/*.jpg', {
   eager: true,
@@ -85,14 +81,33 @@ function createRandomSeed() {
   return Math.floor(Math.random() * 0x7fffffff) + 1;
 }
 
-export default function VocabPractice({ showFurigana, speech, speed, setSpeed }) {
+export default function VocabPractice({
+  level = 'N5',
+  onSwitchToN5,
+  showFurigana,
+  speech,
+  speed,
+  setSpeed,
+}) {
+  const levelData = useMemo(() => getLevelData(level), [level]);
+  const vocabData = levelData.vocabulary;
+  const exercisesData = levelData.vocabExercises;
+  const exerciseExamplesData = levelData.exerciseExamples;
+  const vocabStatusKey = levelData.storageKeys.vocabStatus;
+  const vocabDirectionKey = levelData.storageKeys.vocabDirection;
+  const lessons = useMemo(
+    () => getLessonNumbers(vocabData, exercisesData, exerciseExamplesData),
+    [vocabData, exercisesData, exerciseExamplesData]
+  );
+  const lessonRangeLabel = useMemo(() => getLessonRangeLabel(lessons), [lessons]);
+
   const [subMode, setSubMode] = useState('flashcard');
   const [selectedLesson, setSelectedLesson] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterReviewOnly, setFilterReviewOnly] = useState(false);
-  const [customVocab, setCustomVocab] = useState(() => getCustomVocab());
-  const [deletedIds, setDeletedIds] = useState(() => getDeletedVocabIds());
-  const [editedMap, setEditedMap] = useState(() => getEditedVocabMap());
+  const [customVocab, setCustomVocab] = useState(() => (level === 'N5' ? getCustomVocab() : []));
+  const [deletedIds, setDeletedIds] = useState(() => (level === 'N5' ? getDeletedVocabIds() : new Set()));
+  const [editedMap, setEditedMap] = useState(() => (level === 'N5' ? getEditedVocabMap() : {}));
   const [editingWord, setEditingWord] = useState(null);
   const [editForm, setEditForm] = useState({
     word_jp: '',
@@ -107,7 +122,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
 
   const [vocabStatus, setVocabStatus] = useState(() => {
     try {
-      const saved = localStorage.getItem(VOCAB_STATUS_KEY);
+      const saved = localStorage.getItem(vocabStatusKey);
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -116,11 +131,11 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
 
   useEffect(() => {
     try {
-      localStorage.setItem(VOCAB_STATUS_KEY, JSON.stringify(vocabStatus));
+      localStorage.setItem(vocabStatusKey, JSON.stringify(vocabStatus));
     } catch (e) {
       console.error(e);
     }
-  }, [vocabStatus]);
+  }, [vocabStatus, vocabStatusKey]);
 
   // ==========================================
   // FLASHCARD STATE
@@ -132,7 +147,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
   const [isFlashcardCompleted, setIsFlashcardCompleted] = useState(false);
   const [cardDirection, setCardDirection] = useState(() => {
     try {
-      const saved = localStorage.getItem(VOCAB_DIRECTION_KEY);
+      const saved = localStorage.getItem(vocabDirectionKey);
       return saved === 'vi-jp' ? 'vi-jp' : 'jp-vi';
     } catch {
       return 'jp-vi';
@@ -154,11 +169,11 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
 
   useEffect(() => {
     try {
-      localStorage.setItem(VOCAB_DIRECTION_KEY, cardDirection);
+      localStorage.setItem(vocabDirectionKey, cardDirection);
     } catch {
       // Ignore storage error
     }
-  }, [cardDirection]);
+  }, [cardDirection, vocabDirectionKey]);
 
   const handleToggleDirection = (dir) => {
     if (dir === cardDirection) return;
@@ -206,7 +221,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
       vocabData
         .filter((item) => !deletedIds.has(item.id))
         .map((item) => (editedMap[item.id] ? { ...item, ...editedMap[item.id] } : item)),
-    [deletedIds, editedMap]
+    [vocabData, deletedIds, editedMap]
   );
 
   // Phạm vi từ vựng gốc theo bài học & tìm kiếm (chưa lọc reviewSessionIds / shuffleSessionIds / filterReviewOnly)
@@ -598,7 +613,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
   const handleConfirmResetCards = () => {
     const scopeLabel =
       selectedLesson === 'all'
-        ? 'tất cả Bài 1–11'
+        ? `tất cả ${lessonRangeLabel}`
         : selectedLesson === 'custom'
           ? 'kho Tự thêm'
           : `Bài ${selectedLesson}`;
@@ -723,7 +738,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
       return sortWithSeed(list, exerciseShuffleSeed, (item) => item.id);
     }
     return list;
-  }, [selectedLesson, onlyWrongMode, wrongAnswersList, exerciseShuffleSeed]);
+  }, [exercisesData, selectedLesson, onlyWrongMode, wrongAnswersList, exerciseShuffleSeed]);
 
   const answerKeyExercises = useMemo(() => {
     let list =
@@ -743,12 +758,12 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
       );
     }
     return list;
-  }, [selectedLesson, answerSearchQuery]);
+  }, [exercisesData, selectedLesson, answerSearchQuery]);
 
   const filteredExamples = useMemo(() => {
     if (selectedLesson === 'all') return exerciseExamplesData;
     return exerciseExamplesData.filter((ex) => ex.lesson === Number(selectedLesson));
-  }, [selectedLesson]);
+  }, [exerciseExamplesData, selectedLesson]);
 
   const safeExerciseIndex =
     filteredExercises.length === 0 ? 0 : Math.min(exerciseIndex, filteredExercises.length - 1);
@@ -876,7 +891,23 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
   };
 
   const lessonNumber = Number(selectedLesson);
-  const hasNextLesson = !Number.isNaN(lessonNumber) && lessonNumber >= 1 && lessonNumber < 11;
+  const currentLessonPos = lessons.indexOf(lessonNumber);
+  const hasNextLesson = !Number.isNaN(lessonNumber) && currentLessonPos !== -1 && currentLessonPos < lessons.length - 1;
+
+  if (vocabData.length === 0 && exercisesData.length === 0 && customVocab.length === 0) {
+    return (
+      <EmptyLevelState
+        level={level}
+        tabLabel="Từ vựng & Bài tập"
+        filePaths={[
+          levelData.filePaths.vocabulary,
+          levelData.filePaths.vocabExercises,
+          levelData.filePaths.exerciseExamples,
+        ]}
+        onSwitchToN5={onSwitchToN5}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5 max-w-5xl mx-auto animate-fadeIn">
@@ -924,8 +955,8 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 max-w-full no-scrollbar">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => handleSelectLesson('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
@@ -934,7 +965,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
-              Tất cả (Bài 1–11)
+              Tất cả ({lessonRangeLabel})
             </button>
 
             {subMode === 'flashcard' && customVocab.length > 0 && (
@@ -952,7 +983,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
               </button>
             )}
 
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((num) => (
+            {lessons.map((num) => (
               <button
                 key={num}
                 onClick={() => handleSelectLesson(String(num))}
@@ -1047,7 +1078,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                   {scopeStats.unmasteredList.length === 0
                     ? `Toàn bộ ${scopeStats.total} từ trong ${
                         selectedLesson === 'all'
-                          ? 'Bài 1–11'
+                          ? lessonRangeLabel
                           : selectedLesson === 'custom'
                             ? 'kho Tự thêm'
                             : `Bài ${selectedLesson}`
@@ -1909,7 +1940,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                     <span>
                       Hiển thị <b>{answerKeyExercises.length}</b> câu bài tập kèm đáp án &amp; giải thích
                     </span>
-                    <span>Sách できる日本語 初級 (Bài 1–11)</span>
+                    <span>{levelData.sourceLabel} ({lessonRangeLabel})</span>
                   </div>
 
                   {answerKeyExercises.map((item, idx) => (
@@ -2004,7 +2035,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                 Không có bài tập cho bài này
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Hãy chọn một bài học khác từ thanh chọn phía trên hoặc chọn &ldquo;Tất cả (Bài 1–11)&rdquo;.
+                Hãy chọn một bài học khác từ thanh chọn phía trên hoặc chọn &ldquo;Tất cả ({lessonRangeLabel})&rdquo;.
               </p>
             </div>
           ) : isCompleted ? (
@@ -2020,7 +2051,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                   <p className="text-sm text-slate-500 dark:text-slate-400">
                     {onlyWrongMode
                       ? 'Bạn đã làm lại các câu bị sai'
-                      : `Kết quả ôn tập: Bài ${selectedLesson === 'all' ? '1–11' : selectedLesson}`}
+                      : `Kết quả ôn tập: ${selectedLesson === 'all' ? lessonRangeLabel : `Bài ${selectedLesson}`}`}
                   </p>
                 </div>
 
@@ -2190,7 +2221,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
 
                 {/* Thanh nhảy nhanh câu hỏi */}
                 {filteredExercises.length <= 60 && (
-                  <div className="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar">
+                  <div className="flex flex-wrap items-center gap-1 max-h-24 overflow-y-auto py-1">
                     {filteredExercises.map((ex, idx) => {
                       const rec = exerciseHistory[ex.id];
                       const isCurrent = idx === safeExerciseIndex;
