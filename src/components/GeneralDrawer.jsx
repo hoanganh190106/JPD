@@ -69,7 +69,7 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
                   <Bot className="w-4 h-4" />
                 </div>
                 <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Trợ lý AI JPD133
+                  Trợ lý AI JPD
                 </h2>
               </>
             )}

@@ -219,7 +219,7 @@ export default function AiLookupView({ speech, speed, onOpenAiSettings }) {
               Trợ lý Tra cứu &amp; Dịch thuật (Nhật ↔ Việt)
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Ưu tiên tra cứu 0ms trong kho giáo trình JPD133 trước; từ ngoài giáo trình sẽ được AI gắn Furigana, dịch nghĩa và bóc tách Kanji chi tiết.
+              Ưu tiên tra cứu 0ms trong kho giáo trình JPD trước; từ ngoài giáo trình sẽ được AI gắn Furigana, dịch nghĩa và bóc tách Kanji chi tiết.
             </p>
           </div>
 
@@ -367,7 +367,7 @@ export default function AiLookupView({ speech, speed, onOpenAiSettings }) {
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-xs sm:text-sm text-emerald-900 dark:text-emerald-200">
-                      Tìm thấy trong giáo trình JPD133
+                      Tìm thấy trong giáo trình JPD
                     </span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200 font-extrabold">
                       0ms • Miễn phí

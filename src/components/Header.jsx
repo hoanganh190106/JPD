@@ -80,7 +80,7 @@ export default function Header({
               </div>
               <div className="leading-none">
                 <span className="block text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  JPD133
+                  JPD
                 </span>
                 <span className="block text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-0.5">
                   Speaking Studio
