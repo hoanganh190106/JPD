@@ -27,8 +27,11 @@ dist-ssr
 *.pdf
 *.docx
 *.py
+*.class
 __pycache__/
 New folder/
 Đáp án/
+Bài tập ngữ pháp/
+Bài tập từ vựng/
 extracted_pages_8_11/
 

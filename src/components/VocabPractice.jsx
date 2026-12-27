@@ -30,6 +30,7 @@ import {
 import confetti from 'canvas-confetti';
 import vocabData from '../data/vocabulary_b1_11.json';
 import exercisesData from '../data/vocab_exercises.json';
+import exerciseExamplesData from '../data/exercise_examples.json';
 import {
   getCustomVocab,
   removeCustomVocab,
@@ -43,6 +44,17 @@ import {
 
 const VOCAB_STATUS_KEY = 'jpd133_vocab_status_v2';
 const VOCAB_DIRECTION_KEY = 'jpd133_vocab_direction_v1';
+
+const EXERCISE_IMAGE_ASSETS = import.meta.glob('../assets/exercises/*.jpg', {
+  eager: true,
+  import: 'default',
+});
+
+function resolveExerciseImage(imagePath) {
+  if (!imagePath) return null;
+  const fileName = imagePath.split('/').pop();
+  return EXERCISE_IMAGE_ASSETS[`../assets/exercises/${fileName}`] || imagePath;
+}
 
 function hashWithSeed(str, seed) {
   let h = 2166136261 ^ seed;
@@ -643,13 +655,21 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
   // ==========================================
   // EXERCISES STATE
   // ==========================================
+  const [exerciseViewMode, setExerciseViewMode] = useState('quiz'); // 'quiz' | 'answer-key'
   const [exerciseIndex, setExerciseIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
+  const [isRevealedOnly, setIsRevealedOnly] = useState(false);
   const [userScore, setUserScore] = useState({ correct: 0, wrong: 0 });
   const [wrongAnswersList, setWrongAnswersList] = useState([]);
+  const [exerciseHistory, setExerciseHistory] = useState({}); // { [exerciseId]: { selectedOption, isCorrect, revealed } }
   const [isCompleted, setIsCompleted] = useState(false);
   const [onlyWrongMode, setOnlyWrongMode] = useState(false);
+  const [exerciseShuffleSeed, setExerciseShuffleSeed] = useState(null);
+  const [exerciseOptionSeed, setExerciseOptionSeed] = useState(() => createRandomSeed());
+  const [answerSearchQuery, setAnswerSearchQuery] = useState('');
+  const [reviewFilter, setReviewFilter] = useState('all'); // 'all' | 'wrong'
+  const [zoomedImage, setZoomedImage] = useState(null); // null | { src, title }
 
   const resetFlashcardSession = () => {
     setShuffleNotice('');
@@ -662,12 +682,19 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
     setCardAnimKey((k) => k + 1);
   };
 
-  const resetExerciseProgress = () => {
+  const resetExerciseProgress = (keepWrongList = false) => {
     setExerciseIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
+    setIsRevealedOnly(false);
     setUserScore({ correct: 0, wrong: 0 });
+    setExerciseHistory({});
     setIsCompleted(false);
+    setOnlyWrongMode(false);
+    setReviewFilter('all');
+    if (!keepWrongList) {
+      setWrongAnswersList([]);
+    }
   };
 
   const handleSelectLesson = (lessonVal) => {
@@ -692,17 +719,78 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
       const lessonNum = Number(selectedLesson);
       list = list.filter((item) => item.lesson === lessonNum);
     }
+    if (exerciseShuffleSeed !== null && !onlyWrongMode) {
+      return sortWithSeed(list, exerciseShuffleSeed, (item) => item.id);
+    }
     return list;
-  }, [selectedLesson, onlyWrongMode, wrongAnswersList]);
+  }, [selectedLesson, onlyWrongMode, wrongAnswersList, exerciseShuffleSeed]);
 
-  const currentExercise = filteredExercises[exerciseIndex] || null;
+  const answerKeyExercises = useMemo(() => {
+    let list =
+      selectedLesson === 'all'
+        ? exercisesData
+        : exercisesData.filter((item) => item.lesson === Number(selectedLesson));
+
+    if (answerSearchQuery.trim()) {
+      const q = answerSearchQuery.toLowerCase().trim();
+      list = list.filter(
+        (item) =>
+          (item.title && item.title.toLowerCase().includes(q)) ||
+          (item.question && item.question.toLowerCase().includes(q)) ||
+          (item.correct_answer && item.correct_answer.toLowerCase().includes(q)) ||
+          (item.full_sentence_jp && item.full_sentence_jp.toLowerCase().includes(q)) ||
+          (item.explanation && item.explanation.toLowerCase().includes(q))
+      );
+    }
+    return list;
+  }, [selectedLesson, answerSearchQuery]);
+
+  const filteredExamples = useMemo(() => {
+    if (selectedLesson === 'all') return exerciseExamplesData;
+    return exerciseExamplesData.filter((ex) => ex.lesson === Number(selectedLesson));
+  }, [selectedLesson]);
+
+  const safeExerciseIndex =
+    filteredExercises.length === 0 ? 0 : Math.min(exerciseIndex, filteredExercises.length - 1);
+  const currentExercise = filteredExercises[safeExerciseIndex] || null;
+
+  const shuffledCurrentOptions = useMemo(() => {
+    if (!currentExercise || !currentExercise.options) return [];
+    return sortWithSeed(
+      currentExercise.options,
+      exerciseOptionSeed + currentExercise.id * 31,
+      (opt) => opt
+    );
+  }, [currentExercise, exerciseOptionSeed]);
+
+  const handleJumpToExercise = (idx) => {
+    if (idx < 0 || idx >= filteredExercises.length) return;
+    const target = filteredExercises[idx];
+    const saved = target ? exerciseHistory[target.id] : null;
+    setExerciseIndex(idx);
+    if (saved) {
+      setSelectedAnswer(saved.selectedOption);
+      setIsAnswered(true);
+      setIsRevealedOnly(Boolean(saved.revealed));
+    } else {
+      setSelectedAnswer(null);
+      setIsAnswered(false);
+      setIsRevealedOnly(false);
+    }
+  };
 
   const handleSelectOption = (option) => {
     if (isAnswered || !currentExercise) return;
     setSelectedAnswer(option);
     setIsAnswered(true);
+    setIsRevealedOnly(false);
 
     const isCorrect = option === currentExercise.correct_answer;
+    setExerciseHistory((prev) => ({
+      ...prev,
+      [currentExercise.id]: { selectedOption: option, isCorrect, revealed: false },
+    }));
+
     if (isCorrect) {
       setUserScore((prev) => ({ ...prev, correct: prev.correct + 1 }));
     } else {
@@ -716,11 +804,31 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
     }
   };
 
+  const handleRevealCurrentAnswer = () => {
+    if (isAnswered || !currentExercise) return;
+    setSelectedAnswer(currentExercise.correct_answer);
+    setIsAnswered(true);
+    setIsRevealedOnly(true);
+    setUserScore((prev) => ({ ...prev, wrong: prev.wrong + 1 }));
+    setExerciseHistory((prev) => ({
+      ...prev,
+      [currentExercise.id]: {
+        selectedOption: null,
+        isCorrect: false,
+        revealed: true,
+      },
+    }));
+    setWrongAnswersList((prev) => {
+      if (!prev.some((x) => x.id === currentExercise.id)) {
+        return [...prev, currentExercise];
+      }
+      return prev;
+    });
+  };
+
   const handleNextExercise = () => {
-    if (exerciseIndex + 1 < filteredExercises.length) {
-      setExerciseIndex((prev) => prev + 1);
-      setSelectedAnswer(null);
-      setIsAnswered(false);
+    if (safeExerciseIndex + 1 < filteredExercises.length) {
+      handleJumpToExercise(safeExerciseIndex + 1);
     } else {
       setIsCompleted(true);
       if (userScore.correct >= filteredExercises.length * 0.7) {
@@ -729,13 +837,28 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
     }
   };
 
-  const handleRestartExercises = () => {
+  const handlePrevExercise = () => {
+    if (safeExerciseIndex > 0) {
+      handleJumpToExercise(safeExerciseIndex - 1);
+    }
+  };
+
+  const handleRestartExercises = (shouldShuffle = false) => {
     setExerciseIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
+    setIsRevealedOnly(false);
     setUserScore({ correct: 0, wrong: 0 });
+    setExerciseHistory({});
     setIsCompleted(false);
     setOnlyWrongMode(false);
+    setReviewFilter('all');
+    setExerciseOptionSeed(createRandomSeed());
+    if (shouldShuffle) {
+      setExerciseShuffleSeed(createRandomSeed());
+    } else {
+      setExerciseShuffleSeed(null);
+    }
   };
 
   const handleRetryWrongExercises = () => {
@@ -744,8 +867,12 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
     setExerciseIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
+    setIsRevealedOnly(false);
     setUserScore({ correct: 0, wrong: 0 });
+    setExerciseHistory({});
     setIsCompleted(false);
+    setReviewFilter('all');
+    setExerciseOptionSeed(createRandomSeed());
   };
 
   const lessonNumber = Number(selectedLesson);
@@ -778,7 +905,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>Bài Tập Thực Hành</span>
+              <span>Bài Tập Từ Vựng &amp; Đáp Án</span>
             </button>
           </div>
 
@@ -1619,10 +1746,258 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
         </div>
       )}
 
-      {/* CHẾ ĐỘ 2: BÀI TẬP THỰC HÀNH */}
+      {/* CHẾ ĐỘ 2: BÀI TẬP TỪ VỰNG & ĐÁP ÁN */}
       {subMode === 'exercise' && (
         <div className="space-y-4">
-          {filteredExercises.length === 0 ? (
+          {/* Thanh chuyển đổi Làm trắc nghiệm / Bảng đáp án + Tráo câu */}
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 dark:bg-slate-900/90 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+            <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/70 dark:border-slate-700">
+              <button
+                onClick={() => setExerciseViewMode('quiz')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  exerciseViewMode === 'quiz'
+                    ? 'bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-300 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+                <span>Làm bài ({filteredExercises.length} câu)</span>
+              </button>
+              <button
+                onClick={() => setExerciseViewMode('answer-key')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  exerciseViewMode === 'answer-key'
+                    ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-300 shadow-2xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Bảng Đáp Án &amp; Câu Mẫu</span>
+              </button>
+            </div>
+
+            {exerciseViewMode === 'quiz' ? (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 font-bold tabular-nums">
+                  Đúng: {userScore.correct}
+                </span>
+                <span className="px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-bold tabular-nums">
+                  Sai: {userScore.wrong}
+                </span>
+                {!onlyWrongMode && (
+                  <button
+                    onClick={() => handleRestartExercises(exerciseShuffleSeed === null)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold border transition-all ${
+                      exerciseShuffleSeed !== null
+                        ? 'bg-violet-600 text-white border-violet-600 shadow-2xs'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-violet-50 dark:hover:bg-violet-950/50'
+                    }`}
+                    title="Tráo thứ tự câu hỏi và làm lại"
+                  >
+                    <Shuffle className="w-3.5 h-3.5" />
+                    <span>{exerciseShuffleSeed !== null ? 'Đang tráo câu' : 'Tráo câu hỏi'}</span>
+                  </button>
+                )}
+                <button
+                  onClick={() => handleRestartExercises(false)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold transition-all"
+                  title="Làm lại bài từ câu 1"
+                >
+                  <RefreshCcw className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Làm lại</span>
+                </button>
+              </div>
+            ) : (
+              <div className="relative w-full sm:w-72">
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={answerSearchQuery}
+                  onChange={(e) => setAnswerSearchQuery(e.target.value)}
+                  placeholder="Tìm câu hỏi, đáp án, giải thích..."
+                  className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500"
+                />
+                {answerSearchQuery && (
+                  <button
+                    onClick={() => setAnswerSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {exerciseViewMode === 'answer-key' ? (
+            <div className="space-y-4 animate-fadeIn">
+              {/* Khối [解答例] Câu mẫu giao tiếp từ Đáp án gốc */}
+              {!answerSearchQuery.trim() && filteredExamples.length > 0 && (
+                <div className="bg-gradient-to-br from-emerald-50/80 via-white to-indigo-50/70 dark:from-emerald-950/30 dark:via-slate-900 dark:to-indigo-950/30 rounded-3xl border border-emerald-200/80 dark:border-emerald-800/60 p-5 sm:p-6 space-y-4 shadow-xs">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+                        解答例
+                      </span>
+                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                        Câu mẫu tham khảo theo sách Đáp án
+                      </h3>
+                    </div>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                      Bấm vào biểu tượng loa để nghe phát âm
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {filteredExamples.map((group) => (
+                      <div
+                        key={group.lesson}
+                        className="bg-white/90 dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 text-xs font-bold">
+                            Bài {group.lesson}
+                          </span>
+                          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            {group.section}
+                          </span>
+                        </div>
+                        <div className="space-y-2">
+                          {group.items.map((item, i) => (
+                            <div
+                              key={i}
+                              className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/70 flex items-start justify-between gap-2"
+                            >
+                              <div className="space-y-0.5 min-w-0">
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                                  {item.label}
+                                </span>
+                                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-japanese">
+                                  {item.jp}
+                                </p>
+                                <p className="text-xs text-slate-600 dark:text-slate-300">
+                                  {item.vi}
+                                </p>
+                              </div>
+                              <button
+                                onClick={() => speech.speak(item.jp, speed)}
+                                className="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 shrink-0 transition-colors"
+                                title="Nghe phát âm"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Danh sách đầy đủ câu hỏi + đáp án + giải thích */}
+              {answerKeyExercises.length === 0 ? (
+                <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800 space-y-2">
+                  <Search className="w-10 h-10 text-slate-400 mx-auto" />
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                    Không tìm thấy câu bài tập nào khớp với &ldquo;{answerSearchQuery}&rdquo;
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                    <span>
+                      Hiển thị <b>{answerKeyExercises.length}</b> câu bài tập kèm đáp án &amp; giải thích
+                    </span>
+                    <span>Sách できる日本語 初級 (Bài 1–11)</span>
+                  </div>
+
+                  {answerKeyExercises.map((item, idx) => (
+                    <div
+                      key={item.id}
+                      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 space-y-3 shadow-2xs"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold tabular-nums">
+                            #{idx + 1}
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-lg bg-violet-600 text-white text-xs font-bold">
+                            Bài {item.lesson}
+                          </span>
+                          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                            {item.title}
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => speech.speak(item.full_sentence_jp, speed)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 text-xs font-bold transition-colors"
+                          title="Nghe câu đáp án hoàn chỉnh"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span>Nghe đáp án</span>
+                        </button>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row gap-3 items-start">
+                        {item.image && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setZoomedImage({
+                                src: resolveExerciseImage(item.image),
+                                title: `Bài ${item.lesson} • ${item.title}`,
+                              })
+                            }
+                            className="shrink-0 w-full sm:w-44 bg-white text-slate-700 rounded-xl border border-slate-200 dark:border-slate-700 p-1.5 hover:border-violet-400 transition-colors cursor-zoom-in group"
+                            title="Bấm để phóng to tranh"
+                          >
+                            <img
+                              src={resolveExerciseImage(item.image)}
+                              alt={item.title}
+                              loading="lazy"
+                              className="w-full h-28 object-contain rounded-lg"
+                            />
+                            <span className="block text-[10px] text-slate-500 group-hover:text-violet-600 mt-1 font-medium text-center">
+                              Phóng to tranh
+                            </span>
+                          </button>
+                        )}
+                        <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white font-japanese whitespace-pre-line flex-1">
+                          {item.question}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Đáp án đúng</span>
+                          </span>
+                          <p className="text-sm font-black text-emerald-800 dark:text-emerald-200 font-japanese">
+                            {item.correct_answer}
+                          </p>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200/70 dark:border-indigo-800/50 space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                            Câu / Đáp án hoàn chỉnh
+                          </span>
+                          <p className="text-sm font-bold text-indigo-950 dark:text-indigo-100 font-japanese">
+                            {item.full_sentence_jp}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/50 px-3.5 py-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <b className="text-slate-800 dark:text-slate-100">Giải thích:</b> {item.explanation}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : filteredExercises.length === 0 ? (
             <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800 space-y-3">
               <Award className="w-12 h-12 text-violet-500 mx-auto" />
               <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
@@ -1633,60 +2008,148 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
               </p>
             </div>
           ) : isCompleted ? (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 text-center border border-slate-200 dark:border-slate-800 space-y-6 shadow-sm animate-fadeIn">
-              <div className="w-20 h-20 bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 rounded-3xl flex items-center justify-center mx-auto text-violet-600 dark:text-violet-300">
-                <Award className="w-10 h-10" />
-              </div>
-              <div className="space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                  Hoàn Thành Bài Tập!
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  {onlyWrongMode
-                    ? 'Bạn đã làm lại các câu bị sai'
-                    : `Kết quả ôn tập: Bài ${selectedLesson === 'all' ? '1–11' : selectedLesson}`}
-                </p>
-              </div>
-
-              <div className="flex justify-center gap-6">
-                <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl min-w-[120px]">
-                  <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Đúng</p>
-                  <p className="text-3xl font-black text-emerald-700 dark:text-emerald-300">
-                    {userScore.correct}
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 space-y-6 shadow-sm animate-fadeIn">
+              <div className="text-center space-y-4">
+                <div className="w-20 h-20 bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 rounded-3xl flex items-center justify-center mx-auto text-violet-600 dark:text-violet-300">
+                  <Award className="w-10 h-10" />
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                    Hoàn Thành Bài Tập!
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                    {onlyWrongMode
+                      ? 'Bạn đã làm lại các câu bị sai'
+                      : `Kết quả ôn tập: Bài ${selectedLesson === 'all' ? '1–11' : selectedLesson}`}
                   </p>
                 </div>
-                <div className="p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 rounded-2xl min-w-[120px]">
-                  <p className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase">Sai</p>
-                  <p className="text-3xl font-black text-rose-700 dark:text-rose-300">
-                    {userScore.wrong}
-                  </p>
+
+                <div className="flex justify-center gap-6">
+                  <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl min-w-[120px]">
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase">Đúng</p>
+                    <p className="text-3xl font-black text-emerald-700 dark:text-emerald-300">
+                      {userScore.correct}
+                    </p>
+                  </div>
+                  <div className="p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 rounded-2xl min-w-[120px]">
+                    <p className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase">Sai</p>
+                    <p className="text-3xl font-black text-rose-700 dark:text-rose-300">
+                      {userScore.wrong}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex flex-wrap justify-center gap-3 pt-4">
-                <button
-                  onClick={handleRestartExercises}
-                  className="flex items-center gap-2 px-6 py-3 bg-violet-600 text-white rounded-2xl text-sm font-bold hover:bg-violet-700 shadow-md transition-all"
-                >
-                  <RefreshCcw className="w-4 h-4" />
-                  <span>Làm lại từ đầu</span>
-                </button>
-
-                {wrongAnswersList.length > 0 && !onlyWrongMode && (
+                <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <button
-                    onClick={handleRetryWrongExercises}
-                    className="flex items-center gap-2 px-6 py-3 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 rounded-2xl text-sm font-bold hover:bg-rose-100 transition-all"
+                    onClick={() => handleRestartExercises(false)}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-violet-600 text-white rounded-2xl text-sm font-bold hover:bg-violet-700 shadow-md transition-all"
                   >
-                    <AlertCircle className="w-4 h-4" />
-                    <span>Làm lại {wrongAnswersList.length} câu sai</span>
+                    <RefreshCcw className="w-4 h-4" />
+                    <span>Làm lại từ đầu</span>
                   </button>
-                )}
+
+                  {wrongAnswersList.length > 0 && !onlyWrongMode && (
+                    <button
+                      onClick={handleRetryWrongExercises}
+                      className="flex items-center gap-2 px-5 py-2.5 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 rounded-2xl text-sm font-bold hover:bg-rose-100 transition-all"
+                    >
+                      <AlertCircle className="w-4 h-4" />
+                      <span>Làm lại {wrongAnswersList.length} câu sai</span>
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => setExerciseViewMode('answer-key')}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl text-sm font-bold hover:bg-emerald-100 transition-all"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Xem Bảng Đáp Án</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Chi tiết đáp án các câu vừa làm */}
+              <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Chi tiết đáp án bài vừa làm
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <button
+                      onClick={() => setReviewFilter('all')}
+                      className={`px-3 py-1 rounded-lg font-bold transition-colors ${
+                        reviewFilter === 'all'
+                          ? 'bg-violet-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Tất cả ({filteredExercises.length})
+                    </button>
+                    <button
+                      onClick={() => setReviewFilter('wrong')}
+                      className={`px-3 py-1 rounded-lg font-bold transition-colors ${
+                        reviewFilter === 'wrong'
+                          ? 'bg-rose-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      Câu sai ({filteredExercises.filter((ex) => exerciseHistory[ex.id] && !exerciseHistory[ex.id].isCorrect).length})
+                    </button>
+                  </div>
+                </div>
+
+                <div className="max-h-96 overflow-y-auto space-y-2.5 pr-1">
+                  {filteredExercises
+                    .map((ex, i) => ({ ex, idx: i, record: exerciseHistory[ex.id] }))
+                    .filter(({ record }) =>
+                      reviewFilter === 'wrong' ? record && !record.isCorrect : true
+                    )
+                    .map(({ ex, idx, record }) => (
+                      <div
+                        key={ex.id}
+                        className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${
+                          record?.isCorrect
+                            ? 'bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-200/80 dark:border-emerald-800/50'
+                            : 'bg-rose-50/60 dark:bg-rose-950/25 border-rose-200/80 dark:border-rose-800/50'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-slate-700 dark:text-slate-200">
+                            Câu {idx + 1} • {ex.title}
+                          </span>
+                          <button
+                            onClick={() => speech.speak(ex.full_sentence_jp, speed)}
+                            className="p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600"
+                            title="Nghe câu mẫu"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <p className="font-bold text-slate-900 dark:text-white font-japanese whitespace-pre-line">
+                          {ex.question}
+                        </p>
+                        <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          <span className="text-emerald-700 dark:text-emerald-300 font-bold font-japanese">
+                            Đáp án đúng: {ex.correct_answer}
+                          </span>
+                          {record && !record.isCorrect && (
+                            <span className="text-rose-600 dark:text-rose-400 font-semibold font-japanese">
+                              {record.revealed
+                                ? '(Đã bấm xem đáp án)'
+                                : `Bạn chọn: ${record.selectedOption}`}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-slate-600 dark:text-slate-300">{ex.explanation}</p>
+                      </div>
+                    ))}
+                </div>
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 animate-fadeIn">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-8 space-y-5 animate-fadeIn">
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-xs gap-2 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-3 py-1 bg-violet-600 text-white rounded-xl font-bold shadow-2xs">
                       Bài {currentExercise.lesson}
@@ -1695,32 +2158,120 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                       {currentExercise.title}
                     </span>
                   </div>
-                  <span className="font-bold text-slate-600 dark:text-slate-400 tabular-nums">
-                    Câu {exerciseIndex + 1} / {filteredExercises.length}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={handlePrevExercise}
+                      disabled={safeExerciseIndex === 0}
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                      title="Câu trước"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <span className="font-bold text-slate-600 dark:text-slate-400 tabular-nums">
+                      Câu {safeExerciseIndex + 1} / {filteredExercises.length}
+                    </span>
+                    <button
+                      onClick={() => handleJumpToExercise(safeExerciseIndex + 1)}
+                      disabled={safeExerciseIndex + 1 >= filteredExercises.length}
+                      className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                      title="Câu sau"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
                 <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                   <div
                     className="bg-gradient-to-r from-violet-600 to-indigo-500 h-full transition-all duration-300"
-                    style={{ width: `${((exerciseIndex + 1) / filteredExercises.length) * 100}%` }}
+                    style={{ width: `${((safeExerciseIndex + 1) / filteredExercises.length) * 100}%` }}
                   />
                 </div>
+
+                {/* Thanh nhảy nhanh câu hỏi */}
+                {filteredExercises.length <= 60 && (
+                  <div className="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar">
+                    {filteredExercises.map((ex, idx) => {
+                      const rec = exerciseHistory[ex.id];
+                      const isCurrent = idx === safeExerciseIndex;
+                      let pillCls =
+                        'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700';
+                      if (rec?.isCorrect) {
+                        pillCls =
+                          'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700';
+                      } else if (rec && !rec.isCorrect) {
+                        pillCls =
+                          'bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-700';
+                      }
+                      if (isCurrent) {
+                        pillCls =
+                          'bg-violet-600 text-white ring-2 ring-violet-300 dark:ring-violet-700 font-extrabold';
+                      }
+                      return (
+                        <button
+                          key={ex.id}
+                          onClick={() => handleJumpToExercise(idx)}
+                          className={`min-w-[28px] h-7 px-1.5 rounded-lg text-[11px] font-bold shrink-0 transition-all ${pillCls}`}
+                          title={`Câu ${idx + 1}: ${ex.title}`}
+                        >
+                          {idx + 1}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
-              <div className="p-5 sm:p-7 bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl space-y-3">
+              <div className="p-5 sm:p-7 bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl space-y-4">
+                {currentExercise.image && (
+                  <div className="bg-white text-slate-700 rounded-2xl border border-slate-200/90 dark:border-slate-700 p-2.5 sm:p-3 shadow-2xs">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setZoomedImage({
+                          src: resolveExerciseImage(currentExercise.image),
+                          title: `Bài ${currentExercise.lesson} • ${currentExercise.title}`,
+                        })
+                      }
+                      className="w-full flex flex-col items-center cursor-zoom-in group"
+                      title="Bấm để xem tranh kích thước lớn"
+                    >
+                      <img
+                        src={resolveExerciseImage(currentExercise.image)}
+                        alt={currentExercise.title}
+                        className="max-h-72 sm:max-h-80 w-auto max-w-full object-contain rounded-xl"
+                      />
+                      <span className="mt-2 text-[11px] font-semibold text-slate-500 group-hover:text-violet-600 transition-colors">
+                        Bấm vào tranh để phóng to
+                      </span>
+                    </button>
+                  </div>
+                )}
+
                 <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed font-japanese whitespace-pre-line">
                   {currentExercise.question}
                 </p>
-                <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
-                  <HelpCircle className="w-4 h-4" />
-                  <span>Chọn 1 trong các phương án bên dưới để điền vào chỗ trống</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 dark:text-slate-500">
+                  <div className="flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4" />
+                    <span>Chọn 1 trong các phương án bên dưới để điền vào chỗ trống</span>
+                  </div>
+                  {!isAnswered && (
+                    <button
+                      onClick={handleRevealCurrentAnswer}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 font-semibold transition-colors"
+                      title="Xem đáp án câu này ngay"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Xem đáp án</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {currentExercise.options.map((option, idx) => {
-                  const isChosen = selectedAnswer === option;
+                {shuffledCurrentOptions.map((option, idx) => {
+                  const isChosen = selectedAnswer === option && !isRevealedOnly;
                   const isCorrect = option === currentExercise.correct_answer;
 
                   let btnStyle =
@@ -1748,7 +2299,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                     >
                       <div className="flex items-center gap-3">
                         <span
-                          className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-sans ${
+                          className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-sans shrink-0 ${
                             isAnswered && (isCorrect || isChosen)
                               ? 'bg-white/25 text-white'
                               : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
@@ -1758,8 +2309,8 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                         </span>
                         <span>{option}</span>
                       </div>
-                      {isAnswered && isCorrect && <Check className="w-5 h-5 text-white" />}
-                      {isAnswered && isChosen && !isCorrect && <X className="w-5 h-5 text-white" />}
+                      {isAnswered && isCorrect && <Check className="w-5 h-5 text-white shrink-0" />}
+                      {isAnswered && isChosen && !isCorrect && <X className="w-5 h-5 text-white shrink-0" />}
                     </button>
                   );
                 })}
@@ -1770,7 +2321,9 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                      <span>Giải thích chi tiết</span>
+                      <span>
+                        {isRevealedOnly ? 'Đáp án & Giải thích chi tiết' : 'Giải thích chi tiết'}
+                      </span>
                     </span>
 
                     <button
@@ -1782,6 +2335,9 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                     </button>
                   </div>
 
+                  <p className="text-xs sm:text-sm font-bold text-indigo-950 dark:text-indigo-100 font-japanese">
+                    {currentExercise.full_sentence_jp}
+                  </p>
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                     {currentExercise.explanation}
                   </p>
@@ -1792,7 +2348,7 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
                       className="flex items-center gap-2 px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all"
                     >
                       <span>
-                        {exerciseIndex + 1 === filteredExercises.length
+                        {safeExerciseIndex + 1 === filteredExercises.length
                           ? 'Xem kết quả'
                           : 'Câu tiếp theo'}
                       </span>
@@ -1803,6 +2359,39 @@ export default function VocabPractice({ showFurigana, speech, speed, setSpeed })
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* MODAL PHÓNG TO TRANH MINH HỌA BÀI TẬP */}
+      {zoomedImage && (
+        <div
+          onClick={() => setZoomedImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-slate-900 max-w-4xl w-full rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]"
+          >
+            <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+                {zoomedImage.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setZoomedImage(null)}
+                className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 bg-white overflow-auto flex items-center justify-center">
+              <img
+                src={zoomedImage.src}
+                alt={zoomedImage.title}
+                className="max-h-[78vh] w-auto max-w-full object-contain rounded-xl"
+              />
+            </div>
+          </div>
         </div>
       )}
 

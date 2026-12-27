@@ -1,0 +1,208 @@
+[
+  {
+    "lesson": 1,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私の趣味は写真です。",
+        "vi": "Sở thích của tôi là chụp ảnh."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私の趣味はテニスです。",
+        "vi": "Sở thích của tôi là chơi quần vợt (tennis)."
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "エレナさんのお国はイタリアです。",
+        "vi": "Đất nước của chị Elena là Ý."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "ジャンさんのお国は中国です。",
+        "vi": "Đất nước của bạn Jean là Trung Quốc."
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "section": "みんなで話そう！ & もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Cụm động từ",
+        "jp": "英語や日本語を勉強します。／ 映画やDVDを見ます。",
+        "vi": "Học tiếng Anh, tiếng Nhật. / Xem phim, xem DVD."
+      },
+      {
+        "label": "Câu mẫu 1 (Mùa hè)",
+        "jp": "私は海へ行きます。アイスクリームを食べます。",
+        "vi": "Tôi đi biển. Tôi ăn kem."
+      },
+      {
+        "label": "Câu mẫu 2 (Mùa xuân)",
+        "jp": "私は公園で、桜を見ます。お弁当を食べます。",
+        "vi": "Tôi ngắm hoa anh đào ở công viên. Tôi ăn cơm hộp Bento."
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私の町に山と川があります。",
+        "vi": "Ở thị trấn của tôi có núi và sông."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私の町はビルが多いです。",
+        "vi": "Thị trấn của tôi có nhiều tòa nhà cao tầng."
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私はコンビニでコーヒーを買いたいです。",
+        "vi": "Tôi muốn mua cà phê ở cửa hàng tiện lợi."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私は遊園地へ行きたいです。それから、映画館で映画を見たいです。",
+        "vi": "Tôi muốn đi công viên giải trí. Sau đó, tôi muốn xem phim ở rạp chiếu phim."
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "section": "みんなで話そう！ & もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Phân nhóm từ",
+        "jp": "旅行：うみ、おんせん、けしき、ちず、みずぎ、チケット、ドライブ、ツアー",
+        "vi": "Du lịch: biển, suối nước nóng, phong cảnh, bản đồ, đồ bơi, vé, lái xe dạo, tour."
+      },
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私は沖縄へ旅行に行きたいです。",
+        "vi": "Tôi muốn đi du lịch đến Okinawa."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私は北海道へ行きたいです。北海道でスキーをしたいです。",
+        "vi": "Tôi muốn đi Hokkaido. Tôi muốn trượt tuyết ở Hokkaido."
+      }
+    ]
+  },
+  {
+    "lesson": 7,
+    "section": "みんなで話そう！ & もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Phân loại đồ vật",
+        "jp": "学校：②まど、⑧いす ／ 家：①〜⑧全部 ／ 図書館：②まど、⑦テーブル、⑧いす",
+        "vi": "Trường học: cửa sổ, ghế / Nhà: tất cả 8 món / Thư viện: cửa sổ, bàn, ghế."
+      },
+      {
+        "label": "Câu mẫu 1",
+        "jp": "かばんの中に財布があります。",
+        "vi": "Ở trong cặp có chiếc ví."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "教科書や電子辞書などがあります。",
+        "vi": "Có sách giáo khoa, từ điển điện tử, v.v."
+      }
+    ]
+  },
+  {
+    "lesson": 8,
+    "section": "みんなで話そう！ & もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Giới thiệu gia đình 1",
+        "jp": "私の家族は5人です。両親と姉が2人います。",
+        "vi": "Gia đình tôi có 5 người. Có bố mẹ và 2 chị gái."
+      },
+      {
+        "label": "Giới thiệu gia đình 2",
+        "jp": "私の家族は3人です。父と母と私です。",
+        "vi": "Gia đình tôi có 3 người. Là bố, mẹ và tôi."
+      },
+      {
+        "label": "Miêu tả ngoại hình 1",
+        "jp": "この人は目が大きくて、口が小さいです。",
+        "vi": "Người này mắt to và miệng nhỏ."
+      },
+      {
+        "label": "Miêu tả ngoại hình 2",
+        "jp": "この人は顔が小さくて、鼻が高いです。",
+        "vi": "Người này khuôn mặt nhỏ và sống mũi cao."
+      }
+    ]
+  },
+  {
+    "lesson": 9,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Hiệu sách (本屋)",
+        "jp": "私は小説が好きです。／ 私はよく漫画を読みます。",
+        "vi": "Tôi thích tiểu thuyết. / Tôi hay đọc manga."
+      },
+      {
+        "label": "Tiệm thuê phim (レンタルビデオ店)",
+        "jp": "私はアクションが好きです。／ 私はSFを見ます。",
+        "vi": "Tôi thích phim hành động. / Tôi xem phim khoa học viễn tưởng."
+      },
+      {
+        "label": "Cửa hàng CD (CDショップ)",
+        "jp": "私はクラシックが好きです。／ 私はよくポップスを聞きます。",
+        "vi": "Tôi thích nhạc cổ điển. / Tôi hay nghe nhạc Pop."
+      }
+    ]
+  },
+  {
+    "lesson": 10,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私は電車の中で、本を読みます。",
+        "vi": "Tôi đọc sách ở trên tàu điện."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私は電車の中で、いつも寝ます。",
+        "vi": "Tôi luôn ngủ ở trên tàu điện."
+      }
+    ]
+  },
+  {
+    "lesson": 11,
+    "section": "もっと覚えよう！ [解答例]",
+    "items": [
+      {
+        "label": "Câu mẫu 1",
+        "jp": "私は毎朝、シャワーを浴びます。",
+        "vi": "Mỗi sáng tôi đều tắm vòi sen."
+      },
+      {
+        "label": "Câu mẫu 2",
+        "jp": "私は朝、コーヒーをいれて、パンを焼きます。",
+        "vi": "Buổi sáng tôi pha cà phê rồi nướng bánh mì."
+      }
+    ]
+  }
+]

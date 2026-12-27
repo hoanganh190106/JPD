@@ -1,0 +1,2727 @@
+[
+  {
+    "id": "n5_k_1",
+    "stt": 1,
+    "level": "N5",
+    "kanji": "一",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "NHẤT",
+    "on_reading": "イチ / イツ",
+    "kun_reading": "ひと / ひとつ",
+    "meaning_vi": "một",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "一つ",
+        "reading": "ひとつ",
+        "meaning": "Số 1"
+      },
+      {
+        "word": "一月",
+        "reading": "いちがつ",
+        "meaning": ""
+      },
+      {
+        "word": "一日",
+        "reading": "ついたち",
+        "meaning": ""
+      },
+      {
+        "word": "一人",
+        "reading": "ひとり",
+        "meaning": ""
+      },
+      {
+        "word": "一才",
+        "reading": "いっさい",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_2",
+    "stt": 2,
+    "level": "N5",
+    "kanji": "二",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "NHỊ",
+    "on_reading": "ニ",
+    "kun_reading": "ふた / ふたつ",
+    "meaning_vi": "hai",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "二つ",
+        "reading": "ふたつ",
+        "meaning": "Số 2"
+      },
+      {
+        "word": "二月",
+        "reading": "にがつ",
+        "meaning": ""
+      },
+      {
+        "word": "二人",
+        "reading": "ふたり",
+        "meaning": ""
+      },
+      {
+        "word": "二日",
+        "reading": "ふつか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_3",
+    "stt": 3,
+    "level": "N5",
+    "kanji": "三",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "TAM",
+    "on_reading": "サン",
+    "kun_reading": "み / みっつ",
+    "meaning_vi": "ba",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "三つ",
+        "reading": "みっつ",
+        "meaning": "Số 3"
+      },
+      {
+        "word": "三月",
+        "reading": "さんがつ",
+        "meaning": ""
+      },
+      {
+        "word": "三人",
+        "reading": "さんにん",
+        "meaning": ""
+      },
+      {
+        "word": "三日",
+        "reading": "みっか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_4",
+    "stt": 4,
+    "level": "N5",
+    "kanji": "四",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "TỨ",
+    "on_reading": "シ",
+    "kun_reading": "よん / よっつ",
+    "meaning_vi": "bốn",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "四",
+        "reading": "よ",
+        "meaning": "Số 4"
+      },
+      {
+        "word": "四",
+        "reading": "よん",
+        "meaning": "Số 4"
+      },
+      {
+        "word": "四つ",
+        "reading": "よっつ",
+        "meaning": "Số 4"
+      },
+      {
+        "word": "四月",
+        "reading": "しがつ",
+        "meaning": ""
+      },
+      {
+        "word": "四人",
+        "reading": "よにん",
+        "meaning": ""
+      },
+      {
+        "word": "四日",
+        "reading": "よっか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_5",
+    "stt": 5,
+    "level": "N5",
+    "kanji": "五",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "NGŨ",
+    "on_reading": "ゴ",
+    "kun_reading": "いつ / いつつ",
+    "meaning_vi": "năm",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "五つ",
+        "reading": "いつつ",
+        "meaning": "Số 5"
+      },
+      {
+        "word": "五月",
+        "reading": "ごがつ",
+        "meaning": ""
+      },
+      {
+        "word": "五人",
+        "reading": "ごにん",
+        "meaning": ""
+      },
+      {
+        "word": "五日",
+        "reading": "いつか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_6",
+    "stt": 6,
+    "level": "N5",
+    "kanji": "六",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "LỤC",
+    "on_reading": "ロク",
+    "kun_reading": "む / むっつ",
+    "meaning_vi": "sáu",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "六つ",
+        "reading": "むっつ",
+        "meaning": "Số 6"
+      },
+      {
+        "word": "六月",
+        "reading": "ろくがつ",
+        "meaning": ""
+      },
+      {
+        "word": "六人",
+        "reading": "ろくにん",
+        "meaning": ""
+      },
+      {
+        "word": "六日",
+        "reading": "むいか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_7",
+    "stt": 7,
+    "level": "N5",
+    "kanji": "七",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "THẤT",
+    "on_reading": "シチ",
+    "kun_reading": "なな / ななつ",
+    "meaning_vi": "bảy",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "七つ",
+        "reading": "ななつ",
+        "meaning": "Số 7"
+      },
+      {
+        "word": "七月",
+        "reading": "しちがつ",
+        "meaning": ""
+      },
+      {
+        "word": "七人",
+        "reading": "ななにん",
+        "meaning": ""
+      },
+      {
+        "word": "七日",
+        "reading": "なのか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_8",
+    "stt": 8,
+    "level": "N5",
+    "kanji": "八",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "BÁT",
+    "on_reading": "ハチ",
+    "kun_reading": "や / やっつ",
+    "meaning_vi": "tám",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "八つ",
+        "reading": "やっつ",
+        "meaning": "Số 8"
+      },
+      {
+        "word": "八月",
+        "reading": "はちがつ",
+        "meaning": ""
+      },
+      {
+        "word": "八人",
+        "reading": "はちにん",
+        "meaning": ""
+      },
+      {
+        "word": "八日",
+        "reading": "ようか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_9",
+    "stt": 9,
+    "level": "N5",
+    "kanji": "九",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "CỬU",
+    "on_reading": "キュウ / ク",
+    "kun_reading": "ここの / ここのつ",
+    "meaning_vi": "chín",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "九つ",
+        "reading": "ここのつ",
+        "meaning": "Số 9"
+      },
+      {
+        "word": "九月",
+        "reading": "くがつ",
+        "meaning": ""
+      },
+      {
+        "word": "九人",
+        "reading": "きゅうにん",
+        "meaning": ""
+      },
+      {
+        "word": "九日",
+        "reading": "ここのか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_10",
+    "stt": 10,
+    "level": "N5",
+    "kanji": "十",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "THẬP",
+    "on_reading": "ジュウ",
+    "kun_reading": "とお / と",
+    "meaning_vi": "mười",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "十",
+        "reading": "とお",
+        "meaning": "Số 10"
+      },
+      {
+        "word": "十月",
+        "reading": "じゅうがつ",
+        "meaning": ""
+      },
+      {
+        "word": "十人",
+        "reading": "じゅうにん",
+        "meaning": ""
+      },
+      {
+        "word": "十日",
+        "reading": "とおか",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_11",
+    "stt": 11,
+    "level": "N5",
+    "kanji": "百",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "BÁCH",
+    "on_reading": "ヒャク",
+    "kun_reading": "—",
+    "meaning_vi": "một trăm",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "三百",
+        "reading": "さんびゃく",
+        "meaning": ""
+      },
+      {
+        "word": "六百",
+        "reading": "ろっぴゃく",
+        "meaning": ""
+      },
+      {
+        "word": "八百",
+        "reading": "はっぴゃく",
+        "meaning": ""
+      },
+      {
+        "word": "百人",
+        "reading": "ひゃくにん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_12",
+    "stt": 12,
+    "level": "N5",
+    "kanji": "千",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "THIÊN",
+    "on_reading": "セン",
+    "kun_reading": "ち",
+    "meaning_vi": "một nghìn",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "三千",
+        "reading": "さんぜん",
+        "meaning": ""
+      },
+      {
+        "word": "八千",
+        "reading": "はっせん",
+        "meaning": ""
+      },
+      {
+        "word": "千人",
+        "reading": "せんにん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_13",
+    "stt": 13,
+    "level": "N5",
+    "kanji": "万",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "VẠN",
+    "on_reading": "マン / バン",
+    "kun_reading": "—",
+    "meaning_vi": "mười nghìn",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "一万",
+        "reading": "いちまん",
+        "meaning": ""
+      },
+      {
+        "word": "百万",
+        "reading": "ひゃくまん",
+        "meaning": ""
+      },
+      {
+        "word": "一千万",
+        "reading": "いっせんまん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_14",
+    "stt": 14,
+    "level": "N5",
+    "kanji": "半",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "BÁN",
+    "on_reading": "ハン",
+    "kun_reading": "なかば",
+    "meaning_vi": "một nửa",
+    "dekiru_lesson": 7,
+    "examples": [
+      {
+        "word": "半ば",
+        "reading": "なかば",
+        "meaning": "một nửa, rưỡi"
+      },
+      {
+        "word": "半分",
+        "reading": "はんぶん",
+        "meaning": "một nửa"
+      },
+      {
+        "word": "一時半",
+        "reading": "いちじはん",
+        "meaning": "1 giờ rưỡi"
+      },
+      {
+        "word": "半年",
+        "reading": "はんとし",
+        "meaning": "nửa năm"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_15",
+    "stt": 15,
+    "level": "N5",
+    "kanji": "毎",
+    "topic_id": "1.1",
+    "topic": "Số đếm",
+    "han_viet": "MỖI",
+    "on_reading": "マイ",
+    "kun_reading": "—",
+    "meaning_vi": "mỗi, hàng",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "毎日",
+        "reading": "まいにち",
+        "meaning": ""
+      },
+      {
+        "word": "毎週",
+        "reading": "まいしゅう",
+        "meaning": ""
+      },
+      {
+        "word": "毎年",
+        "reading": "まいとし",
+        "meaning": ""
+      },
+      {
+        "word": "毎月",
+        "reading": "まいつき",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_16",
+    "stt": 16,
+    "level": "N5",
+    "kanji": "東",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "ĐÔNG",
+    "on_reading": "トウ",
+    "kun_reading": "ひがし",
+    "meaning_vi": "phía đông",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "東",
+        "reading": "ひがし",
+        "meaning": "Hướng đông"
+      },
+      {
+        "word": "東京",
+        "reading": "とうきょう",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_17",
+    "stt": 17,
+    "level": "N5",
+    "kanji": "西",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "TÂY",
+    "on_reading": "セイ / サイ",
+    "kun_reading": "にし",
+    "meaning_vi": "phía tây",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_18",
+    "stt": 18,
+    "level": "N5",
+    "kanji": "南",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "NAM",
+    "on_reading": "ナン",
+    "kun_reading": "みなみ",
+    "meaning_vi": "phía nam",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_19",
+    "stt": 19,
+    "level": "N5",
+    "kanji": "北",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "BẮC",
+    "on_reading": "ホク",
+    "kun_reading": "きた",
+    "meaning_vi": "phía bắc",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_20",
+    "stt": 20,
+    "level": "N5",
+    "kanji": "上",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "THƯỢNG",
+    "on_reading": "ジョウ",
+    "kun_reading": "うえ / あげる / のぼる",
+    "meaning_vi": "trên, lên",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "上",
+        "reading": "うえ",
+        "meaning": "Trên"
+      },
+      {
+        "word": "上京",
+        "reading": "じょうきょう",
+        "meaning": "tới Tokyo"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_21",
+    "stt": 21,
+    "level": "N5",
+    "kanji": "下",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "HẠ",
+    "on_reading": "カ / ゲ",
+    "kun_reading": "した / さげる / おりる",
+    "meaning_vi": "dưới, xuống",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "下",
+        "reading": "した",
+        "meaning": "Dưới"
+      },
+      {
+        "word": "下車",
+        "reading": "げしゃ",
+        "meaning": "xuống xe"
+      },
+      {
+        "word": "上下",
+        "reading": "じょうげ",
+        "meaning": "trên dưới"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_22",
+    "stt": 22,
+    "level": "N5",
+    "kanji": "左",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "TẢ",
+    "on_reading": "サ",
+    "kun_reading": "ひだり",
+    "meaning_vi": "bên trái",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "左",
+        "reading": "ひだり",
+        "meaning": "Trái"
+      },
+      {
+        "word": "左右",
+        "reading": "さゆう",
+        "meaning": "trái phải"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_23",
+    "stt": 23,
+    "level": "N5",
+    "kanji": "右",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "HỮU",
+    "on_reading": "ウ / ユウ",
+    "kun_reading": "みぎ",
+    "meaning_vi": "bên phải",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "右",
+        "reading": "みぎ",
+        "meaning": "Phải"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_24",
+    "stt": 24,
+    "level": "N5",
+    "kanji": "先",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "TIÊN",
+    "on_reading": "セン",
+    "kun_reading": "さき",
+    "meaning_vi": "trước, tiên sinh",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "先",
+        "reading": "さき",
+        "meaning": "Trước"
+      },
+      {
+        "word": "先生",
+        "reading": "せんせい",
+        "meaning": ""
+      },
+      {
+        "word": "先月",
+        "reading": "せんげつ",
+        "meaning": ""
+      },
+      {
+        "word": "先日",
+        "reading": "せんじつ",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_25",
+    "stt": 25,
+    "level": "N5",
+    "kanji": "前",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "TIỀN",
+    "on_reading": "ゼン",
+    "kun_reading": "まえ",
+    "meaning_vi": "phía trước",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "前",
+        "reading": "まえ",
+        "meaning": "Trước, phía trước"
+      },
+      {
+        "word": "名前",
+        "reading": "なまえ",
+        "meaning": "(âm kun đặc biệt)"
+      },
+      {
+        "word": "午前",
+        "reading": "ごぜん",
+        "meaning": "buổi sáng"
+      },
+      {
+        "word": "前日",
+        "reading": "ぜんじつ",
+        "meaning": "ngày hôm trc"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_26",
+    "stt": 26,
+    "level": "N5",
+    "kanji": "後",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "HẬU",
+    "on_reading": "ゴ / コウ",
+    "kun_reading": "うしろ / あと",
+    "meaning_vi": "phía sau, sau",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "後ろ",
+        "reading": "うしろ",
+        "meaning": "Sau"
+      },
+      {
+        "word": "後",
+        "reading": "あと",
+        "meaning": "Sau"
+      },
+      {
+        "word": "午後",
+        "reading": "ごご",
+        "meaning": ""
+      },
+      {
+        "word": "前後",
+        "reading": "ぜんご",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_27",
+    "stt": 27,
+    "level": "N5",
+    "kanji": "中",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "TRUNG",
+    "on_reading": "チュウ",
+    "kun_reading": "なか",
+    "meaning_vi": "bên trong, giữa",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_28",
+    "stt": 28,
+    "level": "N5",
+    "kanji": "外",
+    "topic_id": "1.2",
+    "topic": "Phương hướng & Vị trí",
+    "han_viet": "NGOẠI",
+    "on_reading": "ガイ / ゲ",
+    "kun_reading": "そと / ほか",
+    "meaning_vi": "bên ngoài",
+    "dekiru_lesson": 9,
+    "examples": [
+      {
+        "word": "外",
+        "reading": "そと",
+        "meaning": "Ngoài"
+      },
+      {
+        "word": "家の外",
+        "reading": "いえのそと",
+        "meaning": ""
+      },
+      {
+        "word": "外国",
+        "reading": "がいこく",
+        "meaning": ""
+      },
+      {
+        "word": "外国語",
+        "reading": "がいこくご",
+        "meaning": ""
+      },
+      {
+        "word": "外国人",
+        "reading": "がいこくじん",
+        "meaning": ""
+      },
+      {
+        "word": "社外",
+        "reading": "しゃがい",
+        "meaning": "ngoài công ty"
+      },
+      {
+        "word": "海外",
+        "reading": "かいがい",
+        "meaning": "nước ngoài"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_29",
+    "stt": 29,
+    "level": "N5",
+    "kanji": "金",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "KIM",
+    "on_reading": "キン / コン",
+    "kun_reading": "かね",
+    "meaning_vi": "vàng, tiền",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "金",
+        "reading": "かね",
+        "meaning": "Tiền, vàng"
+      },
+      {
+        "word": "金曜日",
+        "reading": "きんようび",
+        "meaning": "Thứ sáu"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_30",
+    "stt": 30,
+    "level": "N5",
+    "kanji": "木",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "MỘC",
+    "on_reading": "モク / ボク",
+    "kun_reading": "き / こ",
+    "meaning_vi": "cây, gỗ",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "木",
+        "reading": "き",
+        "meaning": "Cây, gỗ"
+      },
+      {
+        "word": "木曜日",
+        "reading": "もくようび",
+        "meaning": "Thứ năm"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_31",
+    "stt": 31,
+    "level": "N5",
+    "kanji": "水",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "THỦY",
+    "on_reading": "スイ",
+    "kun_reading": "みず",
+    "meaning_vi": "nước",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "水",
+        "reading": "みず",
+        "meaning": "Nước"
+      },
+      {
+        "word": "水曜日",
+        "reading": "すいようび",
+        "meaning": "Thứ tư"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_32",
+    "stt": 32,
+    "level": "N5",
+    "kanji": "火",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "HỎA",
+    "on_reading": "カ",
+    "kun_reading": "ひ",
+    "meaning_vi": "lửa",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "火",
+        "reading": "ひ",
+        "meaning": "Lửa"
+      },
+      {
+        "word": "火曜日",
+        "reading": "かようび",
+        "meaning": "Thứ ba"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_33",
+    "stt": 33,
+    "level": "N5",
+    "kanji": "土",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "THỔ",
+    "on_reading": "ド / ト",
+    "kun_reading": "つち",
+    "meaning_vi": "đất",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "土",
+        "reading": "つち",
+        "meaning": "Đất đai"
+      },
+      {
+        "word": "土曜日",
+        "reading": "どようび",
+        "meaning": "Thứ bảy"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_34",
+    "stt": 34,
+    "level": "N5",
+    "kanji": "雨",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "VŨ",
+    "on_reading": "ウ",
+    "kun_reading": "あめ / あま",
+    "meaning_vi": "mưa",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_35",
+    "stt": 35,
+    "level": "N5",
+    "kanji": "山",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "SƠN",
+    "on_reading": "サン",
+    "kun_reading": "やま",
+    "meaning_vi": "núi",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_36",
+    "stt": 36,
+    "level": "N5",
+    "kanji": "川",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "XUYÊN",
+    "on_reading": "セン",
+    "kun_reading": "かわ",
+    "meaning_vi": "sông",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_37",
+    "stt": 37,
+    "level": "N5",
+    "kanji": "天",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "THIÊN",
+    "on_reading": "テン",
+    "kun_reading": "あめ / あま",
+    "meaning_vi": "trời",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_38",
+    "stt": 38,
+    "level": "N5",
+    "kanji": "空",
+    "topic_id": "1.3",
+    "topic": "Ngũ hành & Thiên nhiên",
+    "han_viet": "KHÔNG",
+    "on_reading": "クウ",
+    "kun_reading": "そら / あく / から",
+    "meaning_vi": "bầu trời, trống",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_39",
+    "stt": 39,
+    "level": "N5",
+    "kanji": "今",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "KIM",
+    "on_reading": "コン / キン",
+    "kun_reading": "いま",
+    "meaning_vi": "bây giờ",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "今",
+        "reading": "いま",
+        "meaning": "Bây giờ, nay"
+      },
+      {
+        "word": "今月",
+        "reading": "こんげつ",
+        "meaning": "tháng này"
+      },
+      {
+        "word": "今週",
+        "reading": "こんしゅう",
+        "meaning": "tuần này"
+      },
+      {
+        "word": "今晩",
+        "reading": "こんばん",
+        "meaning": "tối nay"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_40",
+    "stt": 40,
+    "level": "N5",
+    "kanji": "間",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "GIAN",
+    "on_reading": "カン / ケン",
+    "kun_reading": "あいだ / ま",
+    "meaning_vi": "khoảng, giữa",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "間",
+        "reading": "あいだ",
+        "meaning": "Trung gian, ở giữa"
+      },
+      {
+        "word": "時間",
+        "reading": "じかん",
+        "meaning": "Thời gian"
+      },
+      {
+        "word": "人間",
+        "reading": "にんげん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_41",
+    "stt": 41,
+    "level": "N5",
+    "kanji": "日",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "NHẬT",
+    "on_reading": "ニチ / ジツ",
+    "kun_reading": "ひ / か",
+    "meaning_vi": "ngày, mặt trời",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "日",
+        "reading": "ひ",
+        "meaning": "Ngày, mặt trời"
+      },
+      {
+        "word": "３日",
+        "reading": "みっか",
+        "meaning": ""
+      },
+      {
+        "word": "１１日",
+        "reading": "じゅういちにち",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_42",
+    "stt": 42,
+    "level": "N5",
+    "kanji": "月",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "NGUYỆT",
+    "on_reading": "ゲツ / ガツ",
+    "kun_reading": "つき",
+    "meaning_vi": "tháng, mặt trăng",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "月",
+        "reading": "つき",
+        "meaning": "Ánh trăng, tháng"
+      },
+      {
+        "word": "一月",
+        "reading": "いちがつ",
+        "meaning": ""
+      },
+      {
+        "word": "ガツ",
+        "reading": "gatsu",
+        "meaning": "dùng để gọi tên 12 tháng trong năm:"
+      },
+      {
+        "word": "ゲツ",
+        "reading": "getsu",
+        "meaning": "dùng cho thứ trong tuần hoặc đếm khoảng thời gian tháng:"
+      },
+      {
+        "word": "月曜日",
+        "reading": "げつようび",
+        "meaning": "Thứ hai"
+      },
+      {
+        "word": "今月",
+        "reading": "こんげつ",
+        "meaning": "Tháng này"
+      },
+      {
+        "word": "一か月",
+        "reading": "いっかげつ",
+        "meaning": "1 tháng (khoảng thời gian)"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_43",
+    "stt": 43,
+    "level": "N5",
+    "kanji": "年",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "NIÊN",
+    "on_reading": "ネン",
+    "kun_reading": "とし",
+    "meaning_vi": "năm, tuổi",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "年",
+        "reading": "とし",
+        "meaning": "Năm, tuổi"
+      },
+      {
+        "word": "一年",
+        "reading": "いちねん",
+        "meaning": ""
+      },
+      {
+        "word": "四年",
+        "reading": "よねん",
+        "meaning": ""
+      },
+      {
+        "word": "何年生",
+        "reading": "なんねんせい",
+        "meaning": ""
+      },
+      {
+        "word": "何年",
+        "reading": "なんねん",
+        "meaning": ""
+      },
+      {
+        "word": "生年月日",
+        "reading": "せいねんがっぴ",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_44",
+    "stt": 44,
+    "level": "N5",
+    "kanji": "午",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "NGỌ",
+    "on_reading": "ゴ",
+    "kun_reading": "—",
+    "meaning_vi": "giữa trưa",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "午前",
+        "reading": "ごぜん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_45",
+    "stt": 45,
+    "level": "N5",
+    "kanji": "時",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "THỜI",
+    "on_reading": "ジ",
+    "kun_reading": "とき",
+    "meaning_vi": "giờ, khi",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "時",
+        "reading": "とき",
+        "meaning": "Giờ, thời gian"
+      },
+      {
+        "word": "四時",
+        "reading": "よじ",
+        "meaning": ""
+      },
+      {
+        "word": "何時",
+        "reading": "なんじ",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_46",
+    "stt": 46,
+    "level": "N5",
+    "kanji": "分",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "PHÂN",
+    "on_reading": "ブン / フン / プン",
+    "kun_reading": "わける / わかる",
+    "meaning_vi": "phút, hiểu, chia",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "分かります",
+        "reading": "わかります",
+        "meaning": "Phút, phân chia, hiểu biết"
+      },
+      {
+        "word": "分けます",
+        "reading": "わけます",
+        "meaning": "Phút, phân chia, hiểu biết"
+      },
+      {
+        "word": "三分",
+        "reading": "さんぷん",
+        "meaning": ""
+      },
+      {
+        "word": "何分",
+        "reading": "なんぷん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_47",
+    "stt": 47,
+    "level": "N5",
+    "kanji": "週",
+    "topic_id": "1.4",
+    "topic": "Thời gian",
+    "han_viet": "CHU",
+    "on_reading": "シュウ",
+    "kun_reading": "—",
+    "meaning_vi": "tuần lễ",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "先週",
+        "reading": "せんしゅう",
+        "meaning": ""
+      },
+      {
+        "word": "一週間",
+        "reading": "いっしゅうかん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_48",
+    "stt": 48,
+    "level": "N5",
+    "kanji": "父",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "PHỤ",
+    "on_reading": "フ",
+    "kun_reading": "ちち",
+    "meaning_vi": "cha, bố",
+    "dekiru_lesson": 8,
+    "examples": [
+      {
+        "word": "父",
+        "reading": "ちち",
+        "meaning": "Cha, bố"
+      },
+      {
+        "word": "お父さん",
+        "reading": "おとうさん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_49",
+    "stt": 49,
+    "level": "N5",
+    "kanji": "母",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "MẪU",
+    "on_reading": "ボ",
+    "kun_reading": "はは",
+    "meaning_vi": "mẹ",
+    "dekiru_lesson": 8,
+    "examples": [
+      {
+        "word": "母",
+        "reading": "はは",
+        "meaning": "Mẹ"
+      },
+      {
+        "word": "お母さん",
+        "reading": "おかあさん",
+        "meaning": ""
+      },
+      {
+        "word": "父母",
+        "reading": "ふぼ",
+        "meaning": ""
+      },
+      {
+        "word": "母国（語）",
+        "reading": "ぼこく（ご",
+        "meaning": ") – tiếng mẹ đẻ(chưa học)"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_50",
+    "stt": 50,
+    "level": "N5",
+    "kanji": "生",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "SINH",
+    "on_reading": "セイ / ショウ",
+    "kun_reading": "いきる / うまれる / なま",
+    "meaning_vi": "sống, sinh ra",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "学生",
+        "reading": "がくせい",
+        "meaning": ""
+      },
+      {
+        "word": "大学生",
+        "reading": "だいがくせい",
+        "meaning": ""
+      },
+      {
+        "word": "先生",
+        "reading": "せんせい",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_51",
+    "stt": 51,
+    "level": "N5",
+    "kanji": "男",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NAM",
+    "on_reading": "ダン / ナン",
+    "kun_reading": "おとこ",
+    "meaning_vi": "đàn ông, con trai",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "男",
+        "reading": "おとこ",
+        "meaning": "Đàn ông, con trai"
+      },
+      {
+        "word": "男の人",
+        "reading": "おとこのひと",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_52",
+    "stt": 52,
+    "level": "N5",
+    "kanji": "女",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NỮ",
+    "on_reading": "ジョ / ニョ",
+    "kun_reading": "おんな",
+    "meaning_vi": "phụ nữ, con gái",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "女",
+        "reading": "おんな",
+        "meaning": "Phụ nữ, con gái"
+      },
+      {
+        "word": "女の人",
+        "reading": "おんなのひと",
+        "meaning": ""
+      },
+      {
+        "word": "男女",
+        "reading": "だんじょ",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_53",
+    "stt": 53,
+    "level": "N5",
+    "kanji": "子",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "TỬ",
+    "on_reading": "シ / ス",
+    "kun_reading": "こ",
+    "meaning_vi": "con, trẻ em",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_54",
+    "stt": 54,
+    "level": "N5",
+    "kanji": "人",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NHÂN",
+    "on_reading": "ジン / ニン",
+    "kun_reading": "ひと",
+    "meaning_vi": "người",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "人",
+        "reading": "ひと",
+        "meaning": "Người"
+      },
+      {
+        "word": "３人",
+        "reading": "さんにん",
+        "meaning": ""
+      },
+      {
+        "word": "タイ人",
+        "reading": "にほんじん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_55",
+    "stt": 55,
+    "level": "N5",
+    "kanji": "足",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "TÚC",
+    "on_reading": "ソク",
+    "kun_reading": "あし / たる / たりる",
+    "meaning_vi": "chân, đủ",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_56",
+    "stt": 56,
+    "level": "N5",
+    "kanji": "手",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "THỦ",
+    "on_reading": "シュ",
+    "kun_reading": "て",
+    "meaning_vi": "tay",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_57",
+    "stt": 57,
+    "level": "N5",
+    "kanji": "耳",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NHĨ",
+    "on_reading": "ジ",
+    "kun_reading": "みみ",
+    "meaning_vi": "tai",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_58",
+    "stt": 58,
+    "level": "N5",
+    "kanji": "目",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "MỤC",
+    "on_reading": "モク / ボク",
+    "kun_reading": "め",
+    "meaning_vi": "mắt",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_59",
+    "stt": 59,
+    "level": "N5",
+    "kanji": "口",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "KHẨU",
+    "on_reading": "コウ / ク",
+    "kun_reading": "くち",
+    "meaning_vi": "miệng, cửa ra vào",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_60",
+    "stt": 60,
+    "level": "N5",
+    "kanji": "気",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "KHÍ",
+    "on_reading": "キ / ケ",
+    "kun_reading": "—",
+    "meaning_vi": "khí, tinh thần",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_61",
+    "stt": 61,
+    "level": "N5",
+    "kanji": "食",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "THỰC",
+    "on_reading": "ショク",
+    "kun_reading": "たべる / くう",
+    "meaning_vi": "ăn, thức ăn",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "食べます",
+        "reading": "たべます",
+        "meaning": "Ăn"
+      },
+      {
+        "word": "食事",
+        "reading": "しょくじ",
+        "meaning": "( chưa học)"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_62",
+    "stt": 62,
+    "level": "N5",
+    "kanji": "飲",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "ẨM",
+    "on_reading": "イン",
+    "kun_reading": "のむ",
+    "meaning_vi": "uống",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "飲みます",
+        "reading": "のみます",
+        "meaning": "Uống"
+      },
+      {
+        "word": "飲食",
+        "reading": "いんしょく",
+        "meaning": ""
+      },
+      {
+        "word": "飲み水",
+        "reading": "のみみず",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_63",
+    "stt": 63,
+    "level": "N5",
+    "kanji": "話",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "THOẠI",
+    "on_reading": "ワ",
+    "kun_reading": "はなす / はなし",
+    "meaning_vi": "nói chuyện",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "話",
+        "reading": "はなし",
+        "meaning": "Nói chuyện"
+      },
+      {
+        "word": "話します",
+        "reading": "はなします",
+        "meaning": "Nói chuyện"
+      },
+      {
+        "word": "電話",
+        "reading": "でんわ",
+        "meaning": "điện thoại"
+      },
+      {
+        "word": "会話",
+        "reading": "かいわ",
+        "meaning": "hội thoại"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_64",
+    "stt": 64,
+    "level": "N5",
+    "kanji": "言",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NGÔN",
+    "on_reading": "ゲン / ゴン",
+    "kun_reading": "いう / こと",
+    "meaning_vi": "nói, lời nói",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "言います",
+        "reading": "いいます",
+        "meaning": "Nói"
+      },
+      {
+        "word": "言語",
+        "reading": "げんご",
+        "meaning": "ngôn ngữ"
+      },
+      {
+        "word": "方言",
+        "reading": "ほうげん",
+        "meaning": "phương ngữ"
+      },
+      {
+        "word": "伝言",
+        "reading": "でんごん",
+        "meaning": "lời nhắn"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_65",
+    "stt": 65,
+    "level": "N5",
+    "kanji": "語",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "NGỮ",
+    "on_reading": "ゴ",
+    "kun_reading": "かたる",
+    "meaning_vi": "ngôn ngữ",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "日本語",
+        "reading": "にほんご",
+        "meaning": ""
+      },
+      {
+        "word": "ベトナム語",
+        "reading": "ベトナムご",
+        "meaning": ""
+      },
+      {
+        "word": "日本語学校",
+        "reading": "にほんごがっこう",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_66",
+    "stt": 66,
+    "level": "N5",
+    "kanji": "学",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "HỌC",
+    "on_reading": "ガク",
+    "kun_reading": "まなぶ",
+    "meaning_vi": "học tập",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "大学",
+        "reading": "だいがく",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_67",
+    "stt": 67,
+    "level": "N5",
+    "kanji": "読",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "ĐỘC",
+    "on_reading": "ドク",
+    "kun_reading": "よむ",
+    "meaning_vi": "đọc",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "読みます",
+        "reading": "よみます",
+        "meaning": "Đọc"
+      },
+      {
+        "word": "読書",
+        "reading": "どくしょ",
+        "meaning": "đọc sách"
+      },
+      {
+        "word": "読者",
+        "reading": "どくしゃ",
+        "meaning": "độc giả"
+      },
+      {
+        "word": "読み方",
+        "reading": "よみかた",
+        "meaning": "cách đọc"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_68",
+    "stt": 68,
+    "level": "N5",
+    "kanji": "書",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "THƯ",
+    "on_reading": "ショ",
+    "kun_reading": "かく",
+    "meaning_vi": "viết, sách",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "書きます",
+        "reading": "かきます",
+        "meaning": "Viết"
+      },
+      {
+        "word": "辞書",
+        "reading": "じしょ",
+        "meaning": "từ điển"
+      },
+      {
+        "word": "図書館",
+        "reading": "としょかん",
+        "meaning": "thư viện"
+      },
+      {
+        "word": "書き方",
+        "reading": "かきかた",
+        "meaning": "cách viết"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_69",
+    "stt": 69,
+    "level": "N5",
+    "kanji": "行",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "HÀNH",
+    "on_reading": "コウ / ギョウ",
+    "kun_reading": "いく / ゆく / おこなう",
+    "meaning_vi": "đi, tiến hành",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "行きます",
+        "reading": "いきます",
+        "meaning": "Đi"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_70",
+    "stt": 70,
+    "level": "N5",
+    "kanji": "来",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "LAI",
+    "on_reading": "ライ",
+    "kun_reading": "くる",
+    "meaning_vi": "đến, tới",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "来ます",
+        "reading": "きます",
+        "meaning": "Đến, tương lai"
+      },
+      {
+        "word": "来月",
+        "reading": "らいげつ",
+        "meaning": "tháng sau"
+      },
+      {
+        "word": "来週",
+        "reading": "らいしゅう",
+        "meaning": "tuần sau"
+      },
+      {
+        "word": "来年",
+        "reading": "らいねん",
+        "meaning": "năm sau"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_71",
+    "stt": 71,
+    "level": "N5",
+    "kanji": "立",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "LẬP",
+    "on_reading": "リツ",
+    "kun_reading": "たつ / たてる",
+    "meaning_vi": "đứng, lập",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_72",
+    "stt": 72,
+    "level": "N5",
+    "kanji": "休",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "HƯU",
+    "on_reading": "キュウ",
+    "kun_reading": "やすむ / やすみ",
+    "meaning_vi": "nghỉ ngơi",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "休み",
+        "reading": "やすみ",
+        "meaning": "Nghỉ ngơi"
+      },
+      {
+        "word": "休みます",
+        "reading": "やすみます",
+        "meaning": "Nghỉ ngơi"
+      },
+      {
+        "word": "休日",
+        "reading": "きゅうじつ",
+        "meaning": ""
+      },
+      {
+        "word": "休みの日",
+        "reading": "やすみのひ",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_73",
+    "stt": 73,
+    "level": "N5",
+    "kanji": "会",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "HỘI",
+    "on_reading": "カイ",
+    "kun_reading": "あう",
+    "meaning_vi": "gặp gỡ, hội",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "会います",
+        "reading": "あいます",
+        "meaning": "Gặp gỡ, xã hội"
+      },
+      {
+        "word": "会社",
+        "reading": "かいしゃ",
+        "meaning": "công ty"
+      },
+      {
+        "word": "会議",
+        "reading": "かいぎ",
+        "meaning": "cuộc họp"
+      },
+      {
+        "word": "会話",
+        "reading": "かいわ",
+        "meaning": "hội thoại"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_74",
+    "stt": 74,
+    "level": "N5",
+    "kanji": "聞",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "VĂN",
+    "on_reading": "ブン / モン",
+    "kun_reading": "きく / きこえる",
+    "meaning_vi": "nghe, hỏi",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "聞きます",
+        "reading": "ききます",
+        "meaning": "Nghe"
+      },
+      {
+        "word": "新聞",
+        "reading": "しんぶん",
+        "meaning": "báo"
+      },
+      {
+        "word": "聞こえる",
+        "reading": "きこえる",
+        "meaning": "nghe thấy"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_75",
+    "stt": 75,
+    "level": "N5",
+    "kanji": "見",
+    "topic_id": "1.5",
+    "topic": "Con người, Cơ thể & Hành động cơ bản",
+    "han_viet": "KIẾN",
+    "on_reading": "ケン",
+    "kun_reading": "みる / みえる",
+    "meaning_vi": "nhìn, xem",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "見ます",
+        "reading": "みます",
+        "meaning": "Nhìn, xem, ngắm"
+      },
+      {
+        "word": "見えます",
+        "reading": "みえます",
+        "meaning": "Nhìn, xem, ngắm"
+      },
+      {
+        "word": "見せます",
+        "reading": "みせます",
+        "meaning": "Nhìn, xem, ngắm"
+      },
+      {
+        "word": "見学",
+        "reading": "けんがく",
+        "meaning": "(chưa học)"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_76",
+    "stt": 76,
+    "level": "N5",
+    "kanji": "新",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "TÂN",
+    "on_reading": "シン",
+    "kun_reading": "あたらしい",
+    "meaning_vi": "mới",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_77",
+    "stt": 77,
+    "level": "N5",
+    "kanji": "古",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "CỔ",
+    "on_reading": "コ",
+    "kun_reading": "ふるい",
+    "meaning_vi": "cũ",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_78",
+    "stt": 78,
+    "level": "N5",
+    "kanji": "出",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "XUẤT",
+    "on_reading": "シュツ",
+    "kun_reading": "でる / だす",
+    "meaning_vi": "ra ngoài, đưa ra",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_79",
+    "stt": 79,
+    "level": "N5",
+    "kanji": "入",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "NHẬP",
+    "on_reading": "ニュウ",
+    "kun_reading": "はいる / いれる",
+    "meaning_vi": "vào, cho vào",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_80",
+    "stt": 80,
+    "level": "N5",
+    "kanji": "大",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "ĐẠI",
+    "on_reading": "ダイ / タイ",
+    "kun_reading": "おお / おおきい",
+    "meaning_vi": "to, lớn",
+    "dekiru_lesson": 7,
+    "examples": [
+      {
+        "word": "大きい",
+        "reading": "おおきい",
+        "meaning": "lớn, to"
+      },
+      {
+        "word": "大学",
+        "reading": "だいがく",
+        "meaning": "đại học"
+      },
+      {
+        "word": "大変",
+        "reading": "たいへん",
+        "meaning": "vất vả"
+      },
+      {
+        "word": "大切",
+        "reading": "たいせつ",
+        "meaning": "quan trọng"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_81",
+    "stt": 81,
+    "level": "N5",
+    "kanji": "小",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "TIỂU",
+    "on_reading": "ショウ",
+    "kun_reading": "ちいさい / こ",
+    "meaning_vi": "nhỏ, bé",
+    "dekiru_lesson": 7,
+    "examples": [
+      {
+        "word": "小さい",
+        "reading": "ちいさい",
+        "meaning": "nhỏ, bé"
+      },
+      {
+        "word": "小学校",
+        "reading": "しょうがっこう",
+        "meaning": "trường tiểu học"
+      },
+      {
+        "word": "小さな",
+        "reading": "ちいさな",
+        "meaning": "nhỏ (trước danh từ)"
+      },
+      {
+        "word": "小説",
+        "reading": "しょうせつ",
+        "meaning": "tiểu thuyết"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_82",
+    "stt": 82,
+    "level": "N5",
+    "kanji": "少",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "THIỂU",
+    "on_reading": "ショウ",
+    "kun_reading": "すくない / すこし",
+    "meaning_vi": "ít, một chút",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_83",
+    "stt": 83,
+    "level": "N5",
+    "kanji": "多",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "ĐA",
+    "on_reading": "タ",
+    "kun_reading": "おおい",
+    "meaning_vi": "nhiều",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_84",
+    "stt": 84,
+    "level": "N5",
+    "kanji": "高",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "CAO",
+    "on_reading": "コウ",
+    "kun_reading": "たかい",
+    "meaning_vi": "cao, đắt",
+    "dekiru_lesson": 8,
+    "examples": [
+      {
+        "word": "高い",
+        "reading": "たかい",
+        "meaning": "Cao"
+      },
+      {
+        "word": "高校",
+        "reading": "こうこう",
+        "meaning": "(chưa học)"
+      },
+      {
+        "word": "高校生",
+        "reading": "こうこうせい",
+        "meaning": "(chưa học)"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_85",
+    "stt": 85,
+    "level": "N5",
+    "kanji": "安",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "AN",
+    "on_reading": "アン",
+    "kun_reading": "やすい",
+    "meaning_vi": "rẻ, yên tâm",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_86",
+    "stt": 86,
+    "level": "N5",
+    "kanji": "国",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "QUỐC",
+    "on_reading": "コク",
+    "kun_reading": "くに",
+    "meaning_vi": "đất nước",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "国",
+        "reading": "くに",
+        "meaning": "Đất nước"
+      },
+      {
+        "word": "外国",
+        "reading": "がいこく",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_87",
+    "stt": 87,
+    "level": "N5",
+    "kanji": "社",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "XÃ",
+    "on_reading": "シャ",
+    "kun_reading": "やしろ",
+    "meaning_vi": "công ty, xã hội",
+    "dekiru_lesson": 6,
+    "examples": [
+      {
+        "word": "会社",
+        "reading": "かいしゃ",
+        "meaning": "công ty"
+      },
+      {
+        "word": "社会",
+        "reading": "しゃかい",
+        "meaning": "xã hội"
+      },
+      {
+        "word": "社長",
+        "reading": "しゃちょう",
+        "meaning": "giám đốc"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_88",
+    "stt": 88,
+    "level": "N5",
+    "kanji": "校",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "HIỆU",
+    "on_reading": "コウ",
+    "kun_reading": "—",
+    "meaning_vi": "trường học",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "学校",
+        "reading": "がっこう",
+        "meaning": "trường học"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_89",
+    "stt": 89,
+    "level": "N5",
+    "kanji": "駅",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "DỊCH",
+    "on_reading": "エキ",
+    "kun_reading": "—",
+    "meaning_vi": "nhà ga",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "駅",
+        "reading": "えき",
+        "meaning": ""
+      },
+      {
+        "word": "駅長",
+        "reading": "えきちょう",
+        "meaning": "trưởng ga"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_90",
+    "stt": 90,
+    "level": "N5",
+    "kanji": "店",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "ĐIẾM",
+    "on_reading": "テン",
+    "kun_reading": "みせ",
+    "meaning_vi": "cửa hàng",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_91",
+    "stt": 91,
+    "level": "N5",
+    "kanji": "円",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "VIÊN",
+    "on_reading": "エン",
+    "kun_reading": "まるい",
+    "meaning_vi": "tiền yên, tròn",
+    "dekiru_lesson": 2,
+    "examples": [
+      {
+        "word": "百円",
+        "reading": "ひゃくえん",
+        "meaning": ""
+      },
+      {
+        "word": "千円",
+        "reading": "せんえん",
+        "meaning": ""
+      },
+      {
+        "word": "一万円",
+        "reading": "いちまんえん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_92",
+    "stt": 92,
+    "level": "N5",
+    "kanji": "買",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "MÃI",
+    "on_reading": "バイ",
+    "kun_reading": "かう",
+    "meaning_vi": "mua",
+    "dekiru_lesson": 5,
+    "examples": [
+      {
+        "word": "買います",
+        "reading": "かいます",
+        "meaning": "Mua sắm"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_93",
+    "stt": 93,
+    "level": "N5",
+    "kanji": "何",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "HÀ",
+    "on_reading": "カ",
+    "kun_reading": "なに / なん",
+    "meaning_vi": "cái gì",
+    "dekiru_lesson": 3,
+    "examples": [
+      {
+        "word": "何",
+        "reading": "なん",
+        "meaning": "Cái gì"
+      },
+      {
+        "word": "何",
+        "reading": "なに",
+        "meaning": "Cái gì"
+      },
+      {
+        "word": "何曜日",
+        "reading": "なんようび",
+        "meaning": ""
+      },
+      {
+        "word": "何月",
+        "reading": "なんがつ",
+        "meaning": ""
+      },
+      {
+        "word": "何才",
+        "reading": "なんさい",
+        "meaning": ""
+      },
+      {
+        "word": "何日",
+        "reading": "なんにち",
+        "meaning": ""
+      },
+      {
+        "word": "なに",
+        "reading": "nani",
+        "meaning": "đứng độc lập hoặc đứng trước các trợ từ が, を, に, で:"
+      },
+      {
+        "word": "何をしますか",
+        "reading": "なにをしますか",
+        "meaning": "Bạn làm cái gì thế?"
+      },
+      {
+        "word": "何も見えません",
+        "reading": "なにもみえません",
+        "meaning": "Không nhìn thấy gì cả."
+      }
+    ]
+  },
+  {
+    "id": "n5_k_94",
+    "stt": 94,
+    "level": "N5",
+    "kanji": "車",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "XA",
+    "on_reading": "シャ",
+    "kun_reading": "くるま",
+    "meaning_vi": "xe, ô tô",
+    "dekiru_lesson": 9,
+    "examples": [
+      {
+        "word": "車",
+        "reading": "くるま",
+        "meaning": "Xe"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_95",
+    "stt": 95,
+    "level": "N5",
+    "kanji": "本",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "BẢN",
+    "on_reading": "ホン",
+    "kun_reading": "もと",
+    "meaning_vi": "sách, gốc",
+    "dekiru_lesson": 1,
+    "examples": [
+      {
+        "word": "日本",
+        "reading": "にほん",
+        "meaning": ""
+      },
+      {
+        "word": "日本人",
+        "reading": "にほんじん",
+        "meaning": ""
+      }
+    ]
+  },
+  {
+    "id": "n5_k_96",
+    "stt": 96,
+    "level": "N5",
+    "kanji": "魚",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "NGƯ",
+    "on_reading": "ギョ",
+    "kun_reading": "さかな / うお",
+    "meaning_vi": "con cá",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_97",
+    "stt": 97,
+    "level": "N5",
+    "kanji": "友",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "HỮU",
+    "on_reading": "ユウ",
+    "kun_reading": "とも",
+    "meaning_vi": "bạn bè",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_98",
+    "stt": 98,
+    "level": "N5",
+    "kanji": "道",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "ĐẠO",
+    "on_reading": "ドウ",
+    "kun_reading": "みち",
+    "meaning_vi": "con đường",
+    "dekiru_lesson": 10,
+    "examples": [
+      {
+        "word": "道",
+        "reading": "みち",
+        "meaning": "Đường"
+      },
+      {
+        "word": "書道",
+        "reading": "しょどう",
+        "meaning": ""
+      },
+      {
+        "word": "国道",
+        "reading": "こくどう",
+        "meaning": "quốc lộ"
+      },
+      {
+        "word": "車道",
+        "reading": "しゃどう",
+        "meaning": "đường xe chạy"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_99",
+    "stt": 99,
+    "level": "N5",
+    "kanji": "名",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "DANH",
+    "on_reading": "メイ / ミョウ",
+    "kun_reading": "な",
+    "meaning_vi": "tên, nổi tiếng",
+    "dekiru_lesson": 4,
+    "examples": [
+      {
+        "word": "名",
+        "reading": "な",
+        "meaning": "Tên, nổi tiếng, danh dự"
+      },
+      {
+        "word": "名前",
+        "reading": "namae",
+        "meaning": "tên"
+      },
+      {
+        "word": "有名",
+        "reading": "yuumei",
+        "meaning": "nổi tiếng"
+      }
+    ]
+  },
+  {
+    "id": "n5_k_100",
+    "stt": 100,
+    "level": "N5",
+    "kanji": "白",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "BẠCH",
+    "on_reading": "ハク",
+    "kun_reading": "しろ / しろい",
+    "meaning_vi": "màu trắng",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_101",
+    "stt": 101,
+    "level": "N5",
+    "kanji": "電",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "ĐIỆN",
+    "on_reading": "デン",
+    "kun_reading": "—",
+    "meaning_vi": "điện",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_102",
+    "stt": 102,
+    "level": "N5",
+    "kanji": "花",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "HOA",
+    "on_reading": "カ",
+    "kun_reading": "はな",
+    "meaning_vi": "bông hoa",
+    "dekiru_lesson": null,
+    "examples": []
+  },
+  {
+    "id": "n5_k_103",
+    "stt": 103,
+    "level": "N5",
+    "kanji": "長",
+    "topic_id": "1.6",
+    "topic": "Tính chất, Địa điểm & Khác",
+    "han_viet": "TRƯỜNG",
+    "on_reading": "チョウ",
+    "kun_reading": "ながい",
+    "meaning_vi": "dài, trưởng",
+    "dekiru_lesson": 8,
+    "examples": [
+      {
+        "word": "長い",
+        "reading": "ながい",
+        "meaning": "Dài; trưởng"
+      },
+      {
+        "word": "族長",
+        "reading": "ぞくちょう",
+        "meaning": "tộc trưởng(chưa học)"
+      },
+      {
+        "word": "社長",
+        "reading": "しゃちょう",
+        "meaning": "(chưa học)"
+      },
+      {
+        "word": "校長",
+        "reading": "こうちょう",
+        "meaning": "(chưa học)"
+      },
+      {
+        "word": "学長",
+        "reading": "がくちょう",
+        "meaning": "(chưa học)"
+      }
+    ]
+  }
+]

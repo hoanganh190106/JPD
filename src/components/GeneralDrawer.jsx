@@ -176,7 +176,7 @@ export default function GeneralDrawer({ isOpen, onClose, activeTab, onOpenAiSett
                   <span>Cơ chế ưu tiên 2 tầng</span>
                 </div>
                 <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
-                  <b>Tầng 1:</b> Tự động tra cứu trong kho 102 câu hình, 39 câu phản xạ, 16 bài đọc và {activeVocab.length} từ vựng có sẵn (miễn phí, 0ms).
+                  <b>Tầng 1:</b> Tự động tra cứu trong kho {activeVocab.length} từ vựng và 119 chữ Kanji Bài 1–11 có sẵn (miễn phí, 0ms).
                 </p>
                 <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
                   <b>Tầng 2:</b> Nếu từ hoặc câu nằm ngoài giáo trình, AI sẽ phân tích Furigana, dịch nghĩa và bóc tách Kanji chi tiết.

@@ -313,6 +313,17 @@ const lesson8Exercises = [
     full_sentence_jp: '妹さんは何歳ですか。'
   },
   {
+    id: 838,
+    lesson: 8,
+    type: 'multiple_choice',
+    title: '確認しよう！ 4. 会話の中で (Hỏi gia đình bạn A)',
+    question: 'B: 「Aさんの (④　　) は何人ですか。」\nA: 「4人です。」',
+    options: ['ご家族（ごかぞく）', '家族（かぞく）'],
+    correct_answer: 'ご家族（ごかぞく）',
+    explanation: 'B hỏi về gia đình của A nên dùng ご家族 (khi nói tự nhiên có thể dùng 家族 hoặc ご家族, nhưng lịch sự với người khác dùng ご家族).',
+    full_sentence_jp: 'Aさんのご家族は何人ですか。'
+  },
+  {
     id: 829,
     lesson: 8,
     type: 'multiple_choice',
@@ -1457,10 +1468,10 @@ const lesson11Exercises = [
     lesson: 11,
     type: 'multiple_choice',
     title: '確認しよう！ 4. 文章の中で (Đã quen)',
-    question: 'でも、今は [② なれました ・ なれました ] 。',
-    options: ['なれました（慣れました）', 'おわりました', 'はじめました', 'そつぎょうしました'],
+    question: 'でも、今は [ なりました ・ なれました ]。',
+    options: ['なれました（慣れました）', 'なりました'],
     correct_answer: 'なれました（慣れました）',
-    explanation: 'Quen với nhịp công việc: 慣れました (なれました).',
+    explanation: 'Quen với nhịp sống / công việc: 慣れました (なれました); còn なりました là "trở nên / thành".',
     full_sentence_jp: 'でも、今は慣れました。'
   },
   {
@@ -1479,8 +1490,8 @@ const lesson11Exercises = [
     lesson: 11,
     type: 'multiple_choice',
     title: '確認しよう！ 4. 文章の中で (Tan học)',
-    question: '日本語学校は午後5時に [ はじめます ・ ④ おわります ] 。',
-    options: ['おわります（終わります）', 'はじめます'],
+    question: '日本語学校は午後5時に [ はじめます ・ おわります ]。',
+    options: ['おわります（終わります）', 'はじめます（始めます）'],
     correct_answer: 'おわります（終わります）',
     explanation: 'Kết thúc buổi học vào lúc 5 giờ chiều: 終わります.',
     full_sentence_jp: '日本語学校は午後5時に終わります。'

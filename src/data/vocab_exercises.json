@@ -13,7 +13,8 @@
     ],
     "correct_answer": "会社員（かいしゃいん）",
     "explanation": "Hình 1 minh họa nhân viên công ty (会社員 - かいしゃいん) với trang phục công sở bên ngoài các tòa nhà.",
-    "full_sentence_jp": "① 会社員（かいしゃいん）"
+    "full_sentence_jp": "① 会社員（かいしゃいん）",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 102,
@@ -29,7 +30,8 @@
     ],
     "correct_answer": "学生（がくせい）",
     "explanation": "Hình 2 minh họa học sinh / sinh viên (学生 - がくせい) ngồi trong lớp học cùng bạn bè.",
-    "full_sentence_jp": "② 学生（がくせい）"
+    "full_sentence_jp": "② 学生（がくせい）",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 103,
@@ -45,7 +47,8 @@
     ],
     "correct_answer": "先生／教師（せんせい／きょうし）",
     "explanation": "Hình 3 minh họa người đứng lớp giảng dạy: 先生 (せんせい) hoặc 教師 (きょうし).",
-    "full_sentence_jp": "③ 先生／教師（せんせい／きょうし）"
+    "full_sentence_jp": "③ 先生／教師（せんせい／きょうし）",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 104,
@@ -61,7 +64,8 @@
     ],
     "correct_answer": "会社（かいしゃ）",
     "explanation": "Nhân viên công ty (会社員) thì đi đến công ty (会社) làm việc.",
-    "full_sentence_jp": "会社員は会社へ行きます。"
+    "full_sentence_jp": "会社員は会社へ行きます。",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 105,
@@ -77,7 +81,8 @@
     ],
     "correct_answer": "大学（だいがく）",
     "explanation": "Sinh viên (学生) thì đi đến trường đại học (大学) để học tập.",
-    "full_sentence_jp": "学生は大学へ行きます。"
+    "full_sentence_jp": "学生は大学へ行きます。",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 106,
@@ -93,7 +98,8 @@
     ],
     "correct_answer": "日本語学校・大学",
     "explanation": "Thầy cô giáo (先生/教師) đến trường tiếng Nhật (日本語学校) hoặc trường đại học (大学) để giảng dạy.",
-    "full_sentence_jp": "先生は日本語学校や大学へ行きます。"
+    "full_sentence_jp": "先生は日本語学校や大学へ行きます。",
+    "image": "/images/exercises/l1_s1_jobs.jpg"
   },
   {
     "id": 107,
@@ -109,7 +115,8 @@
     ],
     "correct_answer": "しがつ",
     "explanation": "Tháng 4 là trường hợp đọc đặc biệt: しがつ (không đọc là よんがつ).",
-    "full_sentence_jp": "4月は「しがつ」と読みます。"
+    "full_sentence_jp": "4月は「しがつ」と読みます。",
+    "image": "/images/exercises/l1_s2_calendar.jpg"
   },
   {
     "id": 108,
@@ -125,7 +132,8 @@
     ],
     "correct_answer": "しちがつ",
     "explanation": "Tháng 7 đọc là しちがつ (không dùng なながつ).",
-    "full_sentence_jp": "7月は「しちがつ」と読みます。"
+    "full_sentence_jp": "7月は「しちがつ」と読みます。",
+    "image": "/images/exercises/l1_s2_calendar.jpg"
   },
   {
     "id": 109,
@@ -141,7 +149,8 @@
     ],
     "correct_answer": "くがつ",
     "explanation": "Tháng 9 đọc là くがつ (không đọc là きゅうがつ).",
-    "full_sentence_jp": "9月は「くがつ」と読みます。"
+    "full_sentence_jp": "9月は「くがつ」と読みます。",
+    "image": "/images/exercises/l1_s2_calendar.jpg"
   },
   {
     "id": 110,
@@ -547,7 +556,8 @@
     ],
     "correct_answer": "サッカー",
     "explanation": "Hình 1 minh họa môn bóng đá: サッカー.",
-    "full_sentence_jp": "① サッカー"
+    "full_sentence_jp": "① サッカー",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 136,
@@ -563,7 +573,8 @@
     ],
     "correct_answer": "テニス",
     "explanation": "Hình 2 minh họa môn quần vợt: テニス.",
-    "full_sentence_jp": "② テニス"
+    "full_sentence_jp": "② テニス",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 137,
@@ -579,7 +590,8 @@
     ],
     "correct_answer": "水泳（すいえい）",
     "explanation": "Hình 3 minh họa môn bơi lội: 水泳 (すいえい).",
-    "full_sentence_jp": "③ 水泳（すいえい）"
+    "full_sentence_jp": "③ 水泳（すいえい）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 138,
@@ -595,7 +607,8 @@
     ],
     "correct_answer": "音楽（おんがく）",
     "explanation": "Hình 4 minh họa thưởng thức âm nhạc: 音楽 (おんがく).",
-    "full_sentence_jp": "④ 音楽（おんがく）"
+    "full_sentence_jp": "④ 音楽（おんがく）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 139,
@@ -611,7 +624,8 @@
     ],
     "correct_answer": "料理（りょうり）",
     "explanation": "Hình 5 minh họa nấu ăn: 料理 (りょうり).",
-    "full_sentence_jp": "⑤ 料理（りょうり）"
+    "full_sentence_jp": "⑤ 料理（りょうり）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 140,
@@ -627,7 +641,8 @@
     ],
     "correct_answer": "読書（どくしょ）",
     "explanation": "Hình 6 minh họa việc đọc sách: 読書 (どくしょ).",
-    "full_sentence_jp": "⑥ 読書（どくしょ）"
+    "full_sentence_jp": "⑥ 読書（どくしょ）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 141,
@@ -643,7 +658,8 @@
     ],
     "correct_answer": "旅行（りょこう）",
     "explanation": "Hình 7 minh họa đi du lịch: 旅行 (りょこう).",
-    "full_sentence_jp": "⑦ 旅行（りょこう）"
+    "full_sentence_jp": "⑦ 旅行（りょこう）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 142,
@@ -659,7 +675,8 @@
     ],
     "correct_answer": "映画（えいが）",
     "explanation": "Hình 8 minh họa xem phim điện ảnh: 映画 (えいが).",
-    "full_sentence_jp": "⑧ 映画（えいが）"
+    "full_sentence_jp": "⑧ 映画（えいが）",
+    "image": "/images/exercises/l1_s3_hobbies.jpg"
   },
   {
     "id": 201,
@@ -675,7 +692,8 @@
     ],
     "correct_answer": "やさい（野菜）",
     "explanation": "Hình 1 minh họa rau củ: やさい.",
-    "full_sentence_jp": "① やさい"
+    "full_sentence_jp": "① やさい",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 202,
@@ -691,7 +709,8 @@
     ],
     "correct_answer": "ペン",
     "explanation": "Hình 2 minh họa bút bi / bút viết: ペン.",
-    "full_sentence_jp": "② ペン"
+    "full_sentence_jp": "② ペン",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 203,
@@ -707,7 +726,8 @@
     ],
     "correct_answer": "パン",
     "explanation": "Hình 3 minh họa bánh mì: パン.",
-    "full_sentence_jp": "③ パン"
+    "full_sentence_jp": "③ パン",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 204,
@@ -723,7 +743,8 @@
     ],
     "correct_answer": "ビール",
     "explanation": "Hình 4 minh họa đồ uống có cồn/bia: ビール.",
-    "full_sentence_jp": "④ ビール"
+    "full_sentence_jp": "④ ビール",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 205,
@@ -739,7 +760,8 @@
     ],
     "correct_answer": "とけい（時計）",
     "explanation": "Hình 5 minh họa đồng hồ: とけい.",
-    "full_sentence_jp": "⑤ とけい"
+    "full_sentence_jp": "⑤ とけい",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 206,
@@ -755,7 +777,8 @@
     ],
     "correct_answer": "コーヒー",
     "explanation": "Hình 6 minh họa cà phê: コーヒー.",
-    "full_sentence_jp": "⑥ コーヒー"
+    "full_sentence_jp": "⑥ コーヒー",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 207,
@@ -771,7 +794,8 @@
     ],
     "correct_answer": "さいふ（財布）",
     "explanation": "Hình 7 minh họa ví tiền: さいふ.",
-    "full_sentence_jp": "⑦ さいふ"
+    "full_sentence_jp": "⑦ さいふ",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 208,
@@ -787,7 +811,8 @@
     ],
     "correct_answer": "こめ（米）",
     "explanation": "Hình 8 minh họa gạo: こめ.",
-    "full_sentence_jp": "⑧ こめ"
+    "full_sentence_jp": "⑧ こめ",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 209,
@@ -803,7 +828,8 @@
     ],
     "correct_answer": "100円ショップ",
     "explanation": "Cửa hàng 100 yên (100円ショップ) nổi tiếng ở Nhật chuyên bán đồ tạp hóa đa dạng.",
-    "full_sentence_jp": "100円ショップで買います。"
+    "full_sentence_jp": "100円ショップで買います。",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 210,
@@ -819,7 +845,8 @@
     ],
     "correct_answer": "スーパー",
     "explanation": "Siêu thị (スーパー) là nơi mua sắm thực phẩm tươi sống và nhu yếu phẩm.",
-    "full_sentence_jp": "スーパーで買います。"
+    "full_sentence_jp": "スーパーで買います。",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 211,
@@ -835,7 +862,8 @@
     ],
     "correct_answer": "レストラン",
     "explanation": "Nhà hàng / quán ăn: レストラン.",
-    "full_sentence_jp": "レストランで食べます。"
+    "full_sentence_jp": "レストランで食べます。",
+    "image": "/images/exercises/l2_s1_shopping.jpg"
   },
   {
     "id": 212,
@@ -851,7 +879,8 @@
     ],
     "correct_answer": "ケーキ",
     "explanation": "Hình 1 minh họa bánh kem: ケーキ.",
-    "full_sentence_jp": "① ケーキ"
+    "full_sentence_jp": "① ケーキ",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 213,
@@ -867,7 +896,8 @@
     ],
     "correct_answer": "Tシャツ",
     "explanation": "Hình 2 minh họa áo thun: Tシャツ.",
-    "full_sentence_jp": "② Tシャツ"
+    "full_sentence_jp": "② Tシャツ",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 214,
@@ -883,7 +913,8 @@
     ],
     "correct_answer": "靴（くつ）",
     "explanation": "Hình 3 minh họa giày: 靴 (くつ).",
-    "full_sentence_jp": "③ 靴"
+    "full_sentence_jp": "③ 靴",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 215,
@@ -899,7 +930,8 @@
     ],
     "correct_answer": "パソコン",
     "explanation": "Hình 4 minh họa máy tính: パソコン.",
-    "full_sentence_jp": "④ パソコン"
+    "full_sentence_jp": "④ パソコン",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 216,
@@ -915,7 +947,8 @@
     ],
     "correct_answer": "消しゴム（けしゴム）",
     "explanation": "Hình 5 minh họa cục tẩy: 消しゴム (けしゴム).",
-    "full_sentence_jp": "⑤ 消しゴム"
+    "full_sentence_jp": "⑤ 消しゴム",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 217,
@@ -931,7 +964,8 @@
     ],
     "correct_answer": "カメラ",
     "explanation": "Hình 6 minh họa máy ảnh: カメラ.",
-    "full_sentence_jp": "⑥ カメラ"
+    "full_sentence_jp": "⑥ カメラ",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 218,
@@ -947,7 +981,8 @@
     ],
     "correct_answer": "ズボン",
     "explanation": "Hình 7 minh họa quần dài: ズボン.",
-    "full_sentence_jp": "⑦ ズボン"
+    "full_sentence_jp": "⑦ ズボン",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 219,
@@ -963,7 +998,8 @@
     ],
     "correct_answer": "魚（さかな）",
     "explanation": "Hình 8 minh họa con cá: 魚 (さかな).",
-    "full_sentence_jp": "⑧ 魚"
+    "full_sentence_jp": "⑧ 魚",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 220,
@@ -979,7 +1015,8 @@
     ],
     "correct_answer": "携帯電話（けいたいでんわ）",
     "explanation": "Hình 9 minh họa điện thoại di động: 携帯電話 (けいたいでんわ).",
-    "full_sentence_jp": "⑨ 携帯電話"
+    "full_sentence_jp": "⑨ 携帯電話",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 221,
@@ -995,7 +1032,8 @@
     ],
     "correct_answer": "本（ほん）",
     "explanation": "Hình 10 minh họa sách: 本 (ほん).",
-    "full_sentence_jp": "⑩ 本"
+    "full_sentence_jp": "⑩ 本",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 222,
@@ -1011,7 +1049,8 @@
     ],
     "correct_answer": "卵（たまご）",
     "explanation": "Hình 11 minh họa trứng: 卵 (たまご).",
-    "full_sentence_jp": "⑪ 卵"
+    "full_sentence_jp": "⑪ 卵",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 223,
@@ -1027,7 +1066,8 @@
     ],
     "correct_answer": "かばん",
     "explanation": "Hình 12 minh họa cặp / túi xách: かばん.",
-    "full_sentence_jp": "⑫ かばん"
+    "full_sentence_jp": "⑫ かばん",
+    "image": "/images/exercises/l2_s2_things.jpg"
   },
   {
     "id": 224,
@@ -1105,7 +1145,8 @@
     ],
     "correct_answer": "ジュース、よっつ",
     "explanation": "4 ly nước ép hoa quả: ジュースをよっつください.",
-    "full_sentence_jp": "ジュースをよっつください。"
+    "full_sentence_jp": "ジュースをよっつください。",
+    "image": "/images/exercises/l2_s3_counters.jpg"
   },
   {
     "id": 229,
@@ -1121,7 +1162,8 @@
     ],
     "correct_answer": "ライス／ご飯、ふたつ",
     "explanation": "2 phần cơm: ライス（ご飯）をふたつください.",
-    "full_sentence_jp": "ライスをふたつください。"
+    "full_sentence_jp": "ライスをふたつください。",
+    "image": "/images/exercises/l2_s3_counters.jpg"
   },
   {
     "id": 230,
@@ -1137,7 +1179,8 @@
     ],
     "correct_answer": "リンゴ、ひとつ",
     "explanation": "1 quả táo: リンゴをひとつください.",
-    "full_sentence_jp": "リンゴをひとつください。"
+    "full_sentence_jp": "リンゴをひとつください。",
+    "image": "/images/exercises/l2_s3_counters.jpg"
   },
   {
     "id": 231,
@@ -1153,7 +1196,8 @@
     ],
     "correct_answer": "レストラン",
     "explanation": "Tầng có biểu tượng dao nĩa và đồ ăn là nhà hàng: レストラン.",
-    "full_sentence_jp": "① レストラン"
+    "full_sentence_jp": "① レストラン",
+    "image": "/images/exercises/l2_s4_places.jpg"
   },
   {
     "id": 232,
@@ -1169,7 +1213,8 @@
     ],
     "correct_answer": "トイレ",
     "explanation": "Biểu tượng nhà vệ sinh: トイレ.",
-    "full_sentence_jp": "② トイレ"
+    "full_sentence_jp": "② トイレ",
+    "image": "/images/exercises/l2_s4_places.jpg"
   },
   {
     "id": 233,
@@ -1185,7 +1230,8 @@
     ],
     "correct_answer": "エスカレーター",
     "explanation": "Thang cuốn tự động là エスカレーター.",
-    "full_sentence_jp": "③ エスカレーター"
+    "full_sentence_jp": "③ エスカレーター",
+    "image": "/images/exercises/l2_s4_places.jpg"
   },
   {
     "id": 234,
@@ -1201,7 +1247,8 @@
     ],
     "correct_answer": "エレベーター",
     "explanation": "Thang máy buồng kín là エレベーター.",
-    "full_sentence_jp": "④ エレベーター"
+    "full_sentence_jp": "④ エレベーター",
+    "image": "/images/exercises/l2_s4_places.jpg"
   },
   {
     "id": 235,
@@ -1217,7 +1264,8 @@
     ],
     "correct_answer": "イタリア",
     "explanation": "Vị trí 1 là nước Ý: イタリア.",
-    "full_sentence_jp": "① イタリア"
+    "full_sentence_jp": "① イタリア",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 236,
@@ -1233,7 +1281,8 @@
     ],
     "correct_answer": "中国（ちゅうごく）",
     "explanation": "Vị trí 2 là Trung Quốc: 中国 (ちゅうごく).",
-    "full_sentence_jp": "② 中国"
+    "full_sentence_jp": "② 中国",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 237,
@@ -1249,7 +1298,8 @@
     ],
     "correct_answer": "韓国（かんこく）",
     "explanation": "Vị trí 3 là Hàn Quốc: 韓国 (かんこく).",
-    "full_sentence_jp": "③ 韓国"
+    "full_sentence_jp": "③ 韓国",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 238,
@@ -1265,7 +1315,8 @@
     ],
     "correct_answer": "アメリカ",
     "explanation": "Vị trí 4 là nước Mỹ: アメリカ.",
-    "full_sentence_jp": "④ アメリカ"
+    "full_sentence_jp": "④ アメリカ",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 239,
@@ -1281,7 +1332,8 @@
     ],
     "correct_answer": "インド",
     "explanation": "Vị trí 5 là nước Ấn Độ: インド.",
-    "full_sentence_jp": "⑤ インド"
+    "full_sentence_jp": "⑤ インド",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 240,
@@ -1297,7 +1349,8 @@
     ],
     "correct_answer": "オーストラリア",
     "explanation": "Vị trí 6 là nước Úc: オーストラリア.",
-    "full_sentence_jp": "⑥ オーストラリア"
+    "full_sentence_jp": "⑥ オーストラリア",
+    "image": "/images/exercises/l2_s5_worldmap.jpg"
   },
   {
     "id": 301,
@@ -1425,7 +1478,8 @@
     ],
     "correct_answer": "銀行（ぎんこう）",
     "explanation": "Hình 1 minh họa ngân hàng: 銀行 (ぎんこう).",
-    "full_sentence_jp": "① 銀行"
+    "full_sentence_jp": "① 銀行",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 309,
@@ -1441,7 +1495,8 @@
     ],
     "correct_answer": "牛乳（ぎゅうにゅう）",
     "explanation": "Hình 2 minh họa sữa tươi: 牛乳 (ぎゅうにゅう).",
-    "full_sentence_jp": "② 牛乳"
+    "full_sentence_jp": "② 牛乳",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 310,
@@ -1457,7 +1512,8 @@
     ],
     "correct_answer": "（お）酒（さけ）",
     "explanation": "Hình 3 minh họa rượu: お酒 (おさけ).",
-    "full_sentence_jp": "③ （お）酒"
+    "full_sentence_jp": "③ （お）酒",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 311,
@@ -1473,7 +1529,8 @@
     ],
     "correct_answer": "郵便局（ゆうびんきょく）",
     "explanation": "Hình 4 minh họa bưu điện Nhật Bản: 郵便局 (ゆうびんきょく).",
-    "full_sentence_jp": "④ 郵便局"
+    "full_sentence_jp": "④ 郵便局",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 312,
@@ -1489,7 +1546,8 @@
     ],
     "correct_answer": "テレビ",
     "explanation": "Hình 5 minh họa tivi: テレビ.",
-    "full_sentence_jp": "⑤ テレビ"
+    "full_sentence_jp": "⑤ テレビ",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 313,
@@ -1505,7 +1563,8 @@
     ],
     "correct_answer": "新聞（しんぶん）",
     "explanation": "Hình 6 minh họa tờ báo: 新聞 (しんぶん).",
-    "full_sentence_jp": "⑥ 新聞"
+    "full_sentence_jp": "⑥ 新聞",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 314,
@@ -1521,7 +1580,8 @@
     ],
     "correct_answer": "スキー",
     "explanation": "Hình 7 minh họa trượt tuyết: スキー.",
-    "full_sentence_jp": "⑦ スキー"
+    "full_sentence_jp": "⑦ スキー",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 315,
@@ -1537,7 +1597,8 @@
     ],
     "correct_answer": "海（うみ）",
     "explanation": "Hình 8 minh họa biển: 海 (うみ).",
-    "full_sentence_jp": "⑧ 海"
+    "full_sentence_jp": "⑧ 海",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 316,
@@ -1553,7 +1614,8 @@
     ],
     "correct_answer": "公園（こうえん）",
     "explanation": "Hình 9 minh họa công viên: 公園 (こうえん).",
-    "full_sentence_jp": "⑨ 公園"
+    "full_sentence_jp": "⑨ 公園",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 317,
@@ -1569,7 +1631,8 @@
     ],
     "correct_answer": "（お）弁当（べんとう）",
     "explanation": "Hình 10 minh họa cơm hộp Bento: お弁当 (おべんとう).",
-    "full_sentence_jp": "⑩ （お）弁当"
+    "full_sentence_jp": "⑩ （お）弁当",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 318,
@@ -1585,7 +1648,8 @@
     ],
     "correct_answer": "病院（びょういん）",
     "explanation": "Hình 11 minh họa bệnh viện: 病院 (びょういん).",
-    "full_sentence_jp": "⑪ 病院"
+    "full_sentence_jp": "⑪ 病院",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 319,
@@ -1601,7 +1665,8 @@
     ],
     "correct_answer": "パーティー",
     "explanation": "Hình 12 minh họa bữa tiệc: パーティー.",
-    "full_sentence_jp": "⑫ パーティー"
+    "full_sentence_jp": "⑫ パーティー",
+    "image": "/images/exercises/l3_s1_nouns.jpg"
   },
   {
     "id": 320,
@@ -1841,7 +1906,8 @@
     ],
     "correct_answer": "夏（なつ）",
     "explanation": "Mùa hè: 夏 (なつ).",
-    "full_sentence_jp": "① 夏（なつ）"
+    "full_sentence_jp": "① 夏（なつ）",
+    "image": "/images/exercises/l3_s2_seasons.jpg"
   },
   {
     "id": 335,
@@ -1857,7 +1923,8 @@
     ],
     "correct_answer": "秋（あき）",
     "explanation": "Mùa thu: 秋 (あき).",
-    "full_sentence_jp": "② 秋（あき）"
+    "full_sentence_jp": "② 秋（あき）",
+    "image": "/images/exercises/l3_s2_seasons.jpg"
   },
   {
     "id": 336,
@@ -1873,7 +1940,8 @@
     ],
     "correct_answer": "冬（ふゆ）",
     "explanation": "Mùa đông: 冬 (ふゆ).",
-    "full_sentence_jp": "③ 冬（ふゆ）"
+    "full_sentence_jp": "③ 冬（ふゆ）",
+    "image": "/images/exercises/l3_s2_seasons.jpg"
   },
   {
     "id": 401,
@@ -1889,7 +1957,8 @@
     ],
     "correct_answer": "ひこうき（飛行機）",
     "explanation": "Hình 1 minh họa máy bay: 飛行機 (ひこうき).",
-    "full_sentence_jp": "① ひこうき"
+    "full_sentence_jp": "① ひこうき",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 402,
@@ -1905,7 +1974,8 @@
     ],
     "correct_answer": "メロン",
     "explanation": "Hình 2 minh họa quả dưa lưới: メロン.",
-    "full_sentence_jp": "② メロン"
+    "full_sentence_jp": "② メロン",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 403,
@@ -1921,7 +1991,8 @@
     ],
     "correct_answer": "こうちゃ（紅茶）",
     "explanation": "Hình 3 minh họa hồng trà: こうちゃ (紅茶).",
-    "full_sentence_jp": "③ こうちゃ"
+    "full_sentence_jp": "③ こうちゃ",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 404,
@@ -1937,7 +2008,8 @@
     ],
     "correct_answer": "おてら（お寺）",
     "explanation": "Hình 4 minh họa chùa: おてら (お寺).",
-    "full_sentence_jp": "④ おてら"
+    "full_sentence_jp": "④ おてら",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 405,
@@ -1953,7 +2025,8 @@
     ],
     "correct_answer": "くるま（車）",
     "explanation": "Hình 5 minh họa ô tô: くるま (車).",
-    "full_sentence_jp": "⑤ くるま"
+    "full_sentence_jp": "⑤ くるま",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 406,
@@ -1969,7 +2042,8 @@
     ],
     "correct_answer": "ビル",
     "explanation": "Hình 6 minh họa toà nhà cao tầng: ビル.",
-    "full_sentence_jp": "⑥ ビル"
+    "full_sentence_jp": "⑥ ビル",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 407,
@@ -1985,7 +2059,8 @@
     ],
     "correct_answer": "バス",
     "explanation": "Hình 7 minh họa xe buýt: バス.",
-    "full_sentence_jp": "⑦ バス"
+    "full_sentence_jp": "⑦ バス",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 408,
@@ -2001,7 +2076,8 @@
     ],
     "correct_answer": "みず（水）",
     "explanation": "Hình 8 minh họa nước uống: みず (水).",
-    "full_sentence_jp": "⑧ みず"
+    "full_sentence_jp": "⑧ みず",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 409,
@@ -2017,7 +2093,8 @@
     ],
     "correct_answer": "メロン",
     "explanation": "メロン (dưa lưới) là hoa quả đồ ăn: 食べ物.",
-    "full_sentence_jp": "メロンは食べ物です。"
+    "full_sentence_jp": "メロンは食べ物です。",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 410,
@@ -2033,7 +2110,8 @@
     ],
     "correct_answer": "こうちゃ、みず",
     "explanation": "こうちゃ (hồng trà) và みず (nước) là đồ uống: 飲み物.",
-    "full_sentence_jp": "こうちゃと水は飲み物です。"
+    "full_sentence_jp": "こうちゃと水は飲み物です。",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 411,
@@ -2049,7 +2127,8 @@
     ],
     "correct_answer": "おてら、ビル",
     "explanation": "おてら (chùa) và ビル (toà cao ốc) là công trình xây dựng: 建物.",
-    "full_sentence_jp": "お寺とビルは建物です。"
+    "full_sentence_jp": "お寺とビルは建物です。",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 412,
@@ -2064,7 +2143,8 @@
     ],
     "correct_answer": "ひこうき、くるま、バス",
     "explanation": "Máy bay, ô tô, xe buýt là phương tiện di chuyển: 乗り物.",
-    "full_sentence_jp": "飛行機と車とバスは乗り物です。"
+    "full_sentence_jp": "飛行機と車とバスは乗り物です。",
+    "image": "/images/exercises/l4_s1_town_items.jpg"
   },
   {
     "id": 413,
@@ -2080,7 +2160,8 @@
     ],
     "correct_answer": "電車（でんしゃ）",
     "explanation": "Hình 1 minh họa tàu điện: 電車 (でんしゃ).",
-    "full_sentence_jp": "① 電車"
+    "full_sentence_jp": "① 電車",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 414,
@@ -2096,7 +2177,8 @@
     ],
     "correct_answer": "駅（えき）",
     "explanation": "Hình 2 minh họa nhà ga: 駅 (えき).",
-    "full_sentence_jp": "② 駅"
+    "full_sentence_jp": "② 駅",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 415,
@@ -2112,7 +2194,8 @@
     ],
     "correct_answer": "山（やま）",
     "explanation": "Hình 3 minh họa núi: 山 (やま).",
-    "full_sentence_jp": "③ 山"
+    "full_sentence_jp": "③ 山",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 416,
@@ -2128,7 +2211,8 @@
     ],
     "correct_answer": "川（かわ）",
     "explanation": "Hình 4 minh họa dòng sông: 川 (かわ).",
-    "full_sentence_jp": "④ 川"
+    "full_sentence_jp": "④ 川",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 417,
@@ -2144,7 +2228,8 @@
     ],
     "correct_answer": "雨（あめ）",
     "explanation": "Hình 5 minh họa cơn mưa: 雨 (あめ).",
-    "full_sentence_jp": "⑤ 雨"
+    "full_sentence_jp": "⑤ 雨",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 418,
@@ -2160,7 +2245,8 @@
     ],
     "correct_answer": "雪（ゆき）",
     "explanation": "Hình 6 minh họa tuyết: 雪 (ゆき).",
-    "full_sentence_jp": "⑥ 雪"
+    "full_sentence_jp": "⑥ 雪",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 419,
@@ -2176,7 +2262,8 @@
     ],
     "correct_answer": "教会（きょうかい）",
     "explanation": "Hình 7 minh họa nhà thờ Kitô giáo: 教会 (きょうかい).",
-    "full_sentence_jp": "⑦ 教会"
+    "full_sentence_jp": "⑦ 教会",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 420,
@@ -2192,7 +2279,8 @@
     ],
     "correct_answer": "神社（じんじゃ）",
     "explanation": "Hình 8 minh họa đền Thần đạo (Shinto): 神社 (じんじゃ).",
-    "full_sentence_jp": "⑧ 神社"
+    "full_sentence_jp": "⑧ 神社",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 421,
@@ -2208,7 +2296,8 @@
     ],
     "correct_answer": "西（にし）",
     "explanation": "Hướng Tây là 西 (にし).",
-    "full_sentence_jp": "⑨ 西"
+    "full_sentence_jp": "⑨ 西",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 422,
@@ -2224,7 +2313,8 @@
     ],
     "correct_answer": "東（ひがし）",
     "explanation": "Hướng Đông là 東 (ひがし).",
-    "full_sentence_jp": "⑩ 東"
+    "full_sentence_jp": "⑩ 東",
+    "image": "/images/exercises/l4_s2_nature_dir.jpg"
   },
   {
     "id": 423,
@@ -2240,7 +2330,8 @@
     ],
     "correct_answer": "とても",
     "explanation": "「とても辛いです」 nghĩa là rất cay.",
-    "full_sentence_jp": "とても辛いです。"
+    "full_sentence_jp": "とても辛いです。",
+    "image": "/images/exercises/l4_s3_degree.jpg"
   },
   {
     "id": 424,
@@ -2256,7 +2347,8 @@
     ],
     "correct_answer": "すこし",
     "explanation": "「すこし辛いです」 nghĩa là hơi cay một chút.",
-    "full_sentence_jp": "すこし辛いです。"
+    "full_sentence_jp": "すこし辛いです。",
+    "image": "/images/exercises/l4_s3_degree.jpg"
   },
   {
     "id": 425,
@@ -2272,7 +2364,8 @@
     ],
     "correct_answer": "あまり",
     "explanation": "「あまり」 kết hợp với đuôi phủ định 「〜くない」: không cay lắm.",
-    "full_sentence_jp": "あまり辛くないです。"
+    "full_sentence_jp": "あまり辛くないです。",
+    "image": "/images/exercises/l4_s3_degree.jpg"
   },
   {
     "id": 426,
@@ -2564,7 +2657,8 @@
     ],
     "correct_answer": "雨（あめ）",
     "explanation": "Số 1 là mưa: 雨 (あめ).",
-    "full_sentence_jp": "① 雨"
+    "full_sentence_jp": "① 雨",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 445,
@@ -2580,7 +2674,8 @@
     ],
     "correct_answer": "山（やま）",
     "explanation": "Số 2 là núi: 山 (やま).",
-    "full_sentence_jp": "② 山"
+    "full_sentence_jp": "② 山",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 446,
@@ -2596,7 +2691,8 @@
     ],
     "correct_answer": "川（かわ）",
     "explanation": "Số 3 là dòng sông: 川 (かわ).",
-    "full_sentence_jp": "③ 川"
+    "full_sentence_jp": "③ 川",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 447,
@@ -2612,7 +2708,8 @@
     ],
     "correct_answer": "うち／家（いえ）",
     "explanation": "Số 4 là nhà ở: うち / 家 (いえ).",
-    "full_sentence_jp": "④ うち／家"
+    "full_sentence_jp": "④ うち／家",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 448,
@@ -2628,7 +2725,8 @@
     ],
     "correct_answer": "ビル",
     "explanation": "Số 5 là toà cao ốc: ビル.",
-    "full_sentence_jp": "⑤ ビル"
+    "full_sentence_jp": "⑤ ビル",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 449,
@@ -2644,7 +2742,8 @@
     ],
     "correct_answer": "町（まち）",
     "explanation": "Số 6 là thị trấn, thị xã, khu phố: 町 (まち).",
-    "full_sentence_jp": "⑥ 町"
+    "full_sentence_jp": "⑥ 町",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 450,
@@ -2660,7 +2759,8 @@
     ],
     "correct_answer": "魚（さかな）",
     "explanation": "Số 7 là con cá: 魚 (さかな).",
-    "full_sentence_jp": "⑦ 魚"
+    "full_sentence_jp": "⑦ 魚",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 451,
@@ -2676,7 +2776,8 @@
     ],
     "correct_answer": "海（うみ）",
     "explanation": "Số 8 là biển: 海 (うみ).",
-    "full_sentence_jp": "⑧ 海"
+    "full_sentence_jp": "⑧ 海",
+    "image": "/images/exercises/l4_s4_my_town.jpg"
   },
   {
     "id": 501,
@@ -2692,7 +2793,8 @@
     ],
     "correct_answer": "掃除します（そうじします）",
     "explanation": "Dọn dẹp phòng ốc: 部屋を掃除します.",
-    "full_sentence_jp": "部屋を掃除します。"
+    "full_sentence_jp": "部屋を掃除します。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 502,
@@ -2708,7 +2810,8 @@
     ],
     "correct_answer": "作ります／します",
     "explanation": "Nấu ăn: 料理を作ります hoặc 料理をします.",
-    "full_sentence_jp": "料理を作ります。"
+    "full_sentence_jp": "料理を作ります。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 503,
@@ -2724,7 +2827,8 @@
     ],
     "correct_answer": "食事します（しょくじします）",
     "explanation": "Dùng bữa, ăn uống: レストランで食事します.",
-    "full_sentence_jp": "レストランで食事します。"
+    "full_sentence_jp": "レストランで食事します。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 504,
@@ -2740,7 +2844,8 @@
     ],
     "correct_answer": "買い物します（かいものします）",
     "explanation": "Mua sắm: 買い物します.",
-    "full_sentence_jp": "デパートで買い物します。"
+    "full_sentence_jp": "デパートで買い物します。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 505,
@@ -2756,7 +2861,8 @@
     ],
     "correct_answer": "会います（あいます）",
     "explanation": "Gặp gỡ ai đó: [Người] に会います.",
-    "full_sentence_jp": "恋人に会います。"
+    "full_sentence_jp": "恋人に会います。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 506,
@@ -2772,7 +2878,8 @@
     ],
     "correct_answer": "登ります（のぼります）",
     "explanation": "Leo núi: 山に登ります.",
-    "full_sentence_jp": "山に登ります。"
+    "full_sentence_jp": "山に登ります。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 507,
@@ -2788,7 +2895,8 @@
     ],
     "correct_answer": "撮ります（とります）",
     "explanation": "Chụp ảnh: 写真を撮ります.",
-    "full_sentence_jp": "写真を撮ります。"
+    "full_sentence_jp": "写真を撮ります。",
+    "image": "/images/exercises/l5_s1_verbs.jpg"
   },
   {
     "id": 508,
@@ -2811,7 +2919,7 @@
     "lesson": 5,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Hôm qua)",
-    "question": "おととい $\\rightarrow$ （　　） $\\rightarrow$ きょう",
+    "question": "おととい → （　　） → きょう",
     "options": [
       "きのう（昨日）",
       "あした",
@@ -2820,14 +2928,14 @@
     ],
     "correct_answer": "きのう（昨日）",
     "explanation": "Hôm qua là 昨日 (きのう).",
-    "full_sentence_jp": "おととい $\\rightarrow$ きのう $\\rightarrow$ きょう"
+    "full_sentence_jp": "おととい → きのう → きょう"
   },
   {
     "id": 510,
     "lesson": 5,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Ngày mai)",
-    "question": "きょう $\\rightarrow$ （　　） $\\rightarrow$ あさって",
+    "question": "きょう → （　　） → あさって",
     "options": [
       "あした（明日）",
       "きのう",
@@ -2836,14 +2944,14 @@
     ],
     "correct_answer": "あした（明日）",
     "explanation": "Ngày mai là 明日 (あした).",
-    "full_sentence_jp": "きょう $\\rightarrow$ あした $\\rightarrow$ あさって"
+    "full_sentence_jp": "きょう → あした → あさって"
   },
   {
     "id": 511,
     "lesson": 5,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Năm ngoái)",
-    "question": "（　　） $\\rightarrow$ ことし $\\rightarrow$ らいねん",
+    "question": "（　　） → ことし → らいねん",
     "options": [
       "きょねん（去年）",
       "きのう",
@@ -2852,14 +2960,14 @@
     ],
     "correct_answer": "きょねん（去年）",
     "explanation": "Năm ngoái là 去年 (きょねん).",
-    "full_sentence_jp": "きょねん $\\rightarrow$ ことし $\\rightarrow$ らいねん"
+    "full_sentence_jp": "きょねん → ことし → らいねん"
   },
   {
     "id": 512,
     "lesson": 5,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Năm nay)",
-    "question": "きょねん $\\rightarrow$ （　　） $\\rightarrow$ らいねん",
+    "question": "きょねん → （　　） → らいねん",
     "options": [
       "ことし（今年）",
       "けさ",
@@ -2868,7 +2976,7 @@
     ],
     "correct_answer": "ことし（今年）",
     "explanation": "Năm nay là 今年 (ことし).",
-    "full_sentence_jp": "きょねん $\\rightarrow$ ことし $\\rightarrow$ らいねん"
+    "full_sentence_jp": "きょねん → ことし → らいねん"
   },
   {
     "id": 513,
@@ -2916,6 +3024,21 @@
     "correct_answer": "ひま（暇）",
     "explanation": "Rảnh rỗi là 暇 (ひま) - ナ形容詞.",
     "full_sentence_jp": "ひま（暇）はナ形容詞です。"
+  },
+  {
+    "id": 529,
+    "lesson": 5,
+    "type": "multiple_choice",
+    "title": "確認しよう！ 3. ナ形容詞 Phân loại tính từ đuôi na",
+    "question": "Nhóm nào sau đây toàn bộ là [ナ形容詞] (tính từ đuôi -na) trong bài?",
+    "options": [
+      "すき、きらい、ひま、たいへん、きれい、かんたん",
+      "たかい、おもしろい、やすい",
+      "いそがしい、むずかしい、たのしい"
+    ],
+    "correct_answer": "すき、きらい、ひま、たいへん、きれい、かんたん",
+    "explanation": "Cả 6 từ này đều thuộc nhóm ナ形容詞 (dùng 好きです、好きじゃありません；きれい và きらい dù kết thúc bằng い vẫn là tính từ đuôi -na).",
+    "full_sentence_jp": "すき、きらい、ひま、たいへん、きれい、かんたんはナ形容詞です。"
   },
   {
     "id": 516,
@@ -3015,7 +3138,8 @@
     ],
     "correct_answer": "100円ショップ",
     "explanation": "Cửa hàng đồng giá 100 yên: 100円ショップ.",
-    "full_sentence_jp": "① 100円ショップ"
+    "full_sentence_jp": "① 100円ショップ",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 523,
@@ -3031,7 +3155,8 @@
     ],
     "correct_answer": "銀行（ぎんこう）",
     "explanation": "Ngân hàng: 銀行 (ぎんこう).",
-    "full_sentence_jp": "② 銀行"
+    "full_sentence_jp": "② 銀行",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 524,
@@ -3047,7 +3172,8 @@
     ],
     "correct_answer": "スーパー",
     "explanation": "Siêu thị: スーパー.",
-    "full_sentence_jp": "③ スーパー"
+    "full_sentence_jp": "③ スーパー",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 525,
@@ -3063,7 +3189,8 @@
     ],
     "correct_answer": "美術館（びじゅつかん）",
     "explanation": "Bảo tàng mỹ thuật: 美術館 (びじゅつかん).",
-    "full_sentence_jp": "④ 美術館"
+    "full_sentence_jp": "④ 美術館",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 526,
@@ -3079,7 +3206,8 @@
     ],
     "correct_answer": "コンビニ／コンビニエンスストア",
     "explanation": "Cửa hàng tiện lợi: コンビニ.",
-    "full_sentence_jp": "⑤ コンビニ／コンビニエンスストア"
+    "full_sentence_jp": "⑤ コンビニ／コンビニエンスストア",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 527,
@@ -3095,7 +3223,8 @@
     ],
     "correct_answer": "公園（こうえん）",
     "explanation": "Công viên: 公園 (こうえん).",
-    "full_sentence_jp": "⑥ 公園"
+    "full_sentence_jp": "⑥ 公園",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 528,
@@ -3111,7 +3240,8 @@
     ],
     "correct_answer": "図書館（としょかん）",
     "explanation": "Thư viện: 図書館 (としょかん).",
-    "full_sentence_jp": "⑦ 図書館"
+    "full_sentence_jp": "⑦ 図書館",
+    "image": "/images/exercises/l5_s2_places.jpg"
   },
   {
     "id": 601,
@@ -3120,13 +3250,13 @@
     "title": "みんなで話そう！ Phân loại nhóm [旅行]",
     "question": "Nhóm từ nào sau đây đi cùng chủ đề [旅行] (du lịch)?",
     "options": [
-      "うみ、おんせん、けしき、ちず、ツアー",
+      "うみ、おんせん、けしき、ちず、ドライブ、ツアー",
       "かしゅ、コンサート、カラオケ",
       "パン、ラーメン、ハンバーグ"
     ],
-    "correct_answer": "うみ、おんせん、けしき、ちず、ツアー",
-    "explanation": "Du lịch gắn liền với biển (うみ), suối nước nóng (おんせん), phong cảnh (けしき), bản đồ (ちず), tour (ツアー).",
-    "full_sentence_jp": "旅行：うみ、おんせん、けしき、ちず、ツアー"
+    "correct_answer": "うみ、おんせん、けしき、ちず、ドライブ、ツアー",
+    "explanation": "Du lịch gắn liền với biển (うみ), suối nước nóng (おんせん), phong cảnh (けしき), bản đồ (ちず), lái xe dạo (ドライブ), tour (ツアー).",
+    "full_sentence_jp": "旅行：うみ、おんせん、けしき、ちず、ドライブ、ツアー"
   },
   {
     "id": 602,
@@ -3172,7 +3302,8 @@
     ],
     "correct_answer": "野球（やきゅう）",
     "explanation": "Hình 1 minh họa bóng chày: 野球 (やきゅう).",
-    "full_sentence_jp": "① 野球"
+    "full_sentence_jp": "① 野球",
+    "image": "/images/exercises/l6_s1_nouns.jpg"
   },
   {
     "id": 605,
@@ -3188,7 +3319,8 @@
     ],
     "correct_answer": "映画館（えいがかん）",
     "explanation": "Hình 2 minh họa rạp chiếu phim: 映画館 (えいがかん).",
-    "full_sentence_jp": "② 映画館"
+    "full_sentence_jp": "② 映画館",
+    "image": "/images/exercises/l6_s1_nouns.jpg"
   },
   {
     "id": 606,
@@ -3204,7 +3336,8 @@
     ],
     "correct_answer": "地下鉄（ちかてつ）",
     "explanation": "Hình 3 minh họa tàu điện ngầm: 地下鉄 (ちかてつ).",
-    "full_sentence_jp": "③ 地下鉄"
+    "full_sentence_jp": "③ 地下鉄",
+    "image": "/images/exercises/l6_s1_nouns.jpg"
   },
   {
     "id": 607,
@@ -3220,14 +3353,15 @@
     ],
     "correct_answer": "ラーメン",
     "explanation": "Hình 4 minh họa mì Ramen: ラーメン.",
-    "full_sentence_jp": "④ ラーメン"
+    "full_sentence_jp": "④ ラーメン",
+    "image": "/images/exercises/l6_s1_nouns.jpg"
   },
   {
     "id": 608,
     "lesson": 6,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Tuần này & Tuần sau)",
-    "question": "せんしゅう（tuần trước） $\\rightarrow$ （①　　） $\\rightarrow$ （②　　）",
+    "question": "せんしゅう（tuần trước） → （①　　） → （②　　）",
     "options": [
       "こんしゅう、らいしゅう",
       "こんげつ、らいげつ",
@@ -3235,15 +3369,15 @@
       "ことし、らいねん"
     ],
     "correct_answer": "こんしゅう、らいしゅう",
-    "explanation": "Tuần trước (先週) $\\rightarrow$ Tuần này (今週 - こんしゅう) $\\rightarrow$ Tuần sau (来週 - らいしゅう).",
-    "full_sentence_jp": "せんしゅう $\\rightarrow$ こんしゅう $\\rightarrow$ らいしゅう"
+    "explanation": "Tuần trước (先週) → Tuần này (今週 - こんしゅう) → Tuần sau (来週 - らいしゅう).",
+    "full_sentence_jp": "せんしゅう → こんしゅう → らいしゅう"
   },
   {
     "id": 609,
     "lesson": 6,
     "type": "multiple_choice",
     "title": "確認しよう！ 2. 時を表す言葉 (Tháng này & Tháng sau)",
-    "question": "せんげつ（tháng trước） $\\rightarrow$ （③　　） $\\rightarrow$ （④　　）",
+    "question": "せんげつ（tháng trước） → （③　　） → （④　　）",
     "options": [
       "こんげつ、らいげつ",
       "こんしゅう、らいしゅう",
@@ -3251,8 +3385,8 @@
       "きのう、あした"
     ],
     "correct_answer": "こんげつ、らいげつ",
-    "explanation": "Tháng trước (先月) $\\rightarrow$ Tháng này (今月 - こんげつ) $\\rightarrow$ Tháng sau (来月 - らいげつ).",
-    "full_sentence_jp": "せんげつ $\\rightarrow$ こんげつ $\\rightarrow$ らいげつ"
+    "explanation": "Tháng trước (先月) → Tháng này (今月 - こんげつ) → Tháng sau (来月 - らいげつ).",
+    "full_sentence_jp": "せんげつ → こんげつ → らいげつ"
   },
   {
     "id": 610,
@@ -3495,7 +3629,8 @@
     ],
     "correct_answer": "北海道（ほっかいどう）",
     "explanation": "Vị trí 1 ở cực bắc Nhật Bản là Hokkaido: 北海道 (ほっかいどう).",
-    "full_sentence_jp": "① 北海道"
+    "full_sentence_jp": "① 北海道",
+    "image": "/images/exercises/l6_s2_japanmap.jpg"
   },
   {
     "id": 626,
@@ -3511,7 +3646,8 @@
     ],
     "correct_answer": "東京（とうきょう）",
     "explanation": "Vị trí 2 là thủ đô Tokyo: 東京 (とうきょう).",
-    "full_sentence_jp": "② 東京"
+    "full_sentence_jp": "② 東京",
+    "image": "/images/exercises/l6_s2_japanmap.jpg"
   },
   {
     "id": 627,
@@ -3527,7 +3663,8 @@
     ],
     "correct_answer": "京都（きょうと）",
     "explanation": "Vị trí 3 là cố đô Kyoto: 京都 (きょうと).",
-    "full_sentence_jp": "③ 京都"
+    "full_sentence_jp": "③ 京都",
+    "image": "/images/exercises/l6_s2_japanmap.jpg"
   },
   {
     "id": 701,
@@ -3543,7 +3680,8 @@
     ],
     "correct_answer": "れいぞうこ（冷蔵庫）",
     "explanation": "Hình 1 minh họa tủ lạnh: 冷蔵庫 (れいぞうこ).",
-    "full_sentence_jp": "① れいぞうこ"
+    "full_sentence_jp": "① れいぞうこ",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 702,
@@ -3559,7 +3697,8 @@
     ],
     "correct_answer": "まど（窓）",
     "explanation": "Hình 2 minh họa cửa sổ: 窓 (まど).",
-    "full_sentence_jp": "② まど"
+    "full_sentence_jp": "② まど",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 703,
@@ -3575,7 +3714,8 @@
     ],
     "correct_answer": "コップ",
     "explanation": "Hình 3 minh họa cốc uống nước: コップ.",
-    "full_sentence_jp": "③ コップ"
+    "full_sentence_jp": "③ コップ",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 704,
@@ -3591,7 +3731,8 @@
     ],
     "correct_answer": "ナイフ",
     "explanation": "Hình 4 minh họa dao ăn: ナイフ.",
-    "full_sentence_jp": "④ ナイフ"
+    "full_sentence_jp": "④ ナイフ",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 705,
@@ -3607,7 +3748,8 @@
     ],
     "correct_answer": "おさら（お皿）",
     "explanation": "Hình 5 minh họa đĩa đựng thức ăn: お皿 (おさら).",
-    "full_sentence_jp": "⑤ おさら"
+    "full_sentence_jp": "⑤ おさら",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 706,
@@ -3623,7 +3765,8 @@
     ],
     "correct_answer": "はし（箸）",
     "explanation": "Hình 6 minh họa đôi đũa: はし (箸).",
-    "full_sentence_jp": "⑥ はし"
+    "full_sentence_jp": "⑥ はし",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 707,
@@ -3639,7 +3782,8 @@
     ],
     "correct_answer": "テーブル",
     "explanation": "Hình 7 minh họa bàn ăn: テーブル.",
-    "full_sentence_jp": "⑦ テーブル"
+    "full_sentence_jp": "⑦ テーブル",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 708,
@@ -3655,7 +3799,8 @@
     ],
     "correct_answer": "いす（椅子）",
     "explanation": "Hình 8 minh họa chiếc ghế: いす (椅子).",
-    "full_sentence_jp": "⑧ いす"
+    "full_sentence_jp": "⑧ いす",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 709,
@@ -3670,7 +3815,42 @@
     ],
     "correct_answer": "家（いえ）",
     "explanation": "Ngôi nhà (家) có đầy đủ cả 8 đồ vật sinh hoạt gia đình.",
-    "full_sentence_jp": "家には全部あります。"
+    "full_sentence_jp": "家には全部あります。",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
+  },
+  {
+    "id": 739,
+    "lesson": 7,
+    "type": "multiple_choice",
+    "title": "みんなで話そう！ Đồ vật ở trường học (学校)",
+    "question": "Trong 8 đồ vật trên (1.れいぞうこ 2.まど 3.コップ 4.ナイフ 5.おさら 6.はし 7.テーブル 8.いす), đồ vật nào thường có ở [学校] (trường học)?",
+    "options": [
+      "② まど、⑧ いす",
+      "① れいぞうこ、④ ナイフ",
+      "⑤ おさら、⑥ はし",
+      "③ コップ、⑦ テーブル"
+    ],
+    "correct_answer": "② まど、⑧ いす",
+    "explanation": "Theo đáp án mẫu, ở lớp học tại trường học (学校) có cửa sổ (まど) và ghế (いす).",
+    "full_sentence_jp": "学校に窓といすがあります。",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
+  },
+  {
+    "id": 740,
+    "lesson": 7,
+    "type": "multiple_choice",
+    "title": "みんなで話そう！ Đồ vật ở thư viện (図書館)",
+    "question": "Trong 8 đồ vật trên, nhóm đồ vật nào thường có ở [図書館] (thư viện)?",
+    "options": [
+      "② まど、⑦ テーブル、⑧ いす",
+      "① れいぞうこ、⑤ おさら",
+      "④ ナイフ、⑥ はし",
+      "③ コップ、④ ナイフ"
+    ],
+    "correct_answer": "② まど、⑦ テーブル、⑧ いす",
+    "explanation": "Theo đáp án mẫu, ở thư viện (図書館) có cửa sổ (まど), bàn đọc (テーブル) và ghế ngồi (いす).",
+    "full_sentence_jp": "図書館に窓とテーブルといすがあります。",
+    "image": "/images/exercises/l7_s1_room_items.jpg"
   },
   {
     "id": 710,
@@ -3686,7 +3866,8 @@
     ],
     "correct_answer": "改札（かいさつ）",
     "explanation": "Hình 1 minh họa cổng soát vé ga: 改札 (かいさつ).",
-    "full_sentence_jp": "① 改札"
+    "full_sentence_jp": "① 改札",
+    "image": "/images/exercises/l7_s2_town_map.jpg"
   },
   {
     "id": 711,
@@ -3702,7 +3883,8 @@
     ],
     "correct_answer": "ポスト",
     "explanation": "Hình 2 minh họa thùng thư bưu điện: ポスト.",
-    "full_sentence_jp": "② ポスト"
+    "full_sentence_jp": "② ポスト",
+    "image": "/images/exercises/l7_s2_town_map.jpg"
   },
   {
     "id": 712,
@@ -3718,7 +3900,8 @@
     ],
     "correct_answer": "バス停（バスてい）",
     "explanation": "Hình 3 minh họa trạm dừng xe buýt: バス停 (バスてい).",
-    "full_sentence_jp": "③ バス停"
+    "full_sentence_jp": "③ バス停",
+    "image": "/images/exercises/l7_s2_town_map.jpg"
   },
   {
     "id": 713,
@@ -3734,7 +3917,8 @@
     ],
     "correct_answer": "交番（こうばん）",
     "explanation": "Hình 4 minh họa đồn công an khu phố: 交番 (こうばん).",
-    "full_sentence_jp": "④ 交番"
+    "full_sentence_jp": "④ 交番",
+    "image": "/images/exercises/l7_s2_town_map.jpg"
   },
   {
     "id": 714,
@@ -3750,7 +3934,8 @@
     ],
     "correct_answer": "自動販売機（じどうはんばいき）",
     "explanation": "Hình 5 minh họa máy bán hàng tự động: 自動販売機 (じどうはんばいき).",
-    "full_sentence_jp": "⑤ 自動販売機"
+    "full_sentence_jp": "⑤ 自動販売機",
+    "image": "/images/exercises/l7_s2_town_map.jpg"
   },
   {
     "id": 715,
@@ -3862,7 +4047,8 @@
     ],
     "correct_answer": "下（した）",
     "explanation": "Phía dưới: 下 (した).",
-    "full_sentence_jp": "新聞の下にペンがあります。"
+    "full_sentence_jp": "新聞の下にペンがあります。",
+    "image": "/images/exercises/l7_s3_positions.jpg"
   },
   {
     "id": 722,
@@ -3878,7 +4064,8 @@
     ],
     "correct_answer": "間（あいだ）",
     "explanation": "Ở giữa 2 vật: 間 (あいだ).",
-    "full_sentence_jp": "本と本の間（あいだ）にペンがあります。"
+    "full_sentence_jp": "本と本の間（あいだ）にペンがあります。",
+    "image": "/images/exercises/l7_s3_positions.jpg"
   },
   {
     "id": 723,
@@ -3894,7 +4081,8 @@
     ],
     "correct_answer": "横／左（よこ／ひだり）",
     "explanation": "Bên cạnh / bên trái: 横 (よこ) hoặc 左 (ひだり).",
-    "full_sentence_jp": "パソコンの横（左）にペンがあります。"
+    "full_sentence_jp": "パソコンの横（左）にペンがあります。",
+    "image": "/images/exercises/l7_s3_positions.jpg"
   },
   {
     "id": 724,
@@ -3910,7 +4098,8 @@
     ],
     "correct_answer": "中（なか）",
     "explanation": "Bên trong: 中 (なか).",
-    "full_sentence_jp": "かばんの中にペンがあります。"
+    "full_sentence_jp": "かばんの中にペンがあります。",
+    "image": "/images/exercises/l7_s3_positions.jpg"
   },
   {
     "id": 725,
@@ -4062,7 +4251,8 @@
     ],
     "correct_answer": "時計（とけい）",
     "explanation": "Số 1 là chiếc đồng hồ: 時計 (とけい).",
-    "full_sentence_jp": "① 時計"
+    "full_sentence_jp": "① 時計",
+    "image": "/images/exercises/l7_s4_stationery.jpg"
   },
   {
     "id": 735,
@@ -4078,7 +4268,8 @@
     ],
     "correct_answer": "消しゴム（けしゴム）",
     "explanation": "Số 2 là cục tẩy chì: 消しゴム (けしゴム).",
-    "full_sentence_jp": "② 消しゴム"
+    "full_sentence_jp": "② 消しゴム",
+    "image": "/images/exercises/l7_s4_stationery.jpg"
   },
   {
     "id": 736,
@@ -4142,7 +4333,8 @@
     ],
     "correct_answer": "おばあさん",
     "explanation": "Bà của đối phương gọi là おばあさん (còn 祖母 là xưng bà của chính mình).",
-    "full_sentence_jp": "① おばあさん"
+    "full_sentence_jp": "① おばあさん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 802,
@@ -4158,7 +4350,8 @@
     ],
     "correct_answer": "お父さん（おとうさん）",
     "explanation": "Bố của người khác gọi là お父さん (còn 父 là bố của mình).",
-    "full_sentence_jp": "② お父さん"
+    "full_sentence_jp": "② お父さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 803,
@@ -4174,7 +4367,8 @@
     ],
     "correct_answer": "お姉さん（おねえさん）",
     "explanation": "Chị gái đối phương gọi là お姉さん.",
-    "full_sentence_jp": "③ お姉さん"
+    "full_sentence_jp": "③ お姉さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 804,
@@ -4190,7 +4384,8 @@
     ],
     "correct_answer": "お兄さん（おにいさん）",
     "explanation": "Anh trai đối phương gọi là お兄さん.",
-    "full_sentence_jp": "④ お兄さん"
+    "full_sentence_jp": "④ お兄さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 805,
@@ -4206,7 +4401,8 @@
     ],
     "correct_answer": "弟さん（おとうとさん）",
     "explanation": "Em trai của đối phương gọi là 弟さん.",
-    "full_sentence_jp": "⑤ 弟さん"
+    "full_sentence_jp": "⑤ 弟さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 806,
@@ -4222,7 +4418,8 @@
     ],
     "correct_answer": "奥さん（おくさん）",
     "explanation": "Vợ người khác gọi tôn kính là 奥さん.",
-    "full_sentence_jp": "⑥ 奥さん"
+    "full_sentence_jp": "⑥ 奥さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 807,
@@ -4238,7 +4435,8 @@
     ],
     "correct_answer": "息子さん（むすこさん）",
     "explanation": "Con trai của người khác gọi là 息子さん.",
-    "full_sentence_jp": "⑦ 息子さん"
+    "full_sentence_jp": "⑦ 息子さん",
+    "image": "/images/exercises/l8_s1_family.jpg"
   },
   {
     "id": 808,
@@ -4254,7 +4452,8 @@
     ],
     "correct_answer": "かっこいい",
     "explanation": "Hình 1 minh họa vẻ bảnh bao, ngầu: かっこいい.",
-    "full_sentence_jp": "① かっこいい"
+    "full_sentence_jp": "① かっこいい",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 809,
@@ -4270,7 +4469,8 @@
     ],
     "correct_answer": "背が高い（せがたかい）",
     "explanation": "Hình 2 minh họa chiều cao: 背が高い (せがたかい).",
-    "full_sentence_jp": "② 背が高い"
+    "full_sentence_jp": "② 背が高い",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 810,
@@ -4286,7 +4486,8 @@
     ],
     "correct_answer": "長い（ながい）",
     "explanation": "Hình 3 minh họa tóc dài: 長い (ながい).",
-    "full_sentence_jp": "③ （髪が）長い"
+    "full_sentence_jp": "③ （髪が）長い",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 811,
@@ -4302,7 +4503,8 @@
     ],
     "correct_answer": "下手（へた）",
     "explanation": "Hình 4 minh họa hát dở/kém cỏi: 下手 (へた).",
-    "full_sentence_jp": "④ （歌が）下手"
+    "full_sentence_jp": "④ （歌が）下手",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 812,
@@ -4318,7 +4520,8 @@
     ],
     "correct_answer": "短い（みじかい）",
     "explanation": "Hình 5 minh họa tóc ngắn: 短い (みじかい).",
-    "full_sentence_jp": "⑤ （髪が）短い"
+    "full_sentence_jp": "⑤ （髪が）短い",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 813,
@@ -4334,7 +4537,8 @@
     ],
     "correct_answer": "元気（げんき）",
     "explanation": "Hình 6 minh họa khỏe mạnh, hoạt bát: 元気 (げんき).",
-    "full_sentence_jp": "⑥ 元気"
+    "full_sentence_jp": "⑥ 元気",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 814,
@@ -4350,7 +4554,8 @@
     ],
     "correct_answer": "上手（じょうず）",
     "explanation": "Hình 7 minh họa hát hay, giỏi giang: 上手 (じょうず).",
-    "full_sentence_jp": "⑦ （歌が）上手"
+    "full_sentence_jp": "⑦ （歌が）上手",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 815,
@@ -4366,7 +4571,8 @@
     ],
     "correct_answer": "かわいい",
     "explanation": "Hình 8 minh họa đáng yêu, dễ thương: かわいい.",
-    "full_sentence_jp": "⑧ かわいい"
+    "full_sentence_jp": "⑧ かわいい",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 816,
@@ -4382,7 +4588,8 @@
     ],
     "correct_answer": "親切（しんせつ）",
     "explanation": "Hình 9 minh họa tốt bụng, ân cần: 親切 (しんせつ).",
-    "full_sentence_jp": "⑨ 親切"
+    "full_sentence_jp": "⑨ 親切",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 817,
@@ -4398,7 +4605,8 @@
     ],
     "correct_answer": "頭がいい（あたまがいい）",
     "explanation": "Hình 10 minh họa thông minh, sáng dạ: 頭がいい (あたまがいい).",
-    "full_sentence_jp": "⑩ 頭がいい"
+    "full_sentence_jp": "⑩ 頭がいい",
+    "image": "/images/exercises/l8_s2_adjectives.jpg"
   },
   {
     "id": 818,
@@ -4555,6 +4763,20 @@
     "full_sentence_jp": "妹さんは何歳ですか。"
   },
   {
+    "id": 838,
+    "lesson": 8,
+    "type": "multiple_choice",
+    "title": "確認しよう！ 4. 会話の中で (Hỏi gia đình bạn A)",
+    "question": "B: 「Aさんの (④　　) は何人ですか。」\nA: 「4人です。」",
+    "options": [
+      "ご家族（ごかぞく）",
+      "家族（かぞく）"
+    ],
+    "correct_answer": "ご家族（ごかぞく）",
+    "explanation": "B hỏi về gia đình của A nên dùng ご家族 (khi nói tự nhiên có thể dùng 家族 hoặc ご家族, nhưng lịch sự với người khác dùng ご家族).",
+    "full_sentence_jp": "Aさんのご家族は何人ですか。"
+  },
+  {
     "id": 829,
     "lesson": 8,
     "type": "multiple_choice",
@@ -4596,7 +4818,8 @@
     ],
     "correct_answer": "髪（かみ）",
     "explanation": "Số 1 là mái tóc: 髪 (かみ).",
-    "full_sentence_jp": "① 髪（かみ）"
+    "full_sentence_jp": "① 髪（かみ）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 832,
@@ -4612,7 +4835,8 @@
     ],
     "correct_answer": "目（め）",
     "explanation": "Số 2 là mắt: 目 (め).",
-    "full_sentence_jp": "② 目（め）"
+    "full_sentence_jp": "② 目（め）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 833,
@@ -4628,7 +4852,8 @@
     ],
     "correct_answer": "耳（みみ）",
     "explanation": "Số 3 là tai: 耳 (みみ).",
-    "full_sentence_jp": "③ 耳（みみ）"
+    "full_sentence_jp": "③ 耳（みみ）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 834,
@@ -4644,7 +4869,8 @@
     ],
     "correct_answer": "鼻（はな）",
     "explanation": "Số 4 là mũi: 鼻 (はな).",
-    "full_sentence_jp": "④ 鼻（はな）"
+    "full_sentence_jp": "④ 鼻（はな）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 835,
@@ -4660,7 +4886,8 @@
     ],
     "correct_answer": "口（くち）",
     "explanation": "Số 5 là miệng: 口 (くち).",
-    "full_sentence_jp": "⑤ 口（くち）"
+    "full_sentence_jp": "⑤ 口（くち）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 836,
@@ -4676,7 +4903,8 @@
     ],
     "correct_answer": "顔（かお）",
     "explanation": "Số 6 là gương mặt: 顔 (かお).",
-    "full_sentence_jp": "⑥ 顔（かお）"
+    "full_sentence_jp": "⑥ 顔（かお）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 837,
@@ -4692,7 +4920,8 @@
     ],
     "correct_answer": "足（あし）",
     "explanation": "Số 7 là đôi chân: 足 (あし).",
-    "full_sentence_jp": "⑦ 足（あし）"
+    "full_sentence_jp": "⑦ 足（あし）",
+    "image": "/images/exercises/l8_s3_body.jpg"
   },
   {
     "id": 901,
@@ -4788,7 +5017,8 @@
     ],
     "correct_answer": "泳ぎます（およぎます）",
     "explanation": "Bơi lội: 泳ぎます (およぎます).",
-    "full_sentence_jp": "① 泳ぎます"
+    "full_sentence_jp": "① 泳ぎます",
+    "image": "/images/exercises/l9_s1_verbs.jpg"
   },
   {
     "id": 907,
@@ -4804,7 +5034,8 @@
     ],
     "correct_answer": "切手を集めます（きってをあつめます）",
     "explanation": "Sưu tầm tem bưu chính: 切手を集めます (きってをあつめます).",
-    "full_sentence_jp": "② 切手を集めます"
+    "full_sentence_jp": "② 切手を集めます",
+    "image": "/images/exercises/l9_s1_verbs.jpg"
   },
   {
     "id": 908,
@@ -4820,7 +5051,8 @@
     ],
     "correct_answer": "漫画を読みます（まんがをよみます）",
     "explanation": "Đọc truyện tranh: 漫画を読みます.",
-    "full_sentence_jp": "③ 漫画を読みます"
+    "full_sentence_jp": "③ 漫画を読みます",
+    "image": "/images/exercises/l9_s1_verbs.jpg"
   },
   {
     "id": 909,
@@ -4836,7 +5068,8 @@
     ],
     "correct_answer": "車を運転します（くるまをうんてんします）",
     "explanation": "Lái xe ô tô: 車を運転します (くるまをうんてんします).",
-    "full_sentence_jp": "④ 車を運転します"
+    "full_sentence_jp": "④ 車を運転します",
+    "image": "/images/exercises/l9_s1_verbs.jpg"
   },
   {
     "id": 910,
@@ -4852,7 +5085,8 @@
     ],
     "correct_answer": "お金を払います（おかねをはらいます）",
     "explanation": "Thanh toán tiền: お金を払います (おかねをはらいます).",
-    "full_sentence_jp": "⑤ お金を払います"
+    "full_sentence_jp": "⑤ お金を払います",
+    "image": "/images/exercises/l9_s1_verbs.jpg"
   },
   {
     "id": 911,
@@ -5189,7 +5423,8 @@
     ],
     "correct_answer": "漫画、小説、辞書",
     "explanation": "Hiệu sách có: 漫画 (manga), 小説 (tiểu thuyết), 辞書 (từ điển).",
-    "full_sentence_jp": "本屋：漫画、小説、辞書"
+    "full_sentence_jp": "本屋：漫画、小説、辞書",
+    "image": "/images/exercises/l9_s2_genres.jpg"
   },
   {
     "id": 934,
@@ -5204,7 +5439,8 @@
     ],
     "correct_answer": "アクション、コメディー",
     "explanation": "Phim hành động (アクション) và phim hài kịch (コメディー).",
-    "full_sentence_jp": "レンタルビデオ店：アクション、コメディー"
+    "full_sentence_jp": "レンタルビデオ店：アクション、コメディー",
+    "image": "/images/exercises/l9_s2_genres.jpg"
   },
   {
     "id": 935,
@@ -5219,7 +5455,8 @@
     ],
     "correct_answer": "ジャズ、クラシック、ポップス",
     "explanation": "Nhạc Jazz (ジャズ), nhạc cổ điển (クラシック), nhạc Pop (ポップス).",
-    "full_sentence_jp": "CDショップ：ジャズ、クラシック、ポップス"
+    "full_sentence_jp": "CDショップ：ジャズ、クラシック、ポップス",
+    "image": "/images/exercises/l9_s2_genres.jpg"
   },
   {
     "id": 1001,
@@ -5234,7 +5471,8 @@
     ],
     "correct_answer": "時計、パスポート",
     "explanation": "Đồng hồ canh giờ (時計) và hộ chiếu (パスポート) là vật thiết yếu khi du lịch.",
-    "full_sentence_jp": "旅行でたいせつなもの：時計、パスポート"
+    "full_sentence_jp": "旅行でたいせつなもの：時計、パスポート",
+    "image": "/images/exercises/l10_s1_tour_items.jpg"
   },
   {
     "id": 1002,
@@ -5249,7 +5487,8 @@
     ],
     "correct_answer": "ヘッドホンの音漏れ、通話、飲食",
     "explanation": "Để tai nghe lọt âm thanh to, nói chuyện điện thoại ồn ào và ăn uống trên tàu gây phiền phức cho hành khách.",
-    "full_sentence_jp": "電車の中でめいわくなこと：音漏れ、通話、飲食"
+    "full_sentence_jp": "電車の中でめいわくなこと：音漏れ、通話、飲食",
+    "image": "/images/exercises/l10_s1_tour_items.jpg"
   },
   {
     "id": 1003,
@@ -5264,7 +5503,8 @@
     ],
     "correct_answer": "ライター、はさみ、ナイフ",
     "explanation": "Bật lửa (ライター), kéo (はさみ), dao (ナイフ) là vật dụng sắc nhọn, dễ cháy nổ nguy hiểm.",
-    "full_sentence_jp": "あぶないもの：ライター、はさみ、ナイフ"
+    "full_sentence_jp": "あぶないもの：ライター、はさみ、ナイフ",
+    "image": "/images/exercises/l10_s1_tour_items.jpg"
   },
   {
     "id": 1004,
@@ -5280,7 +5520,8 @@
     ],
     "correct_answer": "歩きます（あるきます）",
     "explanation": "Hình 1 minh họa đi bộ: 歩きます (あるきます).",
-    "full_sentence_jp": "① 歩きます"
+    "full_sentence_jp": "① 歩きます",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1005,
@@ -5296,7 +5537,8 @@
     ],
     "correct_answer": "座ります（すわります）",
     "explanation": "Hình 2 minh họa ngồi xuống: 座ります (すわります).",
-    "full_sentence_jp": "② 座ります"
+    "full_sentence_jp": "② 座ります",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1006,
@@ -5312,7 +5554,8 @@
     ],
     "correct_answer": "立ちます（たちます）",
     "explanation": "Hình 3 minh họa đứng lên: 立ちます (たちます).",
-    "full_sentence_jp": "③ 立ちます"
+    "full_sentence_jp": "③ 立ちます",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1007,
@@ -5328,7 +5571,8 @@
     ],
     "correct_answer": "飛びます（とびます）",
     "explanation": "Hình 4 minh họa bay: 飛びます (とびます).",
-    "full_sentence_jp": "④ 飛びます"
+    "full_sentence_jp": "④ 飛びます",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1008,
@@ -5344,7 +5588,8 @@
     ],
     "correct_answer": "休みます（やすみます）",
     "explanation": "Hình 5 minh họa nghỉ ngơi: 休みます (やすみます).",
-    "full_sentence_jp": "⑤ 休みます"
+    "full_sentence_jp": "⑤ 休みます",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1009,
@@ -5360,7 +5605,8 @@
     ],
     "correct_answer": "捨てます（すてます）",
     "explanation": "Hình 6 minh họa vứt rác: 捨てます (すてます).",
-    "full_sentence_jp": "⑥ 捨てます"
+    "full_sentence_jp": "⑥ 捨てます",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1010,
@@ -5376,7 +5622,8 @@
     ],
     "correct_answer": "曲がります（まがります）",
     "explanation": "Hình 7 minh họa rẽ/quẹo: 曲がります (まがります).",
-    "full_sentence_jp": "⑦ 曲がります"
+    "full_sentence_jp": "⑦ 曲がります",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1011,
@@ -5392,7 +5639,8 @@
     ],
     "correct_answer": "探します（さがします）",
     "explanation": "Hình 8 minh họa tìm kiếm đồ thất lạc: 探します (さがします).",
-    "full_sentence_jp": "⑧ 探します"
+    "full_sentence_jp": "⑧ 探します",
+    "image": "/images/exercises/l10_s2_verbs.jpg"
   },
   {
     "id": 1012,
@@ -5408,7 +5656,8 @@
     ],
     "correct_answer": "信号（しんごう）",
     "explanation": "Số 1 là đèn tín hiệu giao thông: 信号 (しんごう).",
-    "full_sentence_jp": "① 信号"
+    "full_sentence_jp": "① 信号",
+    "image": "/images/exercises/l10_s3_map.jpg"
   },
   {
     "id": 1013,
@@ -5424,7 +5673,8 @@
     ],
     "correct_answer": "交差点（こうさてん）",
     "explanation": "Số 2 là ngã tư đường: 交差点 (こうさてん).",
-    "full_sentence_jp": "② 交差点"
+    "full_sentence_jp": "② 交差点",
+    "image": "/images/exercises/l10_s3_map.jpg"
   },
   {
     "id": 1014,
@@ -5440,7 +5690,8 @@
     ],
     "correct_answer": "橋（はし）",
     "explanation": "Số 3 là cây cầu: 橋 (はし).",
-    "full_sentence_jp": "③ 橋"
+    "full_sentence_jp": "③ 橋",
+    "image": "/images/exercises/l10_s3_map.jpg"
   },
   {
     "id": 1015,
@@ -5456,7 +5707,8 @@
     ],
     "correct_answer": "角（かど）",
     "explanation": "Số 4 là góc phố / góc ngoặt: 角 (かど).",
-    "full_sentence_jp": "④ 角"
+    "full_sentence_jp": "④ 角",
+    "image": "/images/exercises/l10_s3_map.jpg"
   },
   {
     "id": 1016,
@@ -5471,7 +5723,8 @@
     ],
     "correct_answer": "疲れました（つかれました）",
     "explanation": "Mệt mỏi kiệt sức: 疲れました (つかれました).",
-    "full_sentence_jp": "① 疲れました"
+    "full_sentence_jp": "① 疲れました",
+    "image": "/images/exercises/l10_s4_body_state.jpg"
   },
   {
     "id": 1017,
@@ -5486,7 +5739,8 @@
     ],
     "correct_answer": "おなかがすきました",
     "explanation": "Đói bụng cồn cào: お腹が空きました (おなかがすきました).",
-    "full_sentence_jp": "② おなかがすきました"
+    "full_sentence_jp": "② おなかがすきました",
+    "image": "/images/exercises/l10_s4_body_state.jpg"
   },
   {
     "id": 1018,
@@ -5501,7 +5755,8 @@
     ],
     "correct_answer": "のどがかわきました",
     "explanation": "Khát khô cổ họng: 喉が渇きました (のどがかわきました).",
-    "full_sentence_jp": "③ のどがかわきました"
+    "full_sentence_jp": "③ のどがかわきました",
+    "image": "/images/exercises/l10_s4_body_state.jpg"
   },
   {
     "id": 1019,
@@ -5651,7 +5906,8 @@
     ],
     "correct_answer": "地下鉄（ちかてつ）",
     "explanation": "Số 1 là tàu điện ngầm: 地下鉄 (ちかてつ).",
-    "full_sentence_jp": "① 地下鉄"
+    "full_sentence_jp": "① 地下鉄",
+    "image": "/images/exercises/l10_s5_station.jpg"
   },
   {
     "id": 1029,
@@ -5667,7 +5923,8 @@
     ],
     "correct_answer": "改札（かいさつ）",
     "explanation": "Số 2 là cổng soát vé ga: 改札 (かいさつ).",
-    "full_sentence_jp": "② 改札"
+    "full_sentence_jp": "② 改札",
+    "image": "/images/exercises/l10_s5_station.jpg"
   },
   {
     "id": 1030,
@@ -5747,7 +6004,8 @@
     ],
     "correct_answer": "オリンピック",
     "explanation": "Đại hội thể thao thế vận hội: オリンピック (Olympic).",
-    "full_sentence_jp": "① オリンピック"
+    "full_sentence_jp": "① オリンピック",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1102,
@@ -5763,7 +6021,8 @@
     ],
     "correct_answer": "エアコン",
     "explanation": "Máy điều hoà nhiệt độ: エアコン (Air conditioner).",
-    "full_sentence_jp": "② エアコン"
+    "full_sentence_jp": "② エアコン",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1103,
@@ -5779,7 +6038,8 @@
     ],
     "correct_answer": "アニメ",
     "explanation": "Phim hoạt hình Nhật Bản: アニメ (Anime).",
-    "full_sentence_jp": "③ アニメ"
+    "full_sentence_jp": "③ アニメ",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1104,
@@ -5795,7 +6055,8 @@
     ],
     "correct_answer": "ニュース",
     "explanation": "Bản tin thời sự: ニュース (News).",
-    "full_sentence_jp": "④ ニュース"
+    "full_sentence_jp": "④ ニュース",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1105,
@@ -5811,7 +6072,8 @@
     ],
     "correct_answer": "レストラン",
     "explanation": "Nhà hàng: レストラン (Restaurant).",
-    "full_sentence_jp": "⑤ レストラン"
+    "full_sentence_jp": "⑤ レストラン",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1106,
@@ -5827,7 +6089,8 @@
     ],
     "correct_answer": "レジ",
     "explanation": "Quầy thu ngân: レジ (Cash register).",
-    "full_sentence_jp": "⑤ レジ"
+    "full_sentence_jp": "⑤ レジ",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1107,
@@ -5843,7 +6106,8 @@
     ],
     "correct_answer": "クラスメイト",
     "explanation": "Bạn cùng lớp: クラスメイト (Classmate).",
-    "full_sentence_jp": "⑥ クラスメイト"
+    "full_sentence_jp": "⑥ クラスメイト",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1108,
@@ -5859,7 +6123,8 @@
     ],
     "correct_answer": "ジョギング",
     "explanation": "Chạy bộ thể dục: ジョギング (Jogging).",
-    "full_sentence_jp": "⑦ ジョギング"
+    "full_sentence_jp": "⑦ ジョギング",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1109,
@@ -5875,7 +6140,8 @@
     ],
     "correct_answer": "オレンジジュース",
     "explanation": "Các chữ cái ghép lại tạo thành từ: オレンジジュース (Nước cam ép).",
-    "full_sentence_jp": "※ オレンジジュース"
+    "full_sentence_jp": "※ オレンジジュース",
+    "image": "/images/exercises/l11_s1_crossword.jpg"
   },
   {
     "id": 1110,
@@ -5891,7 +6157,8 @@
     ],
     "correct_answer": "ニュース",
     "explanation": "Hình 1 minh họa chương trình thời sự: ニュース.",
-    "full_sentence_jp": "① ニュース"
+    "full_sentence_jp": "① ニュース",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1111,
@@ -5907,7 +6174,8 @@
     ],
     "correct_answer": "ひらがな",
     "explanation": "Hình 2 minh họa chữ Hiragana: ひらがな.",
-    "full_sentence_jp": "② ひらがな"
+    "full_sentence_jp": "② ひらがな",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1112,
@@ -5923,7 +6191,8 @@
     ],
     "correct_answer": "オリンピック",
     "explanation": "Hình 3 minh họa thế vận hội: オリンピック.",
-    "full_sentence_jp": "③ オリンピック"
+    "full_sentence_jp": "③ オリンピック",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1113,
@@ -5939,7 +6208,8 @@
     ],
     "correct_answer": "選手（せんしゅ）",
     "explanation": "Vận động viên thể thao: スポーツの選手 (せんしゅ).",
-    "full_sentence_jp": "④ スポーツの選手"
+    "full_sentence_jp": "④ スポーツの選手",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1114,
@@ -5955,7 +6225,8 @@
     ],
     "correct_answer": "日記（にっき）",
     "explanation": "Viết nhật ký hàng ngày: 日記を書きます (にっきをかきます).",
-    "full_sentence_jp": "⑤ 日記"
+    "full_sentence_jp": "⑤ 日記",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1115,
@@ -5971,7 +6242,8 @@
     ],
     "correct_answer": "小学生（しょうがくせい）",
     "explanation": "Học sinh tiểu học: 小学生 (しょうがくせい).",
-    "full_sentence_jp": "⑥ 小学生"
+    "full_sentence_jp": "⑥ 小学生",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1116,
@@ -5987,7 +6259,8 @@
     ],
     "correct_answer": "中学生（ちゅうがくせい）",
     "explanation": "Học sinh trung học cơ sở: 中学生 (ちゅうがくせい).",
-    "full_sentence_jp": "⑦ 中学生"
+    "full_sentence_jp": "⑦ 中学生",
+    "image": "/images/exercises/l11_s2_nouns.jpg"
   },
   {
     "id": 1117,
@@ -6003,7 +6276,8 @@
     ],
     "correct_answer": "つけます",
     "explanation": "Bật tivi / thiết bị điện: テレビをつけます.",
-    "full_sentence_jp": "① テレビをつけます。"
+    "full_sentence_jp": "① テレビをつけます。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1118,
@@ -6019,7 +6293,8 @@
     ],
     "correct_answer": "消します（けします）",
     "explanation": "Tắt tivi / tắt điện: テレビを消します (けします).",
-    "full_sentence_jp": "② テレビを消します。"
+    "full_sentence_jp": "② テレビを消します。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1119,
@@ -6035,7 +6310,8 @@
     ],
     "correct_answer": "ひきます",
     "explanation": "Bị nhiễm cảm cúm: 風邪をひきます (かぜをひきます).",
-    "full_sentence_jp": "③ 風邪をひきます。"
+    "full_sentence_jp": "③ 風邪をひきます。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1120,
@@ -6051,7 +6327,8 @@
     ],
     "correct_answer": "休みます（やすみます）",
     "explanation": "Nghỉ học: 学校を休みます.",
-    "full_sentence_jp": "④ 学校を休みます。"
+    "full_sentence_jp": "④ 学校を休みます。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1121,
@@ -6067,7 +6344,8 @@
     ],
     "correct_answer": "通います（かよいます）",
     "explanation": "Đi lại đều đặn đến trường / nơi làm việc: 学校に通います (かよいます).",
-    "full_sentence_jp": "⑤ 学校に通います。"
+    "full_sentence_jp": "⑤ 学校に通います。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1122,
@@ -6083,7 +6361,8 @@
     ],
     "correct_answer": "引っ越しします（ひっこしします）",
     "explanation": "Chuyển nhà: 引っ越しします (ひっこしします).",
-    "full_sentence_jp": "⑥ 引っ越しします。"
+    "full_sentence_jp": "⑥ 引っ越しします。",
+    "image": "/images/exercises/l11_s3_verbs.jpg"
   },
   {
     "id": 1123,
@@ -6134,15 +6413,13 @@
     "lesson": 11,
     "type": "multiple_choice",
     "title": "確認しよう！ 4. 文章の中で (Đã quen)",
-    "question": "でも、今は [② なれました ・ なれました ] 。",
+    "question": "でも、今は [ なりました ・ なれました ]。",
     "options": [
       "なれました（慣れました）",
-      "おわりました",
-      "はじめました",
-      "そつぎょうしました"
+      "なりました"
     ],
     "correct_answer": "なれました（慣れました）",
-    "explanation": "Quen với nhịp công việc: 慣れました (なれました).",
+    "explanation": "Quen với nhịp sống / công việc: 慣れました (なれました); còn なりました là \"trở nên / thành\".",
     "full_sentence_jp": "でも、今は慣れました。"
   },
   {
@@ -6166,10 +6443,10 @@
     "lesson": 11,
     "type": "multiple_choice",
     "title": "確認しよう！ 4. 文章の中で (Tan học)",
-    "question": "日本語学校は午後5時に [ はじめます ・ ④ おわります ] 。",
+    "question": "日本語学校は午後5時に [ はじめます ・ おわります ]。",
     "options": [
       "おわります（終わります）",
-      "はじめます"
+      "はじめます（始めます）"
     ],
     "correct_answer": "おわります（終わります）",
     "explanation": "Kết thúc buổi học vào lúc 5 giờ chiều: 終わります.",
@@ -6253,7 +6530,8 @@
     ],
     "correct_answer": "パン",
     "explanation": "Nướng bánh mì: パンを焼きます.",
-    "full_sentence_jp": "① パンを焼きます。"
+    "full_sentence_jp": "① パンを焼きます。",
+    "image": "/images/exercises/l11_s4_morning.jpg"
   },
   {
     "id": 1134,
@@ -6269,7 +6547,8 @@
     ],
     "correct_answer": "コーヒー",
     "explanation": "Pha cà phê: コーヒーをいれます.",
-    "full_sentence_jp": "② コーヒーをいれます。"
+    "full_sentence_jp": "② コーヒーをいれます。",
+    "image": "/images/exercises/l11_s4_morning.jpg"
   },
   {
     "id": 1135,
@@ -6285,7 +6564,8 @@
     ],
     "correct_answer": "トイレ",
     "explanation": "Đi vào nhà vệ sinh: トイレへ行きます.",
-    "full_sentence_jp": "③ トイレへ行きます。"
+    "full_sentence_jp": "③ トイレへ行きます。",
+    "image": "/images/exercises/l11_s4_morning.jpg"
   },
   {
     "id": 1136,
@@ -6301,7 +6581,8 @@
     ],
     "correct_answer": "顔（かお）",
     "explanation": "Rửa mặt buổi sáng: 顔を洗います.",
-    "full_sentence_jp": "④ 顔を洗います。"
+    "full_sentence_jp": "④ 顔を洗います。",
+    "image": "/images/exercises/l11_s4_morning.jpg"
   },
   {
     "id": 1137,

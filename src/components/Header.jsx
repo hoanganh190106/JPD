@@ -4,9 +4,6 @@ import {
   Settings,
   Languages,
   Volume2,
-  Clock,
-  Image as ImageIcon,
-  MessageSquare,
   BookOpen,
   Layers,
   Sparkles,
@@ -16,33 +13,6 @@ import {
 
 const MODE_TABS = [
   {
-    id: 'image',
-    label: 'Có hình',
-    count: '102',
-    Icon: ImageIcon,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300',
-  },
-  {
-    id: 'no-image',
-    label: 'Phản xạ',
-    count: '39',
-    Icon: MessageSquare,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300',
-  },
-  {
-    id: 'reading',
-    label: 'Luyện đọc',
-    count: '16',
-    Icon: BookOpen,
-    activeClass:
-      'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-    badgeClass: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300',
-  },
-  {
     id: 'vocabulary',
     label: 'Từ vựng',
     count: 'B1–11',
@@ -50,6 +20,15 @@ const MODE_TABS = [
     activeClass:
       'bg-white dark:bg-slate-800 text-violet-600 dark:text-violet-300 shadow-sm border-slate-200/80 dark:border-slate-700',
     badgeClass: 'bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300',
+  },
+  {
+    id: 'grammar',
+    label: 'Ngữ pháp',
+    count: 'B5–11',
+    Icon: BookOpen,
+    activeClass:
+      'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-300 shadow-sm border-slate-200/80 dark:border-slate-700',
+    badgeClass: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
   },
   {
     id: 'ai-lookup',
@@ -73,14 +52,13 @@ export default function Header({
   onToggleTheme,
   toggleSidebar,
   isSidebarOpen,
-  onOpenMockTest,
   onOpenAiSettings,
 }) {
   return (
     <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/90 shadow-2xs transition-colors">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-3">
-          {/* Left: Menu + Brand + 5 Mode Tabs */}
+          {/* Left: Menu + Brand + 3 Mode Tabs */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <button
               onClick={toggleSidebar}
@@ -202,20 +180,6 @@ export default function Header({
                 </button>
               ))}
             </div>
-
-            {/* Nút Thi thử */}
-            <button
-              onClick={onOpenMockTest}
-              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-95 ${
-                activeTab === 'mocktest'
-                  ? 'bg-rose-600 text-white shadow-md shadow-rose-500/25 ring-2 ring-rose-300 dark:ring-rose-800'
-                  : 'bg-gradient-to-r from-rose-500 via-rose-600 to-amber-500 text-white hover:brightness-105 shadow-sm shadow-rose-500/20'
-              }`}
-              title="Phòng thi thử ngẫu nhiên"
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Thi thử</span>
-            </button>
           </div>
         </div>
       </div>

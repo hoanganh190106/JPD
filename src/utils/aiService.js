@@ -1,6 +1,5 @@
 // Dịch vụ tra cứu giáo trình (với Map index O(1)) + re-export các hàm gọi AI nhẹ từ aiClient
 import vocabData from '../data/vocabulary_b1_11.json';
-import readingPassagesData from '../data/reading_passages.json';
 import kanjiData from '../data/kanji_b1_11.json';
 import { getCustomVocab, getDeletedVocabIds, getEditedVocabMap } from './aiClient';
 
@@ -165,73 +164,7 @@ export function searchInCurriculum(query) {
     };
   }
 
-  // 2. Tìm trong 16 bài luyện đọc
-  for (const passage of readingPassagesData) {
-    if (passage.kanji_check && passage.kanji_check.length > 0) {
-      const kMatch = passage.kanji_check.find(
-        (k) =>
-          k.word === q ||
-          k.reading === q ||
-          k.meaning.toLowerCase().trim() === qLower ||
-          k.word.replace(/\s+/g, '') === qNoSpace ||
-          k.meaning.toLowerCase().replace(/\s+/g, '') === qNoSpaceLower
-      );
-      if (kMatch) {
-        return {
-          isFromCurriculum: true,
-          source: `${passage.title} (${kMatch.lesson || 'Kanji Bài 8-11'})`,
-          input_text: q,
-          source_lang: /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(q) ? 'ja' : 'vi',
-          japanese_ruby_html: `<ruby>${kMatch.word}<rt>${kMatch.reading}</rt></ruby>`,
-          japanese_plain: kMatch.word,
-          reading_hiragana: kMatch.reading,
-          vietnamese_translation: kMatch.meaning,
-          grammar_explanation: `Chữ Hán thuộc phạm vi ${kMatch.lesson || 'Bài 8-11'}, xuất hiện trong ${passage.title}.`,
-          breakdown: [
-            {
-              word: kMatch.word,
-              reading: kMatch.reading,
-              han_viet: '',
-              meaning: kMatch.meaning,
-            },
-          ],
-        };
-      }
-    }
-
-    if (passage.all_kanji_words && passage.all_kanji_words.length > 0) {
-      const akMatch = passage.all_kanji_words.find(
-        (k) =>
-          k.word === q ||
-          k.reading === q ||
-          k.meaning.toLowerCase().trim() === qLower ||
-          k.word.replace(/\s+/g, '') === qNoSpace
-      );
-      if (akMatch) {
-        return {
-          isFromCurriculum: true,
-          source: `${passage.title} (Từ Kanji bài đọc)`,
-          input_text: q,
-          source_lang: /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(q) ? 'ja' : 'vi',
-          japanese_ruby_html: `<ruby>${akMatch.word}<rt>${akMatch.reading}</rt></ruby>`,
-          japanese_plain: akMatch.word,
-          reading_hiragana: akMatch.reading,
-          vietnamese_translation: akMatch.meaning,
-          grammar_explanation: `Từ vựng chữ Hán xuất hiện trong bài đọc "${passage.title}".`,
-          breakdown: [
-            {
-              word: akMatch.word,
-              reading: akMatch.reading,
-              han_viet: '',
-              meaning: akMatch.meaning,
-            },
-          ],
-        };
-      }
-    }
-  }
-
-  // 3. Kiểm tra trong danh sách Flashcard cá nhân đã lưu
+  // 2. Kiểm tra trong danh sách Flashcard cá nhân đã lưu
   const customList = getCustomVocab();
   const cMatch = customList.find(
     (c) =>

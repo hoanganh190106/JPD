@@ -664,44 +664,44 @@ const lesson5Exercises = [
     lesson: 5,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Hôm qua)',
-    question: 'おととい $\\rightarrow$ （　　） $\\rightarrow$ きょう',
+    question: 'おととい → （　　） → きょう',
     options: ['きのう（昨日）', 'あした', 'けさ', 'ことし'],
     correct_answer: 'きのう（昨日）',
     explanation: 'Hôm qua là 昨日 (きのう).',
-    full_sentence_jp: 'おととい $\\rightarrow$ きのう $\\rightarrow$ きょう'
+    full_sentence_jp: 'おととい → きのう → きょう'
   },
   {
     id: 510,
     lesson: 5,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Ngày mai)',
-    question: 'きょう $\\rightarrow$ （　　） $\\rightarrow$ あさって',
+    question: 'きょう → （　　） → あさって',
     options: ['あした（明日）', 'きのう', 'けさ', 'らいねん'],
     correct_answer: 'あした（明日）',
     explanation: 'Ngày mai là 明日 (あした).',
-    full_sentence_jp: 'きょう $\\rightarrow$ あした $\\rightarrow$ あさって'
+    full_sentence_jp: 'きょう → あした → あさって'
   },
   {
     id: 511,
     lesson: 5,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Năm ngoái)',
-    question: '（　　） $\\rightarrow$ ことし $\\rightarrow$ らいねん',
+    question: '（　　） → ことし → らいねん',
     options: ['きょねん（去年）', 'きのう', 'おととし', 'らいねん'],
     correct_answer: 'きょねん（去年）',
     explanation: 'Năm ngoái là 去年 (きょねん).',
-    full_sentence_jp: 'きょねん $\\rightarrow$ ことし $\\rightarrow$ らいねん'
+    full_sentence_jp: 'きょねん → ことし → らいねん'
   },
   {
     id: 512,
     lesson: 5,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Năm nay)',
-    question: 'きょねん $\\rightarrow$ （　　） $\\rightarrow$ らいねん',
+    question: 'きょねん → （　　） → らいねん',
     options: ['ことし（今年）', 'けさ', 'きのう', 'あした'],
     correct_answer: 'ことし（今年）',
     explanation: 'Năm nay là 今年 (ことし).',
-    full_sentence_jp: 'きょねん $\\rightarrow$ ことし $\\rightarrow$ らいねん'
+    full_sentence_jp: 'きょねん → ことし → らいねん'
   },
   {
     id: 513,
@@ -735,6 +735,17 @@ const lesson5Exercises = [
     correct_answer: 'ひま（暇）',
     explanation: 'Rảnh rỗi là 暇 (ひま) - ナ形容詞.',
     full_sentence_jp: 'ひま（暇）はナ形容詞です。'
+  },
+  {
+    id: 529,
+    lesson: 5,
+    type: 'multiple_choice',
+    title: '確認しよう！ 3. ナ形容詞 Phân loại tính từ đuôi na',
+    question: 'Nhóm nào sau đây toàn bộ là [ナ形容詞] (tính từ đuôi -na) trong bài?',
+    options: ['すき、きらい、ひま、たいへん、きれい、かんたん', 'たかい、おもしろい、やすい', 'いそがしい、むずかしい、たのしい'],
+    correct_answer: 'すき、きらい、ひま、たいへん、きれい、かんたん',
+    explanation: 'Cả 6 từ này đều thuộc nhóm ナ形容詞 (dùng 好きです、好きじゃありません；きれい và きらい dù kết thúc bằng い vẫn là tính từ đuôi -na).',
+    full_sentence_jp: 'すき、きらい、ひま、たいへん、きれい、かんたんはナ形容詞です。'
   },
   {
     id: 516,
@@ -891,10 +902,10 @@ const lesson6Exercises = [
     type: 'multiple_choice',
     title: 'みんなで話そう！ Phân loại nhóm [旅行]',
     question: 'Nhóm từ nào sau đây đi cùng chủ đề [旅行] (du lịch)?',
-    options: ['うみ、おんせん、けしき、ちず、ツアー', 'かしゅ、コンサート、カラオケ', 'パン、ラーメン、ハンバーグ'],
-    correct_answer: 'うみ、おんせん、けしき、ちず、ツアー',
-    explanation: 'Du lịch gắn liền với biển (うみ), suối nước nóng (おんせん), phong cảnh (けしき), bản đồ (ちず), tour (ツアー).',
-    full_sentence_jp: '旅行：うみ、おんせん、けしき、ちず、ツアー'
+    options: ['うみ、おんせん、けしき、ちず、ドライブ、ツアー', 'かしゅ、コンサート、カラオケ', 'パン、ラーメン、ハンバーグ'],
+    correct_answer: 'うみ、おんせん、けしき、ちず、ドライブ、ツアー',
+    explanation: 'Du lịch gắn liền với biển (うみ), suối nước nóng (おんせん), phong cảnh (けしき), bản đồ (ちず), lái xe dạo (ドライブ), tour (ツアー).',
+    full_sentence_jp: '旅行：うみ、おんせん、けしき、ちず、ドライブ、ツアー'
   },
   {
     id: 602,
@@ -967,22 +978,22 @@ const lesson6Exercises = [
     lesson: 6,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Tuần này & Tuần sau)',
-    question: 'せんしゅう（tuần trước） $\\rightarrow$ （①　　） $\\rightarrow$ （②　　）',
+    question: 'せんしゅう（tuần trước） → （①　　） → （②　　）',
     options: ['こんしゅう、らいしゅう', 'こんげつ、らいげつ', 'きのう、あした', 'ことし、らいねん'],
     correct_answer: 'こんしゅう、らいしゅう',
-    explanation: 'Tuần trước (先週) $\\rightarrow$ Tuần này (今週 - こんしゅう) $\\rightarrow$ Tuần sau (来週 - らいしゅう).',
-    full_sentence_jp: 'せんしゅう $\\rightarrow$ こんしゅう $\\rightarrow$ らいしゅう'
+    explanation: 'Tuần trước (先週) → Tuần này (今週 - こんしゅう) → Tuần sau (来週 - らいしゅう).',
+    full_sentence_jp: 'せんしゅう → こんしゅう → らいしゅう'
   },
   {
     id: 609,
     lesson: 6,
     type: 'multiple_choice',
     title: '確認しよう！ 2. 時を表す言葉 (Tháng này & Tháng sau)',
-    question: 'せんげつ（tháng trước） $\\rightarrow$ （③　　） $\\rightarrow$ （④　　）',
+    question: 'せんげつ（tháng trước） → （③　　） → （④　　）',
     options: ['こんげつ、らいげつ', 'こんしゅう、らいしゅう', 'ことし、らいねん', 'きのう、あした'],
     correct_answer: 'こんげつ、らいげつ',
-    explanation: 'Tháng trước (先月) $\\rightarrow$ Tháng này (今月 - こんげつ) $\\rightarrow$ Tháng sau (来月 - らいげつ).',
-    full_sentence_jp: 'せんげつ $\\rightarrow$ こんげつ $\\rightarrow$ らいげつ'
+    explanation: 'Tháng trước (先月) → Tháng này (今月 - こんげつ) → Tháng sau (来月 - らいげつ).',
+    full_sentence_jp: 'せんげつ → こんげつ → らいげつ'
   },
   {
     id: 610,
@@ -1290,6 +1301,28 @@ const lesson7Exercises = [
     correct_answer: '家（いえ）',
     explanation: 'Ngôi nhà (家) có đầy đủ cả 8 đồ vật sinh hoạt gia đình.',
     full_sentence_jp: '家には全部あります。'
+  },
+  {
+    id: 739,
+    lesson: 7,
+    type: 'multiple_choice',
+    title: 'みんなで話そう！ Đồ vật ở trường học (学校)',
+    question: 'Trong 8 đồ vật trên (1.れいぞうこ 2.まど 3.コップ 4.ナイフ 5.おさら 6.はし 7.テーブル 8.いす), đồ vật nào thường có ở [学校] (trường học)?',
+    options: ['② まど、⑧ いす', '① れいぞうこ、④ ナイフ', '⑤ おさら、⑥ はし', '③ コップ、⑦ テーブル'],
+    correct_answer: '② まど、⑧ いす',
+    explanation: 'Theo đáp án mẫu, ở lớp học tại trường học (学校) có cửa sổ (まど) và ghế (いす).',
+    full_sentence_jp: '学校に窓といすがあります。'
+  },
+  {
+    id: 740,
+    lesson: 7,
+    type: 'multiple_choice',
+    title: 'みんなで話そう！ Đồ vật ở thư viện (図書館)',
+    question: 'Trong 8 đồ vật trên, nhóm đồ vật nào thường có ở [図書館] (thư viện)?',
+    options: ['② まど、⑦ テーブル、⑧ いす', '① れいぞうこ、⑤ おさら', '④ ナイフ、⑥ はし', '③ コップ、④ ナイフ'],
+    correct_answer: '② まど、⑦ テーブル、⑧ いす',
+    explanation: 'Theo đáp án mẫu, ở thư viện (図書館) có cửa sổ (まど), bàn đọc (テーブル) và ghế ngồi (いす).',
+    full_sentence_jp: '図書館に窓とテーブルといすがあります。'
   },
   {
     id: 710,
