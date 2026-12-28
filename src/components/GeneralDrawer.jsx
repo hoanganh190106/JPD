@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { X, Layers, Bot, Sparkles, KeyRound, Languages, BookOpen, FolderOpen, ArrowLeft } from 'lucide-react';
+import { X, Layers, Bot, Sparkles, KeyRound, Languages, FolderOpen, ArrowLeft, LogOut, ShieldCheck, User } from 'lucide-react';
 import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
+import { getUserStorageKey } from '../utils/auth';
 import { getDeletedVocabIds } from '../utils/aiClient';
 
 export default function GeneralDrawer({
@@ -8,10 +9,13 @@ export default function GeneralDrawer({
   onClose,
   activeTab,
   level = 'N5',
+  currentUser,
+  onLogout,
   onSwitchToN5,
   onOpenAiSettings,
 }) {
   const levelData = useMemo(() => getLevelData(level), [level]);
+  const username = currentUser?.username;
 
   const activeVocab = useMemo(() => {
     if (level !== 'N5') return levelData.vocabulary;
@@ -21,7 +25,7 @@ export default function GeneralDrawer({
 
   const vocabStats = useMemo(() => {
     try {
-      const saved = localStorage.getItem(levelData.storageKeys.vocabStatus);
+      const saved = localStorage.getItem(getUserStorageKey(levelData.storageKeys.vocabStatus, username));
       const statusMap = saved ? JSON.parse(saved) : {};
       const activeIds = new Set(activeVocab.map((v) => v.id));
       let mastered = 0;
@@ -40,7 +44,7 @@ export default function GeneralDrawer({
     } catch {
       return { total: activeVocab.length, mastered: 0, review: 0, unseen: activeVocab.length };
     }
-  }, [activeVocab, levelData.storageKeys.vocabStatus]);
+  }, [activeVocab, levelData.storageKeys.vocabStatus, username]);
 
   const vocabLessons = useMemo(() => getLessonNumbers(activeVocab), [activeVocab]);
   const vocabRangeLabel = useMemo(() => getLessonRangeLabel(vocabLessons), [vocabLessons]);
@@ -55,7 +59,7 @@ export default function GeneralDrawer({
 
   const kanjiStats = useMemo(() => {
     try {
-      const saved = localStorage.getItem(levelData.storageKeys.kanjiStatus);
+      const saved = localStorage.getItem(getUserStorageKey(levelData.storageKeys.kanjiStatus, username));
       const statusMap = saved ? JSON.parse(saved) : {};
       let mastered = 0;
       let review = 0;
@@ -71,7 +75,7 @@ export default function GeneralDrawer({
     } catch {
       return { total: levelData.kanji.length, mastered: 0, review: 0 };
     }
-  }, [levelData.kanji, levelData.storageKeys.kanjiStatus]);
+  }, [levelData.kanji, levelData.storageKeys.kanjiStatus, username]);
 
   const kanjiTopics = useMemo(() => {
     const map = {};
@@ -81,20 +85,6 @@ export default function GeneralDrawer({
     });
     return Object.values(map).sort((a, b) => a.id.localeCompare(b.id));
   }, [levelData.kanji]);
-
-  const grammarLessons = useMemo(
-    () => getLessonNumbers(levelData.grammarExercises),
-    [levelData.grammarExercises]
-  );
-  const grammarRangeLabel = useMemo(() => getLessonRangeLabel(grammarLessons), [grammarLessons]);
-
-  const grammarLessonCounts = useMemo(() => {
-    const counts = {};
-    levelData.grammarExercises.forEach((g) => {
-      counts[g.lesson] = (counts[g.lesson] || 0) + 1;
-    });
-    return counts;
-  }, [levelData.grammarExercises]);
 
   if (!isOpen) return null;
 
@@ -129,15 +119,6 @@ export default function GeneralDrawer({
                   Tiến độ Kanji {level}
                 </h2>
               </>
-            ) : activeTab === 'grammar' ? (
-              <>
-                <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Ngữ pháp {level} ({grammarRangeLabel})
-                </h2>
-              </>
             ) : (
               <>
                 <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -158,6 +139,45 @@ export default function GeneralDrawer({
         </div>
 
         <div className="overflow-y-auto flex-1 p-4 space-y-4">
+          {currentUser && (
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                  {currentUser.role === 'admin' ? (
+                    <ShieldCheck className="w-4 h-4" />
+                  ) : (
+                    <User className="w-4 h-4" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                      {currentUser.username}
+                    </span>
+                    {currentUser.role === 'admin' && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-indigo-600 text-white font-black uppercase">
+                        Admin
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                    Đang lưu tiến độ riêng theo tài khoản
+                  </p>
+                </div>
+              </div>
+              {onLogout && (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-[11px] font-bold shrink-0 transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Thoát</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {activeTab === 'vocabulary' &&
             (vocabStats.total === 0 ? (
               <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
@@ -259,6 +279,12 @@ export default function GeneralDrawer({
                       </kbd>{' '}
                       Nghe phát âm tiếng Nhật
                     </div>
+                    <div>
+                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
+                        F
+                      </kbd>{' '}
+                      Ẩn / hiện chữ Hiragana (chỉ xem Hán)
+                    </div>
                   </div>
                 </div>
               </>
@@ -317,6 +343,17 @@ export default function GeneralDrawer({
                   </div>
                 </div>
 
+                {levelData.kanjiExercises?.questions?.length > 0 && (
+                  <div className="p-3 rounded-2xl bg-indigo-50/75 dark:bg-indigo-950/35 border border-indigo-100 dark:border-indigo-800/50 text-xs text-indigo-900 dark:text-indigo-200">
+                    <p className="font-bold">
+                      Bộ đề trắc nghiệm Kanji {level}: {levelData.kanjiExercises.questions.length} câu
+                    </p>
+                    <p className="text-[11px] text-indigo-700 dark:text-indigo-300 mt-0.5">
+                      4 phần (Đọc Hiragana, Chọn Kanji, Âm On &amp; Kun, Đọc hiểu) kèm bảng đáp án.
+                    </p>
+                  </div>
+                )}
+
                 <div className="space-y-1.5">
                   <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
                     {kanjiTopics.length} chủ đề Kanji {level}
@@ -338,52 +375,6 @@ export default function GeneralDrawer({
                   </div>
                 </div>
               </>
-            ))}
-
-          {activeTab === 'grammar' &&
-            (levelData.grammarExercises.length === 0 ? (
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
-                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  Chưa có ngữ pháp cho {level}
-                </p>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
-                  {levelData.filePaths.grammarExercises}
-                </p>
-                {onSwitchToN5 && (
-                  <button
-                    onClick={() => {
-                      onSwitchToN5();
-                      onClose();
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Về N5</span>
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-1.5">
-                <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
-                  Phân bố bài tập ngữ pháp (Tổng {levelData.grammarExercises.length} câu)
-                </h3>
-                <div className="grid grid-cols-2 gap-1.5 text-xs">
-                  {grammarLessons.map((lesson) => (
-                    <div
-                      key={lesson}
-                      className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70"
-                    >
-                      <span className="font-semibold text-slate-700 dark:text-slate-200">
-                        Bài {lesson}
-                      </span>
-                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                        {grammarLessonCounts[lesson] || 0} câu
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             ))}
 
           {activeTab === 'ai-lookup' && (

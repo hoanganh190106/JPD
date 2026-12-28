@@ -1,0 +1,3979 @@
+{
+  "title": "Bài Tập Trắc Nghiệm Kanji JLPT N5 (Trọn Bộ 103 Chữ)",
+  "level": "N5",
+  "totalQuestions": 130,
+  "sections": [
+    {
+      "id": "part1",
+      "number": 1,
+      "title": "Phần 1: Chọn cách đọc Hiragana đúng",
+      "shortTitle": "P1: Đọc Hiragana (1–40)",
+      "instruction": "Hãy chọn cách đọc Hiragana đúng nhất cho phần chữ Kanji được gạch chân trong mỗi câu sau.",
+      "range": [
+        1,
+        40
+      ]
+    },
+    {
+      "id": "part2",
+      "number": 2,
+      "title": "Phần 2: Chọn chữ Kanji đúng",
+      "shortTitle": "P2: Chọn Kanji (41–80)",
+      "instruction": "Hãy chọn chữ Kanji đúng nhất tương ứng với phần Hiragana được gạch chân trong mỗi câu sau.",
+      "range": [
+        41,
+        80
+      ]
+    },
+    {
+      "id": "part3",
+      "number": 3,
+      "title": "Phần 3: Bổ sung đầy đủ Âm On & Âm Kun chuẩn N5",
+      "shortTitle": "P3: Âm On & Kun (81–120)",
+      "instruction": "Câu 81–100: Chọn cách đọc Hiragana đúng. Câu 101–120: Chọn chữ Kanji đúng (phủ kín 103 chữ N5).",
+      "range": [
+        81,
+        120
+      ]
+    },
+    {
+      "id": "part4",
+      "number": 4,
+      "title": "Phần 4: Bài đọc hiểu & ứng dụng Kanji",
+      "shortTitle": "P4: Đọc hiểu (121–130)",
+      "instruction": "Đọc kỹ hai đoạn văn ngắn và chọn đáp án đúng (Hiragana hoặc Kanji) cho các từ được đánh số gạch chân.",
+      "range": [
+        121,
+        130
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "passage_1",
+      "title": "Bài đọc 1: わたしの一日 (Một ngày của tôi)",
+      "questionRange": [
+        121,
+        125
+      ],
+      "paragraphs": [
+        "わたしは (121) 毎日 ごぜん しちじに おきます。あさごはんを たべてから、(122) 電車で (123) がっこうへ いきます。",
+        "ごぜんは (124) 日本語を べんきょうします。せんせいは とても やさしい です。ごごは ともだちと (125) えきの ちかくの みせへ いって、ほんを かいます。"
+      ]
+    },
+    {
+      "id": "passage_2",
+      "title": "Bài đọc 2: 休みの日 (Ngày nghỉ)",
+      "questionRange": [
+        126,
+        130
+      ],
+      "paragraphs": [
+        "(126) 先週の にちようびは とても いい (127) てんき でした。わたしは ちちと ははと (128) 山へ いきました。",
+        "やまの なかに おおきい きと (129) 白い はなが たくさん ありました。かわの ちかくで (130) さかなを たべて、おちゃを のみました。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "一日に なんじかん にほんごを べんきょうしますか。",
+      "target": "一日",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "いちにち"
+        },
+        {
+          "label": "B",
+          "text": "いちひ"
+        },
+        {
+          "label": "C",
+          "text": "ひとひ"
+        },
+        {
+          "label": "D",
+          "text": "いつにち"
+        }
+      ],
+      "answer": "A",
+      "answerText": "いちにち"
+    },
+    {
+      "id": 2,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "きょうしつに がくせいが 二人 います。",
+      "target": "二人",
+      "targetStart": 13,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ににん"
+        },
+        {
+          "label": "B",
+          "text": "ふたり"
+        },
+        {
+          "label": "C",
+          "text": "ふたひと"
+        },
+        {
+          "label": "D",
+          "text": "にひと"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ふたり"
+    },
+    {
+      "id": 3,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "わたしの たんじょうびは 三月 です。",
+      "target": "三月",
+      "targetStart": 13,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "さんげつ"
+        },
+        {
+          "label": "B",
+          "text": "みつき"
+        },
+        {
+          "label": "C",
+          "text": "さんがつ"
+        },
+        {
+          "label": "D",
+          "text": "さつき"
+        }
+      ],
+      "answer": "C",
+      "answerText": "さんがつ"
+    },
+    {
+      "id": 4,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "まいにち 四時に おわります。",
+      "target": "四時",
+      "targetStart": 5,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "よんじ"
+        },
+        {
+          "label": "B",
+          "text": "しじ"
+        },
+        {
+          "label": "C",
+          "text": "よじ"
+        },
+        {
+          "label": "D",
+          "text": "よっじ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "よじ"
+    },
+    {
+      "id": 5,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "ここで 五分 まって ください。",
+      "target": "五分",
+      "targetStart": 4,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ごぷん"
+        },
+        {
+          "label": "B",
+          "text": "ごふん"
+        },
+        {
+          "label": "C",
+          "text": "ごぶん"
+        },
+        {
+          "label": "D",
+          "text": "いつふん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ごふん"
+    },
+    {
+      "id": 6,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "この ほんは 六百えんです。",
+      "target": "六百",
+      "targetStart": 7,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ろくひゃく"
+        },
+        {
+          "label": "B",
+          "text": "ろくびゃく"
+        },
+        {
+          "label": "C",
+          "text": "ろぴゃく"
+        },
+        {
+          "label": "D",
+          "text": "ろっぴゃく"
+        }
+      ],
+      "answer": "D",
+      "answerText": "ろっぴゃく"
+    },
+    {
+      "id": 7,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "その くつは 七千えんです。",
+      "target": "七千",
+      "targetStart": 7,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ななせん"
+        },
+        {
+          "label": "B",
+          "text": "ななぜん"
+        },
+        {
+          "label": "C",
+          "text": "しちぜん"
+        },
+        {
+          "label": "D",
+          "text": "なっせん"
+        }
+      ],
+      "answer": "A",
+      "answerText": "ななせん"
+    },
+    {
+      "id": 8,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "あたらしい テレビは 八万円 でした。",
+      "target": "八万円",
+      "targetStart": 11,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "はちばんえん"
+        },
+        {
+          "label": "B",
+          "text": "やまんえん"
+        },
+        {
+          "label": "C",
+          "text": "はちまんえん"
+        },
+        {
+          "label": "D",
+          "text": "はっまんえん"
+        }
+      ],
+      "answer": "C",
+      "answerText": "はちまんえん"
+    },
+    {
+      "id": 9,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "じゅぎょうは 九時半に はじまります。",
+      "target": "九時半",
+      "targetStart": 7,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "きゅうじはん"
+        },
+        {
+          "label": "B",
+          "text": "くじはん"
+        },
+        {
+          "label": "C",
+          "text": "くじばん"
+        },
+        {
+          "label": "D",
+          "text": "ここのじはん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "くじはん"
+    },
+    {
+      "id": 10,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "十日に ともだちと あいます。",
+      "target": "十日",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "じゅうか"
+        },
+        {
+          "label": "B",
+          "text": "とおか"
+        },
+        {
+          "label": "C",
+          "text": "じゅうにち"
+        },
+        {
+          "label": "D",
+          "text": "とおにち"
+        }
+      ],
+      "answer": "B",
+      "answerText": "とおか"
+    },
+    {
+      "id": 11,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "毎日 こうえんを さんぽします。",
+      "target": "毎日",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "まいひ"
+        },
+        {
+          "label": "B",
+          "text": "めいにち"
+        },
+        {
+          "label": "C",
+          "text": "まいにち"
+        },
+        {
+          "label": "D",
+          "text": "まいじつ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "まいにち"
+    },
+    {
+      "id": 12,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "この でんしゃは 東西に はしります。",
+      "target": "東西",
+      "targetStart": 9,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "とうざい"
+        },
+        {
+          "label": "B",
+          "text": "とうせい"
+        },
+        {
+          "label": "C",
+          "text": "ひがしにし"
+        },
+        {
+          "label": "D",
+          "text": "どうさい"
+        }
+      ],
+      "answer": "A",
+      "answerText": "とうざい"
+    },
+    {
+      "id": 13,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "にほんは 南北に ながい くにです。",
+      "target": "南北",
+      "targetStart": 5,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "なんほく"
+        },
+        {
+          "label": "B",
+          "text": "みなみきた"
+        },
+        {
+          "label": "C",
+          "text": "なんぼく"
+        },
+        {
+          "label": "D",
+          "text": "なぼく"
+        }
+      ],
+      "answer": "C",
+      "answerText": "なんぼく"
+    },
+    {
+      "id": 14,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "チンさんは りょうりが とても 上手 です。",
+      "target": "上手",
+      "targetStart": 16,
+      "targetEnd": 18,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "うえて"
+        },
+        {
+          "label": "B",
+          "text": "じょうしゅ"
+        },
+        {
+          "label": "C",
+          "text": "じょうて"
+        },
+        {
+          "label": "D",
+          "text": "じょうず"
+        }
+      ],
+      "answer": "D",
+      "answerText": "じょうず"
+    },
+    {
+      "id": 15,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "左手に かばんを もって います。",
+      "target": "左手",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ひだりて"
+        },
+        {
+          "label": "B",
+          "text": "みぎて"
+        },
+        {
+          "label": "C",
+          "text": "さしゅ"
+        },
+        {
+          "label": "D",
+          "text": "ひたりて"
+        }
+      ],
+      "answer": "A",
+      "answerText": "ひだりて"
+    },
+    {
+      "id": 16,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "ぎんこうは ゆうびんきょくの 右に あります。",
+      "target": "右",
+      "targetStart": 15,
+      "targetEnd": 16,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ひだり"
+        },
+        {
+          "label": "B",
+          "text": "みぎ"
+        },
+        {
+          "label": "C",
+          "text": "うえ"
+        },
+        {
+          "label": "D",
+          "text": "した"
+        }
+      ],
+      "answer": "B",
+      "answerText": "みぎ"
+    },
+    {
+      "id": 17,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "ヤマダさんは にほんごの 先生 です。",
+      "target": "先生",
+      "targetStart": 13,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "さきせい"
+        },
+        {
+          "label": "B",
+          "text": "せんせ"
+        },
+        {
+          "label": "C",
+          "text": "せんせい"
+        },
+        {
+          "label": "D",
+          "text": "ぜんせい"
+        }
+      ],
+      "answer": "C",
+      "answerText": "せんせい"
+    },
+    {
+      "id": 18,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "午前 じゅうじに かいぎが あります。",
+      "target": "午前",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ごまえ"
+        },
+        {
+          "label": "B",
+          "text": "ごぜん"
+        },
+        {
+          "label": "C",
+          "text": "こぜん"
+        },
+        {
+          "label": "D",
+          "text": "ごせん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ごぜん"
+    },
+    {
+      "id": 19,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "午後から としょかんへ いきます。",
+      "target": "午後",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ごあと"
+        },
+        {
+          "label": "B",
+          "text": "ごこう"
+        },
+        {
+          "label": "C",
+          "text": "ごご"
+        },
+        {
+          "label": "D",
+          "text": "こご"
+        }
+      ],
+      "answer": "C",
+      "answerText": "ごご"
+    },
+    {
+      "id": 20,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "リさんは 中国から きました。",
+      "target": "中国",
+      "targetStart": 5,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ちゅうこく"
+        },
+        {
+          "label": "B",
+          "text": "ちゅうごく"
+        },
+        {
+          "label": "C",
+          "text": "なかくに"
+        },
+        {
+          "label": "D",
+          "text": "じゅうごく"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ちゅうごく"
+    },
+    {
+      "id": 21,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "外国へ りょこうしたい です。",
+      "target": "外国",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "がいこく"
+        },
+        {
+          "label": "B",
+          "text": "がいごく"
+        },
+        {
+          "label": "C",
+          "text": "そとくに"
+        },
+        {
+          "label": "D",
+          "text": "かいこく"
+        }
+      ],
+      "answer": "A",
+      "answerText": "がいこく"
+    },
+    {
+      "id": 22,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "さいふの なかに お金が ありません。",
+      "target": "お金",
+      "targetStart": 9,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "おきん"
+        },
+        {
+          "label": "B",
+          "text": "おかね"
+        },
+        {
+          "label": "C",
+          "text": "おがね"
+        },
+        {
+          "label": "D",
+          "text": "おこん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "おかね"
+    },
+    {
+      "id": 23,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "にわに たかい 木が あります。",
+      "target": "木",
+      "targetStart": 8,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "もく"
+        },
+        {
+          "label": "B",
+          "text": "は"
+        },
+        {
+          "label": "C",
+          "text": "き"
+        },
+        {
+          "label": "D",
+          "text": "ほん"
+        }
+      ],
+      "answer": "C",
+      "answerText": "き"
+    },
+    {
+      "id": 24,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "つめたい 水を ください。",
+      "target": "水",
+      "targetStart": 5,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "すい"
+        },
+        {
+          "label": "B",
+          "text": "みず"
+        },
+        {
+          "label": "C",
+          "text": "みす"
+        },
+        {
+          "label": "D",
+          "text": "かわ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "みず"
+    },
+    {
+      "id": 25,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "火に きを つけて ください。",
+      "target": "火",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ひ"
+        },
+        {
+          "label": "B",
+          "text": "か"
+        },
+        {
+          "label": "C",
+          "text": "みず"
+        },
+        {
+          "label": "D",
+          "text": "つち"
+        }
+      ],
+      "answer": "A",
+      "answerText": "ひ"
+    },
+    {
+      "id": 26,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "くつに 土が ついて います。",
+      "target": "土",
+      "targetStart": 4,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ど"
+        },
+        {
+          "label": "B",
+          "text": "と"
+        },
+        {
+          "label": "C",
+          "text": "つち"
+        },
+        {
+          "label": "D",
+          "text": "みち"
+        }
+      ],
+      "answer": "C",
+      "answerText": "つち"
+    },
+    {
+      "id": 27,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "きのうは 大雨 でした。",
+      "target": "大雨",
+      "targetStart": 5,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "だいう"
+        },
+        {
+          "label": "B",
+          "text": "おおあめ"
+        },
+        {
+          "label": "C",
+          "text": "おあめ"
+        },
+        {
+          "label": "D",
+          "text": "おおあま"
+        }
+      ],
+      "answer": "B",
+      "answerText": "おおあめ"
+    },
+    {
+      "id": 28,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "まどから きれいな 山が みえます。",
+      "target": "山",
+      "targetStart": 10,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "さん"
+        },
+        {
+          "label": "B",
+          "text": "かわ"
+        },
+        {
+          "label": "C",
+          "text": "やま"
+        },
+        {
+          "label": "D",
+          "text": "そら"
+        }
+      ],
+      "answer": "C",
+      "answerText": "やま"
+    },
+    {
+      "id": 29,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "この 川で およいで は いけません。",
+      "target": "川",
+      "targetStart": 3,
+      "targetEnd": 4,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "やま"
+        },
+        {
+          "label": "B",
+          "text": "かわ"
+        },
+        {
+          "label": "C",
+          "text": "がわ"
+        },
+        {
+          "label": "D",
+          "text": "せん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "かわ"
+    },
+    {
+      "id": 30,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "きょうは いい 天気 ですね。",
+      "target": "天気",
+      "targetStart": 8,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "でんき"
+        },
+        {
+          "label": "B",
+          "text": "げんき"
+        },
+        {
+          "label": "C",
+          "text": "てんき"
+        },
+        {
+          "label": "D",
+          "text": "てんけ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "てんき"
+    },
+    {
+      "id": 31,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "あおい 空に とりが とんで います。",
+      "target": "空",
+      "targetStart": 4,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "そら"
+        },
+        {
+          "label": "B",
+          "text": "くう"
+        },
+        {
+          "label": "C",
+          "text": "から"
+        },
+        {
+          "label": "D",
+          "text": "あめ"
+        }
+      ],
+      "answer": "A",
+      "answerText": "そら"
+    },
+    {
+      "id": 32,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "今年の なつは とても あつい です。",
+      "target": "今年",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "いまとし"
+        },
+        {
+          "label": "B",
+          "text": "こんねん"
+        },
+        {
+          "label": "C",
+          "text": "ことし"
+        },
+        {
+          "label": "D",
+          "text": "こんとし"
+        }
+      ],
+      "answer": "C",
+      "answerText": "ことし"
+    },
+    {
+      "id": 33,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "ひるやすみの 時間は いちじかん です。",
+      "target": "時間",
+      "targetStart": 7,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "じかん"
+        },
+        {
+          "label": "B",
+          "text": "じけん"
+        },
+        {
+          "label": "C",
+          "text": "ときま"
+        },
+        {
+          "label": "D",
+          "text": "ちかん"
+        }
+      ],
+      "answer": "A",
+      "answerText": "じかん"
+    },
+    {
+      "id": 34,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "来週 にほんごの テストが あります。",
+      "target": "来週",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "せんしゅう"
+        },
+        {
+          "label": "B",
+          "text": "こんしゅう"
+        },
+        {
+          "label": "C",
+          "text": "らいしゅう"
+        },
+        {
+          "label": "D",
+          "text": "まいしゅう"
+        }
+      ],
+      "answer": "C",
+      "answerText": "らいしゅう"
+    },
+    {
+      "id": 35,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "わたしの 父は いしゃ です。",
+      "target": "父",
+      "targetStart": 5,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "はは"
+        },
+        {
+          "label": "B",
+          "text": "ちち"
+        },
+        {
+          "label": "C",
+          "text": "あに"
+        },
+        {
+          "label": "D",
+          "text": "ふ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ちち"
+    },
+    {
+      "id": 36,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "母は まいあさ はやく おきます。",
+      "target": "母",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ちち"
+        },
+        {
+          "label": "B",
+          "text": "あね"
+        },
+        {
+          "label": "C",
+          "text": "はは"
+        },
+        {
+          "label": "D",
+          "text": "ぼ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "はは"
+    },
+    {
+      "id": 37,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "あそこに 男の子が います。",
+      "target": "男の子",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "おとこのこ"
+        },
+        {
+          "label": "B",
+          "text": "おんなのこ"
+        },
+        {
+          "label": "C",
+          "text": "だんのこ"
+        },
+        {
+          "label": "D",
+          "text": "おとこのし"
+        }
+      ],
+      "answer": "A",
+      "answerText": "おとこのこ"
+    },
+    {
+      "id": 38,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "かわいい 女の子が うたって います。",
+      "target": "女の子",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "おとこのこ"
+        },
+        {
+          "label": "B",
+          "text": "おんなのこ"
+        },
+        {
+          "label": "C",
+          "text": "じょのこ"
+        },
+        {
+          "label": "D",
+          "text": "おなのこ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "おんなのこ"
+    },
+    {
+      "id": 39,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "たくさん あるいた ので、足が いたい です。",
+      "target": "足",
+      "targetStart": 13,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "て"
+        },
+        {
+          "label": "B",
+          "text": "みみ"
+        },
+        {
+          "label": "C",
+          "text": "め"
+        },
+        {
+          "label": "D",
+          "text": "あし"
+        }
+      ],
+      "answer": "D",
+      "answerText": "あし"
+    },
+    {
+      "id": 40,
+      "sectionId": "part1",
+      "type": "kanji_to_hira",
+      "sentence": "うさぎは 耳が ながい です。",
+      "target": "耳",
+      "targetStart": 5,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "め"
+        },
+        {
+          "label": "B",
+          "text": "くち"
+        },
+        {
+          "label": "C",
+          "text": "みみ"
+        },
+        {
+          "label": "D",
+          "text": "あし"
+        }
+      ],
+      "answer": "C",
+      "answerText": "みみ"
+    },
+    {
+      "id": 41,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "テーブルの したに ねこが います。",
+      "target": "した",
+      "targetStart": 6,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "上"
+        },
+        {
+          "label": "B",
+          "text": "下"
+        },
+        {
+          "label": "C",
+          "text": "中"
+        },
+        {
+          "label": "D",
+          "text": "外"
+        }
+      ],
+      "answer": "B",
+      "answerText": "下"
+    },
+    {
+      "id": 42,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あの ひとは めが おおきい です。",
+      "target": "め",
+      "targetStart": 7,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "耳"
+        },
+        {
+          "label": "B",
+          "text": "口"
+        },
+        {
+          "label": "C",
+          "text": "目"
+        },
+        {
+          "label": "D",
+          "text": "日"
+        }
+      ],
+      "answer": "C",
+      "answerText": "目"
+    },
+    {
+      "id": 43,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "デパートの いりぐちで まって います。",
+      "target": "いりぐち",
+      "targetStart": 6,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "出口"
+        },
+        {
+          "label": "B",
+          "text": "入口"
+        },
+        {
+          "label": "C",
+          "text": "人口"
+        },
+        {
+          "label": "D",
+          "text": "大口"
+        }
+      ],
+      "answer": "B",
+      "answerText": "入口"
+    },
+    {
+      "id": 44,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "ひがしの でぐちから でて ください。",
+      "target": "でぐち",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "入口"
+        },
+        {
+          "label": "B",
+          "text": "山口"
+        },
+        {
+          "label": "C",
+          "text": "出口"
+        },
+        {
+          "label": "D",
+          "text": "外口"
+        }
+      ],
+      "answer": "C",
+      "answerText": "出口"
+    },
+    {
+      "id": 45,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "まいあさ パンを たべます。",
+      "target": "たべます",
+      "targetStart": 9,
+      "targetEnd": 13,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "飲みます"
+        },
+        {
+          "label": "B",
+          "text": "食べます"
+        },
+        {
+          "label": "C",
+          "text": "買います"
+        },
+        {
+          "label": "D",
+          "text": "見ます"
+        }
+      ],
+      "answer": "B",
+      "answerText": "食べます"
+    },
+    {
+      "id": 46,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "おちゃを のみますか。",
+      "target": "のみます",
+      "targetStart": 5,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "食べます"
+        },
+        {
+          "label": "B",
+          "text": "読みます"
+        },
+        {
+          "label": "C",
+          "text": "飲みます"
+        },
+        {
+          "label": "D",
+          "text": "休みます"
+        }
+      ],
+      "answer": "C",
+      "answerText": "飲みます"
+    },
+    {
+      "id": 47,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "きのうの よる、ははに でんわを かけました。",
+      "target": "でんわ",
+      "targetStart": 12,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "電車"
+        },
+        {
+          "label": "B",
+          "text": "電話"
+        },
+        {
+          "label": "C",
+          "text": "電語"
+        },
+        {
+          "label": "D",
+          "text": "天話"
+        }
+      ],
+      "answer": "B",
+      "answerText": "電話"
+    },
+    {
+      "id": 48,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "もう いちど いいますから、きいて ください。",
+      "target": "いいます",
+      "targetStart": 7,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "話います"
+        },
+        {
+          "label": "B",
+          "text": "語います"
+        },
+        {
+          "label": "C",
+          "text": "言います"
+        },
+        {
+          "label": "D",
+          "text": "書います"
+        }
+      ],
+      "answer": "C",
+      "answerText": "言います"
+    },
+    {
+      "id": 49,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "にほんごは おもしろい です。",
+      "target": "にほんご",
+      "targetStart": 0,
+      "targetEnd": 4,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "日本語"
+        },
+        {
+          "label": "B",
+          "text": "日本話"
+        },
+        {
+          "label": "C",
+          "text": "日本言"
+        },
+        {
+          "label": "D",
+          "text": "日木語"
+        }
+      ],
+      "answer": "A",
+      "answerText": "日本語"
+    },
+    {
+      "id": 50,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "まいにち じてんしゃで がっこうへ いきます。",
+      "target": "がっこう",
+      "targetStart": 12,
+      "targetEnd": 16,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "学社"
+        },
+        {
+          "label": "B",
+          "text": "大学"
+        },
+        {
+          "label": "C",
+          "text": "学校"
+        },
+        {
+          "label": "D",
+          "text": "校学"
+        }
+      ],
+      "answer": "C",
+      "answerText": "学校"
+    },
+    {
+      "id": 51,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "よる、へやで ほんを よみます。",
+      "target": "よみます",
+      "targetStart": 11,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "書きます"
+        },
+        {
+          "label": "B",
+          "text": "読みます"
+        },
+        {
+          "label": "C",
+          "text": "聞きます"
+        },
+        {
+          "label": "D",
+          "text": "話します"
+        }
+      ],
+      "answer": "B",
+      "answerText": "読みます"
+    },
+    {
+      "id": 52,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "ここに なまえを かきます。",
+      "target": "かきます",
+      "targetStart": 9,
+      "targetEnd": 13,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "読みます"
+        },
+        {
+          "label": "B",
+          "text": "買います"
+        },
+        {
+          "label": "C",
+          "text": "書きます"
+        },
+        {
+          "label": "D",
+          "text": "聞きます"
+        }
+      ],
+      "answer": "C",
+      "answerText": "書きます"
+    },
+    {
+      "id": 53,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あした スーパーへ いきます。",
+      "target": "いきます",
+      "targetStart": 10,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "来ます"
+        },
+        {
+          "label": "B",
+          "text": "行きます"
+        },
+        {
+          "label": "C",
+          "text": "立ちます"
+        },
+        {
+          "label": "D",
+          "text": "出ます"
+        }
+      ],
+      "answer": "B",
+      "answerText": "行きます"
+    },
+    {
+      "id": 54,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "せんせいが きた ので、みんな たちます。",
+      "target": "たちます",
+      "targetStart": 16,
+      "targetEnd": 20,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "立ちます"
+        },
+        {
+          "label": "B",
+          "text": "行きます"
+        },
+        {
+          "label": "C",
+          "text": "入ります"
+        },
+        {
+          "label": "D",
+          "text": "出ます"
+        }
+      ],
+      "answer": "A",
+      "answerText": "立ちます"
+    },
+    {
+      "id": 55,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "にちようびは やすみ です。",
+      "target": "やすみ",
+      "targetStart": 7,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "読み"
+        },
+        {
+          "label": "B",
+          "text": "休み"
+        },
+        {
+          "label": "C",
+          "text": "体み"
+        },
+        {
+          "label": "D",
+          "text": "木み"
+        }
+      ],
+      "answer": "B",
+      "answerText": "休み"
+    },
+    {
+      "id": 56,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "ちちの かいしゃは えきの ちかく に あります。",
+      "target": "かいしゃ",
+      "targetStart": 4,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "社会"
+        },
+        {
+          "label": "B",
+          "text": "会社"
+        },
+        {
+          "label": "C",
+          "text": "会校"
+        },
+        {
+          "label": "D",
+          "text": "社店"
+        }
+      ],
+      "answer": "B",
+      "answerText": "会社"
+    },
+    {
+      "id": 57,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "おんがくを ききます。",
+      "target": "ききます",
+      "targetStart": 6,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "見ます"
+        },
+        {
+          "label": "B",
+          "text": "読みます"
+        },
+        {
+          "label": "C",
+          "text": "聞きます"
+        },
+        {
+          "label": "D",
+          "text": "言います"
+        }
+      ],
+      "answer": "C",
+      "answerText": "聞きます"
+    },
+    {
+      "id": 58,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "こんばん テレビを みます。",
+      "target": "みます",
+      "targetStart": 10,
+      "targetEnd": 13,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "見ます"
+        },
+        {
+          "label": "B",
+          "text": "目ます"
+        },
+        {
+          "label": "C",
+          "text": "買ます"
+        },
+        {
+          "label": "D",
+          "text": "聞ます"
+        }
+      ],
+      "answer": "A",
+      "answerText": "見ます"
+    },
+    {
+      "id": 59,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "まいあさ しんぶんを よみます。",
+      "target": "しんぶん",
+      "targetStart": 5,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "新本"
+        },
+        {
+          "label": "B",
+          "text": "新聞"
+        },
+        {
+          "label": "C",
+          "text": "古聞"
+        },
+        {
+          "label": "D",
+          "text": "新見"
+        }
+      ],
+      "answer": "B",
+      "answerText": "新聞"
+    },
+    {
+      "id": 60,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "この おてらは とても ふるい です。",
+      "target": "ふるい",
+      "targetStart": 12,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "新い"
+        },
+        {
+          "label": "B",
+          "text": "右い"
+        },
+        {
+          "label": "C",
+          "text": "古い"
+        },
+        {
+          "label": "D",
+          "text": "高い"
+        }
+      ],
+      "answer": "C",
+      "answerText": "古い"
+    },
+    {
+      "id": 61,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "その はこは ちいさい です。",
+      "target": "ちいさい",
+      "targetStart": 7,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "少さい"
+        },
+        {
+          "label": "B",
+          "text": "小さい"
+        },
+        {
+          "label": "C",
+          "text": "少ない"
+        },
+        {
+          "label": "D",
+          "text": "大きい"
+        }
+      ],
+      "answer": "B",
+      "answerText": "小さい"
+    },
+    {
+      "id": 62,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "にほんごが すこし わかります。",
+      "target": "すこし",
+      "targetStart": 6,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "小し"
+        },
+        {
+          "label": "B",
+          "text": "多し"
+        },
+        {
+          "label": "C",
+          "text": "少し"
+        },
+        {
+          "label": "D",
+          "text": "安し"
+        }
+      ],
+      "answer": "C",
+      "answerText": "少し"
+    },
+    {
+      "id": 63,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "きょうは ひとが おおい です。",
+      "target": "おおい",
+      "targetStart": 9,
+      "targetEnd": 12,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "多い"
+        },
+        {
+          "label": "B",
+          "text": "大きい"
+        },
+        {
+          "label": "C",
+          "text": "少ない"
+        },
+        {
+          "label": "D",
+          "text": "長い"
+        }
+      ],
+      "answer": "A",
+      "answerText": "多い"
+    },
+    {
+      "id": 64,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "この カメラは ちょっと たかい です。",
+      "target": "たかい",
+      "targetStart": 13,
+      "targetEnd": 16,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "安い"
+        },
+        {
+          "label": "B",
+          "text": "古い"
+        },
+        {
+          "label": "C",
+          "text": "高い"
+        },
+        {
+          "label": "D",
+          "text": "白い"
+        }
+      ],
+      "answer": "C",
+      "answerText": "高い"
+    },
+    {
+      "id": 65,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あの みせの りんごは やすい です。",
+      "target": "やすい",
+      "targetStart": 12,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "高い"
+        },
+        {
+          "label": "B",
+          "text": "安い"
+        },
+        {
+          "label": "C",
+          "text": "女い"
+        },
+        {
+          "label": "D",
+          "text": "新い"
+        }
+      ],
+      "answer": "B",
+      "answerText": "安い"
+    },
+    {
+      "id": 66,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "えきまで あるいて じゅっぷん です。",
+      "target": "えき",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "駅"
+        },
+        {
+          "label": "B",
+          "text": "店"
+        },
+        {
+          "label": "C",
+          "text": "車"
+        },
+        {
+          "label": "D",
+          "text": "道"
+        }
+      ],
+      "answer": "A",
+      "answerText": "駅"
+    },
+    {
+      "id": 67,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あの みせで パンを かいました。",
+      "target": "みせ",
+      "targetStart": 3,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "駅"
+        },
+        {
+          "label": "B",
+          "text": "社"
+        },
+        {
+          "label": "C",
+          "text": "店"
+        },
+        {
+          "label": "D",
+          "text": "校"
+        }
+      ],
+      "answer": "C",
+      "answerText": "店"
+    },
+    {
+      "id": 68,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あたらしい くつを かいます。",
+      "target": "かいます",
+      "targetStart": 10,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "書います"
+        },
+        {
+          "label": "B",
+          "text": "買います"
+        },
+        {
+          "label": "C",
+          "text": "見います"
+        },
+        {
+          "label": "D",
+          "text": "会います"
+        }
+      ],
+      "answer": "B",
+      "answerText": "買います"
+    },
+    {
+      "id": 69,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あさごはんに なにを たべましたか。",
+      "target": "なに",
+      "targetStart": 7,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "何"
+        },
+        {
+          "label": "B",
+          "text": "行"
+        },
+        {
+          "label": "C",
+          "text": "休"
+        },
+        {
+          "label": "D",
+          "text": "今"
+        }
+      ],
+      "answer": "A",
+      "answerText": "何"
+    },
+    {
+      "id": 70,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "でんしゃで かいしゃへ いきます。",
+      "target": "でんしゃ",
+      "targetStart": 0,
+      "targetEnd": 4,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "電話"
+        },
+        {
+          "label": "B",
+          "text": "電車"
+        },
+        {
+          "label": "C",
+          "text": "天車"
+        },
+        {
+          "label": "D",
+          "text": "電駅"
+        }
+      ],
+      "answer": "B",
+      "answerText": "電車"
+    },
+    {
+      "id": 71,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "わたしは さかなが すき です。",
+      "target": "さかな",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "花"
+        },
+        {
+          "label": "B",
+          "text": "魚"
+        },
+        {
+          "label": "C",
+          "text": "雨"
+        },
+        {
+          "label": "D",
+          "text": "水"
+        }
+      ],
+      "answer": "B",
+      "answerText": "魚"
+    },
+    {
+      "id": 72,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "にちようびに ともだちと えいがを みます。",
+      "target": "ともだち",
+      "targetStart": 7,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "右だち"
+        },
+        {
+          "label": "B",
+          "text": "左だち"
+        },
+        {
+          "label": "C",
+          "text": "友だち"
+        },
+        {
+          "label": "D",
+          "text": "父だち"
+        }
+      ],
+      "answer": "C",
+      "answerText": "友だち"
+    },
+    {
+      "id": 73,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "この みちを まっすぐ いって ください。",
+      "target": "みち",
+      "targetStart": 3,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "週"
+        },
+        {
+          "label": "B",
+          "text": "道"
+        },
+        {
+          "label": "C",
+          "text": "車"
+        },
+        {
+          "label": "D",
+          "text": "川"
+        }
+      ],
+      "answer": "B",
+      "answerText": "道"
+    },
+    {
+      "id": 74,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "おなまえは なん ですか。",
+      "target": "なまえ",
+      "targetStart": 1,
+      "targetEnd": 4,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "名前"
+        },
+        {
+          "label": "B",
+          "text": "名後"
+        },
+        {
+          "label": "C",
+          "text": "夕前"
+        },
+        {
+          "label": "D",
+          "text": "多前"
+        }
+      ],
+      "answer": "A",
+      "answerText": "名前"
+    },
+    {
+      "id": 75,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "しろい シャツを きました。",
+      "target": "しろい",
+      "targetStart": 0,
+      "targetEnd": 3,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "百い"
+        },
+        {
+          "label": "B",
+          "text": "日い"
+        },
+        {
+          "label": "C",
+          "text": "白い"
+        },
+        {
+          "label": "D",
+          "text": "目い"
+        }
+      ],
+      "answer": "C",
+      "answerText": "白い"
+    },
+    {
+      "id": 76,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "こうえんに きれいな はなが さいて います。",
+      "target": "はな",
+      "targetStart": 11,
+      "targetEnd": 13,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "木"
+        },
+        {
+          "label": "B",
+          "text": "花"
+        },
+        {
+          "label": "C",
+          "text": "魚"
+        },
+        {
+          "label": "D",
+          "text": "空"
+        }
+      ],
+      "answer": "B",
+      "answerText": "花"
+    },
+    {
+      "id": 77,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あの かわは とても ながい です。",
+      "target": "ながい",
+      "targetStart": 11,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "高い"
+        },
+        {
+          "label": "B",
+          "text": "長い"
+        },
+        {
+          "label": "C",
+          "text": "多い"
+        },
+        {
+          "label": "D",
+          "text": "古い"
+        }
+      ],
+      "answer": "B",
+      "answerText": "長い"
+    },
+    {
+      "id": 78,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "あには とうきょうの だいがくに かよって います。",
+      "target": "だいがく",
+      "targetStart": 11,
+      "targetEnd": 15,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "大学"
+        },
+        {
+          "label": "B",
+          "text": "小学"
+        },
+        {
+          "label": "C",
+          "text": "大校"
+        },
+        {
+          "label": "D",
+          "text": "学校"
+        }
+      ],
+      "answer": "A",
+      "answerText": "大学"
+    },
+    {
+      "id": 79,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "この まちには がいこくじんが おおい です。",
+      "target": "がいこくじん",
+      "targetStart": 8,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "中国人"
+        },
+        {
+          "label": "B",
+          "text": "外国人"
+        },
+        {
+          "label": "C",
+          "text": "外大人"
+        },
+        {
+          "label": "D",
+          "text": "外国子"
+        }
+      ],
+      "answer": "B",
+      "answerText": "外国人"
+    },
+    {
+      "id": 80,
+      "sectionId": "part2",
+      "type": "hira_to_kanji",
+      "sentence": "こんしゅうの どようびは ひま ですか。",
+      "target": "こんしゅう",
+      "targetStart": 0,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "来週"
+        },
+        {
+          "label": "B",
+          "text": "先週"
+        },
+        {
+          "label": "C",
+          "text": "毎週"
+        },
+        {
+          "label": "D",
+          "text": "今週"
+        }
+      ],
+      "answer": "D",
+      "answerText": "今週"
+    },
+    {
+      "id": 81,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "この へやは 東に まどが あります。",
+      "target": "東",
+      "targetStart": 7,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ひがし"
+        },
+        {
+          "label": "B",
+          "text": "にし"
+        },
+        {
+          "label": "C",
+          "text": "みなみ"
+        },
+        {
+          "label": "D",
+          "text": "きた"
+        }
+      ],
+      "answer": "A",
+      "answerText": "ひがし"
+    },
+    {
+      "id": 82,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "たいようは 西に しずみます。",
+      "target": "西",
+      "targetStart": 6,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ひがし"
+        },
+        {
+          "label": "B",
+          "text": "にし"
+        },
+        {
+          "label": "C",
+          "text": "きた"
+        },
+        {
+          "label": "D",
+          "text": "みなみ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "にし"
+    },
+    {
+      "id": 83,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "南の かぜが ふいて います。",
+      "target": "南",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "きた"
+        },
+        {
+          "label": "B",
+          "text": "ひがし"
+        },
+        {
+          "label": "C",
+          "text": "みなみ"
+        },
+        {
+          "label": "D",
+          "text": "にし"
+        }
+      ],
+      "answer": "C",
+      "answerText": "みなみ"
+    },
+    {
+      "id": 84,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "ほっかいどうは にほんの 北に あります。",
+      "target": "北",
+      "targetStart": 13,
+      "targetEnd": 14,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "みなみ"
+        },
+        {
+          "label": "B",
+          "text": "にし"
+        },
+        {
+          "label": "C",
+          "text": "ひがし"
+        },
+        {
+          "label": "D",
+          "text": "きた"
+        }
+      ],
+      "answer": "D",
+      "answerText": "きた"
+    },
+    {
+      "id": 85,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "つくえの 上に ほんが あります。",
+      "target": "上",
+      "targetStart": 5,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "うえ"
+        },
+        {
+          "label": "B",
+          "text": "した"
+        },
+        {
+          "label": "C",
+          "text": "なか"
+        },
+        {
+          "label": "D",
+          "text": "そと"
+        }
+      ],
+      "answer": "A",
+      "answerText": "うえ"
+    },
+    {
+      "id": 86,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "えきの 後に こうえんが あります。",
+      "target": "後",
+      "targetStart": 4,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "まえ"
+        },
+        {
+          "label": "B",
+          "text": "うしろ"
+        },
+        {
+          "label": "C",
+          "text": "みぎ"
+        },
+        {
+          "label": "D",
+          "text": "ひだり"
+        }
+      ],
+      "answer": "B",
+      "answerText": "うしろ"
+    },
+    {
+      "id": 87,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "かばんの 中に さいふが あります。",
+      "target": "中",
+      "targetStart": 5,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "そと"
+        },
+        {
+          "label": "B",
+          "text": "うえ"
+        },
+        {
+          "label": "C",
+          "text": "なか"
+        },
+        {
+          "label": "D",
+          "text": "した"
+        }
+      ],
+      "answer": "C",
+      "answerText": "なか"
+    },
+    {
+      "id": 88,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "外は とても さむい です。",
+      "target": "外",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "なか"
+        },
+        {
+          "label": "B",
+          "text": "まえ"
+        },
+        {
+          "label": "C",
+          "text": "うしろ"
+        },
+        {
+          "label": "D",
+          "text": "そと"
+        }
+      ],
+      "answer": "D",
+      "answerText": "そと"
+    },
+    {
+      "id": 89,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "お先に しつれいします。",
+      "target": "先",
+      "targetStart": 1,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "さき"
+        },
+        {
+          "label": "B",
+          "text": "まえ"
+        },
+        {
+          "label": "C",
+          "text": "あと"
+        },
+        {
+          "label": "D",
+          "text": "せん"
+        }
+      ],
+      "answer": "A",
+      "answerText": "さき"
+    },
+    {
+      "id": 90,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "今 なんじ ですか。",
+      "target": "今",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "こん"
+        },
+        {
+          "label": "B",
+          "text": "いま"
+        },
+        {
+          "label": "C",
+          "text": "きょう"
+        },
+        {
+          "label": "D",
+          "text": "とき"
+        }
+      ],
+      "answer": "B",
+      "answerText": "いま"
+    },
+    {
+      "id": 91,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "ぎんこうと ゆうびんきょくの 間に みせが あります。",
+      "target": "間",
+      "targetStart": 15,
+      "targetEnd": 16,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "かん"
+        },
+        {
+          "label": "B",
+          "text": "なか"
+        },
+        {
+          "label": "C",
+          "text": "あいだ"
+        },
+        {
+          "label": "D",
+          "text": "まえ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "あいだ"
+    },
+    {
+      "id": 92,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "ひまな 時、おんがくを ききます。",
+      "target": "時",
+      "targetStart": 4,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "とき"
+        },
+        {
+          "label": "B",
+          "text": "じ"
+        },
+        {
+          "label": "C",
+          "text": "ひ"
+        },
+        {
+          "label": "D",
+          "text": "いま"
+        }
+      ],
+      "answer": "A",
+      "answerText": "とき"
+    },
+    {
+      "id": 93,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "えいごが 分かりますか。",
+      "target": "分かります",
+      "targetStart": 5,
+      "targetEnd": 10,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ぶんかります"
+        },
+        {
+          "label": "B",
+          "text": "ふんかります"
+        },
+        {
+          "label": "C",
+          "text": "かかります"
+        },
+        {
+          "label": "D",
+          "text": "わかります"
+        }
+      ],
+      "answer": "D",
+      "answerText": "わかります"
+    },
+    {
+      "id": 94,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "あしたは たのしい 日に なります。",
+      "target": "日",
+      "targetStart": 10,
+      "targetEnd": 11,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "にち"
+        },
+        {
+          "label": "B",
+          "text": "ひ"
+        },
+        {
+          "label": "C",
+          "text": "か"
+        },
+        {
+          "label": "D",
+          "text": "つき"
+        }
+      ],
+      "answer": "B",
+      "answerText": "ひ"
+    },
+    {
+      "id": 95,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "こんばんの 月は きれい ですね。",
+      "target": "月",
+      "targetStart": 6,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "がつ"
+        },
+        {
+          "label": "B",
+          "text": "げつ"
+        },
+        {
+          "label": "C",
+          "text": "つき"
+        },
+        {
+          "label": "D",
+          "text": "ひ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "つき"
+    },
+    {
+      "id": 96,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "今月の にじゅうにちに テストが あります。",
+      "target": "今月",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "こんげつ"
+        },
+        {
+          "label": "B",
+          "text": "こんがつ"
+        },
+        {
+          "label": "C",
+          "text": "いまつき"
+        },
+        {
+          "label": "D",
+          "text": "こげつ"
+        }
+      ],
+      "answer": "A",
+      "answerText": "こんげつ"
+    },
+    {
+      "id": 97,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "来年 にほんへ いきます。",
+      "target": "来年",
+      "targetStart": 0,
+      "targetEnd": 2,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "らいとし"
+        },
+        {
+          "label": "B",
+          "text": "らいねん"
+        },
+        {
+          "label": "C",
+          "text": "きねん"
+        },
+        {
+          "label": "D",
+          "text": "せんねん"
+        }
+      ],
+      "answer": "B",
+      "answerText": "らいねん"
+    },
+    {
+      "id": 98,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "おばあさんは 年を とりました。",
+      "target": "年",
+      "targetStart": 7,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "ねん"
+        },
+        {
+          "label": "B",
+          "text": "とき"
+        },
+        {
+          "label": "C",
+          "text": "ひ"
+        },
+        {
+          "label": "D",
+          "text": "とし"
+        }
+      ],
+      "answer": "D",
+      "answerText": "とし"
+    },
+    {
+      "id": 99,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "金ようびに ともだちと あいます。",
+      "target": "金",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "きん"
+        },
+        {
+          "label": "B",
+          "text": "かね"
+        },
+        {
+          "label": "C",
+          "text": "こん"
+        },
+        {
+          "label": "D",
+          "text": "ぎん"
+        }
+      ],
+      "answer": "A",
+      "answerText": "きん"
+    },
+    {
+      "id": 100,
+      "sectionId": "part3",
+      "type": "kanji_to_hira",
+      "sentence": "水ようびは しごとが やすみ です。",
+      "target": "水",
+      "targetStart": 0,
+      "targetEnd": 1,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "みず"
+        },
+        {
+          "label": "B",
+          "text": "もく"
+        },
+        {
+          "label": "C",
+          "text": "すい"
+        },
+        {
+          "label": "D",
+          "text": "ど"
+        }
+      ],
+      "answer": "C",
+      "answerText": "すい"
+    },
+    {
+      "id": 101,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "あの ひとは だれ ですか。",
+      "target": "ひと",
+      "targetStart": 3,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "人"
+        },
+        {
+          "label": "B",
+          "text": "入"
+        },
+        {
+          "label": "C",
+          "text": "大"
+        },
+        {
+          "label": "D",
+          "text": "子"
+        }
+      ],
+      "answer": "A",
+      "answerText": "人"
+    },
+    {
+      "id": 102,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "かぞくは さんにん です。",
+      "target": "さんにん",
+      "targetStart": 5,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "二人"
+        },
+        {
+          "label": "B",
+          "text": "三人"
+        },
+        {
+          "label": "C",
+          "text": "三入"
+        },
+        {
+          "label": "D",
+          "text": "四人"
+        }
+      ],
+      "answer": "B",
+      "answerText": "三人"
+    },
+    {
+      "id": 103,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "わたしは ハノイで うまれました。",
+      "target": "うまれました",
+      "targetStart": 10,
+      "targetEnd": 16,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "来まれました"
+        },
+        {
+          "label": "B",
+          "text": "出まれました"
+        },
+        {
+          "label": "C",
+          "text": "生まれました"
+        },
+        {
+          "label": "D",
+          "text": "先まれました"
+        }
+      ],
+      "answer": "C",
+      "answerText": "生まれました"
+    },
+    {
+      "id": 104,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "ともだちと にほんごで はなします。",
+      "target": "はなします",
+      "targetStart": 12,
+      "targetEnd": 17,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "言します"
+        },
+        {
+          "label": "B",
+          "text": "語します"
+        },
+        {
+          "label": "C",
+          "text": "読します"
+        },
+        {
+          "label": "D",
+          "text": "話します"
+        }
+      ],
+      "answer": "D",
+      "answerText": "話します"
+    },
+    {
+      "id": 105,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "あした ともだちが きます。",
+      "target": "きます",
+      "targetStart": 10,
+      "targetEnd": 13,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "来ます"
+        },
+        {
+          "label": "B",
+          "text": "行ます"
+        },
+        {
+          "label": "C",
+          "text": "木ます"
+        },
+        {
+          "label": "D",
+          "text": "本ます"
+        }
+      ],
+      "answer": "A",
+      "answerText": "来ます"
+    },
+    {
+      "id": 106,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "にちようびに せんせいに あいます。",
+      "target": "あいます",
+      "targetStart": 13,
+      "targetEnd": 17,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "買います"
+        },
+        {
+          "label": "B",
+          "text": "会います"
+        },
+        {
+          "label": "C",
+          "text": "言います"
+        },
+        {
+          "label": "D",
+          "text": "見います"
+        }
+      ],
+      "answer": "B",
+      "answerText": "会います"
+    },
+    {
+      "id": 107,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "へやに はいります。",
+      "target": "はいります",
+      "targetStart": 4,
+      "targetEnd": 9,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "出ります"
+        },
+        {
+          "label": "B",
+          "text": "人ります"
+        },
+        {
+          "label": "C",
+          "text": "入ります"
+        },
+        {
+          "label": "D",
+          "text": "立ちます"
+        }
+      ],
+      "answer": "C",
+      "answerText": "入ります"
+    },
+    {
+      "id": 108,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "あたらしい かばんを かいました。",
+      "target": "あたらしい",
+      "targetStart": 0,
+      "targetEnd": 5,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "新しい"
+        },
+        {
+          "label": "B",
+          "text": "古しい"
+        },
+        {
+          "label": "C",
+          "text": "高い"
+        },
+        {
+          "label": "D",
+          "text": "安しい"
+        }
+      ],
+      "answer": "A",
+      "answerText": "新しい"
+    },
+    {
+      "id": 109,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "あなたの くには どこ ですか。",
+      "target": "くに",
+      "targetStart": 5,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "円"
+        },
+        {
+          "label": "B",
+          "text": "口"
+        },
+        {
+          "label": "C",
+          "text": "四"
+        },
+        {
+          "label": "D",
+          "text": "国"
+        }
+      ],
+      "answer": "D",
+      "answerText": "国"
+    },
+    {
+      "id": 110,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "くるまで かいしゃへ いきます。",
+      "target": "くるま",
+      "targetStart": 0,
+      "targetEnd": 3,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "東"
+        },
+        {
+          "label": "B",
+          "text": "車"
+        },
+        {
+          "label": "C",
+          "text": "電"
+        },
+        {
+          "label": "D",
+          "text": "道"
+        }
+      ],
+      "answer": "B",
+      "answerText": "車"
+    },
+    {
+      "id": 111,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "いま なんじ ですか。",
+      "target": "なんじ",
+      "targetStart": 3,
+      "targetEnd": 6,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "今時"
+        },
+        {
+          "label": "B",
+          "text": "何間"
+        },
+        {
+          "label": "C",
+          "text": "何時"
+        },
+        {
+          "label": "D",
+          "text": "何日"
+        }
+      ],
+      "answer": "C",
+      "answerText": "何時"
+    },
+    {
+      "id": 112,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "りんごを ひとつ ください。",
+      "target": "ひとつ",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "一つ"
+        },
+        {
+          "label": "B",
+          "text": "二つ"
+        },
+        {
+          "label": "C",
+          "text": "三つ"
+        },
+        {
+          "label": "D",
+          "text": "人つ"
+        }
+      ],
+      "answer": "A",
+      "answerText": "一つ"
+    },
+    {
+      "id": 113,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "にがつは とても さむい です。",
+      "target": "にがつ",
+      "targetStart": 0,
+      "targetEnd": 3,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "一月"
+        },
+        {
+          "label": "B",
+          "text": "二月"
+        },
+        {
+          "label": "C",
+          "text": "三月"
+        },
+        {
+          "label": "D",
+          "text": "二日"
+        }
+      ],
+      "answer": "B",
+      "answerText": "二月"
+    },
+    {
+      "id": 114,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "みかんを みっつ かいました。",
+      "target": "みっつ",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "二つ"
+        },
+        {
+          "label": "B",
+          "text": "四つ"
+        },
+        {
+          "label": "C",
+          "text": "三つ"
+        },
+        {
+          "label": "D",
+          "text": "五つ"
+        }
+      ],
+      "answer": "C",
+      "answerText": "三つ"
+    },
+    {
+      "id": 115,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "しがつに がっこうが はじまります。",
+      "target": "しがつ",
+      "targetStart": 0,
+      "targetEnd": 3,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "三月"
+        },
+        {
+          "label": "B",
+          "text": "七月"
+        },
+        {
+          "label": "C",
+          "text": "四日"
+        },
+        {
+          "label": "D",
+          "text": "四月"
+        }
+      ],
+      "answer": "D",
+      "answerText": "四月"
+    },
+    {
+      "id": 116,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "たまごが いつつ あります。",
+      "target": "いつつ",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "五つ"
+        },
+        {
+          "label": "B",
+          "text": "四つ"
+        },
+        {
+          "label": "C",
+          "text": "六つ"
+        },
+        {
+          "label": "D",
+          "text": "九つ"
+        }
+      ],
+      "answer": "A",
+      "answerText": "五つ"
+    },
+    {
+      "id": 117,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "むっつの はこを はこびます。",
+      "target": "むっつ",
+      "targetStart": 0,
+      "targetEnd": 3,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "五つ"
+        },
+        {
+          "label": "B",
+          "text": "六つ"
+        },
+        {
+          "label": "C",
+          "text": "八つ"
+        },
+        {
+          "label": "D",
+          "text": "七つ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "六つ"
+    },
+    {
+      "id": 118,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "まいあさ しちじに おきます。",
+      "target": "しちじ",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "四時"
+        },
+        {
+          "label": "B",
+          "text": "九時"
+        },
+        {
+          "label": "C",
+          "text": "七時"
+        },
+        {
+          "label": "D",
+          "text": "十時"
+        }
+      ],
+      "answer": "C",
+      "answerText": "七時"
+    },
+    {
+      "id": 119,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "ケーキが やっつ あります。",
+      "target": "やっつ",
+      "targetStart": 5,
+      "targetEnd": 8,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "四つ"
+        },
+        {
+          "label": "B",
+          "text": "六つ"
+        },
+        {
+          "label": "C",
+          "text": "九つ"
+        },
+        {
+          "label": "D",
+          "text": "八つ"
+        }
+      ],
+      "answer": "D",
+      "answerText": "八つ"
+    },
+    {
+      "id": 120,
+      "sectionId": "part3",
+      "type": "hira_to_kanji",
+      "sentence": "よる じゅうじに ねます。",
+      "target": "じゅうじ",
+      "targetStart": 3,
+      "targetEnd": 7,
+      "passageId": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "十時"
+        },
+        {
+          "label": "B",
+          "text": "九時"
+        },
+        {
+          "label": "C",
+          "text": "七時"
+        },
+        {
+          "label": "D",
+          "text": "十日"
+        }
+      ],
+      "answer": "A",
+      "answerText": "十時"
+    },
+    {
+      "id": 121,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 毎日:",
+      "target": "毎日",
+      "targetStart": 23,
+      "targetEnd": 25,
+      "passageId": "passage_1",
+      "options": [
+        {
+          "label": "A",
+          "text": "まいひ"
+        },
+        {
+          "label": "B",
+          "text": "まいにち"
+        },
+        {
+          "label": "C",
+          "text": "めいにち"
+        },
+        {
+          "label": "D",
+          "text": "まいじつ"
+        }
+      ],
+      "answer": "B",
+      "answerText": "まいにち"
+    },
+    {
+      "id": 122,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 電車:",
+      "target": "電車",
+      "targetStart": 23,
+      "targetEnd": 25,
+      "passageId": "passage_1",
+      "options": [
+        {
+          "label": "A",
+          "text": "でんわ"
+        },
+        {
+          "label": "B",
+          "text": "てんしゃ"
+        },
+        {
+          "label": "C",
+          "text": "でんしゃ"
+        },
+        {
+          "label": "D",
+          "text": "でんくるま"
+        }
+      ],
+      "answer": "C",
+      "answerText": "でんしゃ"
+    },
+    {
+      "id": 123,
+      "sectionId": "part4",
+      "type": "hira_to_kanji",
+      "sentence": "Chọn chữ Kanji đúng của がっこう:",
+      "target": "がっこう",
+      "targetStart": 24,
+      "targetEnd": 28,
+      "passageId": "passage_1",
+      "options": [
+        {
+          "label": "A",
+          "text": "会社"
+        },
+        {
+          "label": "B",
+          "text": "学校"
+        },
+        {
+          "label": "C",
+          "text": "大学"
+        },
+        {
+          "label": "D",
+          "text": "学店"
+        }
+      ],
+      "answer": "B",
+      "answerText": "学校"
+    },
+    {
+      "id": 124,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 日本語:",
+      "target": "日本語",
+      "targetStart": 23,
+      "targetEnd": 26,
+      "passageId": "passage_1",
+      "options": [
+        {
+          "label": "A",
+          "text": "にほんご"
+        },
+        {
+          "label": "B",
+          "text": "にちほんご"
+        },
+        {
+          "label": "C",
+          "text": "にっぽんわ"
+        },
+        {
+          "label": "D",
+          "text": "ひもとご"
+        }
+      ],
+      "answer": "A",
+      "answerText": "にほんご"
+    },
+    {
+      "id": 125,
+      "sectionId": "part4",
+      "type": "hira_to_kanji",
+      "sentence": "Chọn chữ Kanji đúng của えき:",
+      "target": "えき",
+      "targetStart": 24,
+      "targetEnd": 26,
+      "passageId": "passage_1",
+      "options": [
+        {
+          "label": "A",
+          "text": "店"
+        },
+        {
+          "label": "B",
+          "text": "社"
+        },
+        {
+          "label": "C",
+          "text": "道"
+        },
+        {
+          "label": "D",
+          "text": "駅"
+        }
+      ],
+      "answer": "D",
+      "answerText": "駅"
+    },
+    {
+      "id": 126,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 先週:",
+      "target": "先週",
+      "targetStart": 23,
+      "targetEnd": 25,
+      "passageId": "passage_2",
+      "options": [
+        {
+          "label": "A",
+          "text": "こんしゅう"
+        },
+        {
+          "label": "B",
+          "text": "らいしゅう"
+        },
+        {
+          "label": "C",
+          "text": "せんしゅう"
+        },
+        {
+          "label": "D",
+          "text": "さきしゅう"
+        }
+      ],
+      "answer": "C",
+      "answerText": "せんしゅう"
+    },
+    {
+      "id": 127,
+      "sectionId": "part4",
+      "type": "hira_to_kanji",
+      "sentence": "Chọn chữ Kanji đúng của てんき:",
+      "target": "てんき",
+      "targetStart": 24,
+      "targetEnd": 27,
+      "passageId": "passage_2",
+      "options": [
+        {
+          "label": "A",
+          "text": "電気"
+        },
+        {
+          "label": "B",
+          "text": "天気"
+        },
+        {
+          "label": "C",
+          "text": "大気"
+        },
+        {
+          "label": "D",
+          "text": "空気"
+        }
+      ],
+      "answer": "B",
+      "answerText": "天気"
+    },
+    {
+      "id": 128,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 山:",
+      "target": "山",
+      "targetStart": 23,
+      "targetEnd": 24,
+      "passageId": "passage_2",
+      "options": [
+        {
+          "label": "A",
+          "text": "かわ"
+        },
+        {
+          "label": "B",
+          "text": "そら"
+        },
+        {
+          "label": "C",
+          "text": "やま"
+        },
+        {
+          "label": "D",
+          "text": "さん"
+        }
+      ],
+      "answer": "C",
+      "answerText": "やま"
+    },
+    {
+      "id": 129,
+      "sectionId": "part4",
+      "type": "kanji_to_hira",
+      "sentence": "Chọn cách đọc đúng của 白い:",
+      "target": "白い",
+      "targetStart": 23,
+      "targetEnd": 25,
+      "passageId": "passage_2",
+      "options": [
+        {
+          "label": "A",
+          "text": "しろい"
+        },
+        {
+          "label": "B",
+          "text": "ひゃくい"
+        },
+        {
+          "label": "C",
+          "text": "ふるい"
+        },
+        {
+          "label": "D",
+          "text": "たかい"
+        }
+      ],
+      "answer": "A",
+      "answerText": "しろい"
+    },
+    {
+      "id": 130,
+      "sectionId": "part4",
+      "type": "hira_to_kanji",
+      "sentence": "Chọn chữ Kanji đúng của さかな:",
+      "target": "さかな",
+      "targetStart": 24,
+      "targetEnd": 27,
+      "passageId": "passage_2",
+      "options": [
+        {
+          "label": "A",
+          "text": "花"
+        },
+        {
+          "label": "B",
+          "text": "魚"
+        },
+        {
+          "label": "C",
+          "text": "雨"
+        },
+        {
+          "label": "D",
+          "text": "川"
+        }
+      ],
+      "answer": "B",
+      "answerText": "魚"
+    }
+  ]
+}

@@ -4,12 +4,14 @@ import {
   Settings,
   Languages,
   Volume2,
-  BookOpen,
   Layers,
   Sparkles,
   Sun,
   Moon,
   Languages as LanguagesIcon,
+  LogOut,
+  ShieldCheck,
+  User,
 } from 'lucide-react';
 import { LEVELS, getLevelSummary } from '../data/levelRegistry';
 
@@ -33,6 +35,8 @@ export default function Header({
   toggleSidebar,
   isSidebarOpen,
   onOpenAiSettings,
+  currentUser,
+  onLogout,
 }) {
   const levelSummaries = useMemo(
     () =>
@@ -63,15 +67,6 @@ export default function Header({
         activeClass:
           'bg-white dark:bg-slate-800 text-amber-600 dark:text-amber-300 shadow-sm border-slate-200/80 dark:border-slate-700',
         badgeClass: 'bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300',
-      },
-      {
-        id: 'grammar',
-        label: 'Ngữ pháp',
-        count: activeSummary.grammarBadge,
-        Icon: BookOpen,
-        activeClass:
-          'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-300 shadow-sm border-slate-200/80 dark:border-slate-700',
-        badgeClass: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300',
       },
       {
         id: 'ai-lookup',
@@ -140,7 +135,7 @@ export default function Header({
                     }`}
                     title={
                       sum.hasAnyData
-                        ? `JLPT ${lv} — ${sum.vocabCount} từ, ${sum.kanjiCount} Kanji, ${sum.grammarExCount} câu ngữ pháp`
+                        ? `JLPT ${lv} — ${sum.vocabCount} từ, ${sum.kanjiCount} Kanji${sum.kanjiExCount > 0 ? `, ${sum.kanjiExCount} câu trắc nghiệm Kanji` : ''}`
                         : `JLPT ${lv} — Chưa có dữ liệu (Sắp có)`
                     }
                   >
@@ -238,8 +233,8 @@ export default function Header({
             </button>
 
             {/* Speed Selector */}
-            <div className="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs">
-              <span className="px-1.5 text-slate-400 dark:text-slate-500 hidden lg:inline" title="Tốc độ đọc">
+            <div className="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs">
+              <span className="px-1.5 text-slate-400 dark:text-slate-500 hidden xl:inline" title="Tốc độ đọc">
                 <Volume2 className="w-3.5 h-3.5" />
               </span>
               {[0.5, 0.75, 1.0, 1.25].map((s) => (
@@ -257,6 +252,34 @@ export default function Header({
                 </button>
               ))}
             </div>
+
+            {/* User Badge & Logout */}
+            {currentUser && (
+              <div className="flex items-center gap-1 pl-1.5 border-l border-slate-200 dark:border-slate-700">
+                <div
+                  className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200"
+                  title={`Đang đăng nhập: ${currentUser.username}`}
+                >
+                  {currentUser.role === 'admin' ? (
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                  ) : (
+                    <User className="w-3.5 h-3.5 text-slate-500" />
+                  )}
+                  <span className="max-w-[90px] truncate">{currentUser.username}</span>
+                </div>
+                {onLogout && (
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/60 dark:hover:text-rose-300 border border-slate-200/70 dark:border-slate-700 transition-all active:scale-95"
+                    title="Đăng xuất tài khoản"
+                    aria-label="Đăng xuất"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

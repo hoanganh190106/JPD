@@ -1,22 +1,11 @@
 import n5Vocabulary from './vocabulary_b1_11.json';
-import n5VocabExercises from './vocab_exercises.json';
-import n5ExerciseExamples from './exercise_examples.json';
-import n5GrammarExercises from './grammar_exercises.json';
-import n5GrammarReference from './grammar_reference.json';
 import n5Kanji from './kanji_n5.json';
+import n5KanjiExercises from './kanji_n5_exercises.json';
 
 import n4Vocabulary from './n4/vocabulary.json';
-import n4VocabExercises from './n4/vocab_exercises.json';
-import n4ExerciseExamples from './n4/exercise_examples.json';
-import n4GrammarExercises from './n4/grammar_exercises.json';
-import n4GrammarReference from './n4/grammar_reference.json';
 import n4Kanji from './n4/kanji.json';
 
 import n3Vocabulary from './n3/vocabulary.json';
-import n3VocabExercises from './n3/vocab_exercises.json';
-import n3ExerciseExamples from './n3/exercise_examples.json';
-import n3GrammarExercises from './n3/grammar_exercises.json';
-import n3GrammarReference from './n3/grammar_reference.json';
 import n3Kanji from './n3/kanji.json';
 
 export const LEVELS = ['N5', 'N4', 'N3'];
@@ -27,76 +16,67 @@ export const LEVEL_REGISTRY = {
   N5: {
     id: 'N5',
     label: 'JLPT N5',
-    description: 'Sơ cấp — Dekiru Nihongo & Tổng hợp Kanji N5',
+    description: 'Sơ cấp — Dekiru Nihongo & Tổng hợp Kanji N5 (103 chữ + Đề 130 câu)',
     sourceLabel: 'Sách できる日本語 初級',
     vocabulary: n5Vocabulary,
-    vocabExercises: n5VocabExercises,
-    exerciseExamples: n5ExerciseExamples,
-    grammarExercises: n5GrammarExercises,
-    grammarReference: n5GrammarReference,
     kanji: n5Kanji,
+    kanjiExercises: n5KanjiExercises,
     storageKeys: {
       vocabStatus: 'jpd133_vocab_status_v2',
       vocabDirection: 'jpd133_vocab_direction_v1',
+      vocabSession: 'jpd_vocab_session_n5_v1',
       kanjiStatus: 'jpd_kanji_n5_status_v1',
+      kanjiSession: 'jpd_kanji_session_n5_v1',
+      kanjiQuiz: 'jpd_kanji_quiz_n5_v1',
     },
     filePaths: {
       vocabulary: 'src/data/vocabulary_b1_11.json',
-      vocabExercises: 'src/data/vocab_exercises.json',
-      exerciseExamples: 'src/data/exercise_examples.json',
-      grammarExercises: 'src/data/grammar_exercises.json',
-      grammarReference: 'src/data/grammar_reference.json',
       kanji: 'src/data/kanji_n5.json',
+      kanjiExercises: 'src/data/kanji_n5_exercises.json',
     },
   },
   N4: {
     id: 'N4',
     label: 'JLPT N4',
-    description: 'Sơ – Trung cấp — Khung sẵn sàng nạp dữ liệu',
+    description: 'Sơ – Trung cấp — Dekiru Nihongo N4 (B1–15) & 181 Kanji',
     sourceLabel: 'Dữ liệu JLPT N4',
     vocabulary: n4Vocabulary,
-    vocabExercises: n4VocabExercises,
-    exerciseExamples: n4ExerciseExamples,
-    grammarExercises: n4GrammarExercises,
-    grammarReference: n4GrammarReference,
     kanji: n4Kanji,
+    kanjiExercises: null,
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n4',
       vocabDirection: 'jpd_vocab_direction_n4',
+      vocabSession: 'jpd_vocab_session_n4_v1',
       kanjiStatus: 'jpd_kanji_status_n4',
+      kanjiSession: 'jpd_kanji_session_n4_v1',
+      kanjiQuiz: 'jpd_kanji_quiz_n4_v1',
     },
     filePaths: {
       vocabulary: 'src/data/n4/vocabulary.json',
-      vocabExercises: 'src/data/n4/vocab_exercises.json',
-      exerciseExamples: 'src/data/n4/exercise_examples.json',
-      grammarExercises: 'src/data/n4/grammar_exercises.json',
-      grammarReference: 'src/data/n4/grammar_reference.json',
       kanji: 'src/data/n4/kanji.json',
+      kanjiExercises: 'src/data/n4/kanji_exercises.json',
     },
   },
   N3: {
     id: 'N3',
     label: 'JLPT N3',
-    description: 'Trung cấp — Khung sẵn sàng nạp dữ liệu',
+    description: 'Trung cấp — Dekiru Nihongo N3 (B1–20) & 370 Kanji',
     sourceLabel: 'Dữ liệu JLPT N3',
     vocabulary: n3Vocabulary,
-    vocabExercises: n3VocabExercises,
-    exerciseExamples: n3ExerciseExamples,
-    grammarExercises: n3GrammarExercises,
-    grammarReference: n3GrammarReference,
     kanji: n3Kanji,
+    kanjiExercises: null,
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n3',
       vocabDirection: 'jpd_vocab_direction_n3',
+      vocabSession: 'jpd_vocab_session_n3_v1',
       kanjiStatus: 'jpd_kanji_status_n3',
+      kanjiSession: 'jpd_kanji_session_n3_v1',
+      kanjiQuiz: 'jpd_kanji_quiz_n3_v1',
     },
     filePaths: {
       vocabulary: 'src/data/n3/vocabulary.json',
-      vocabExercises: 'src/data/n3/vocab_exercises.json',
-      exerciseExamples: 'src/data/n3/exercise_examples.json',
-      grammarExercises: 'src/data/n3/grammar_exercises.json',
-      grammarReference: 'src/data/n3/grammar_reference.json',
       kanji: 'src/data/n3/kanji.json',
+      kanjiExercises: 'src/data/n3/kanji_exercises.json',
     },
   },
 };
@@ -128,28 +108,21 @@ export function getLessonRangeLabel(lessons = []) {
 export function getLevelSummary(level) {
   const data = getLevelData(level);
   const vocabCount = data.vocabulary.length;
-  const vocabExCount = data.vocabExercises.length;
-  const grammarExCount = data.grammarExercises.length;
-  const grammarRefCount = data.grammarReference.length;
   const kanjiCount = data.kanji.length;
-  const totalItems = vocabCount + vocabExCount + grammarExCount + kanjiCount;
+  const kanjiExCount = data.kanjiExercises?.questions?.length || 0;
+  const totalItems = vocabCount + kanjiCount + kanjiExCount;
 
-  const vocabLessons = getLessonNumbers(data.vocabulary, data.vocabExercises, data.exerciseExamples);
-  const grammarLessons = getLessonNumbers(data.grammarExercises, data.grammarReference);
+  const vocabLessons = getLessonNumbers(data.vocabulary);
 
   return {
     id: data.id,
     vocabCount,
-    vocabExCount,
-    grammarExCount,
-    grammarRefCount,
     kanjiCount,
+    kanjiExCount,
     totalItems,
     hasAnyData: totalItems > 0,
     vocabLessons,
-    grammarLessons,
     vocabBadge: getLessonRangeLabel(vocabLessons),
-    grammarBadge: getLessonRangeLabel(grammarLessons),
     kanjiBadge: kanjiCount > 0 ? `${kanjiCount}` : 'Trống',
   };
 }
