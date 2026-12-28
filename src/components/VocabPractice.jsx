@@ -150,8 +150,8 @@ export default function VocabPractice({
   // ==========================================
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [cardShowFurigana, setCardShowFurigana] = useState(showFurigana);
-  const [prevGlobalFurigana, setPrevGlobalFurigana] = useState(showFurigana);
+  const [localShowFurigana, setLocalShowFurigana] = useState(showFurigana);
+  const effectiveShowFurigana = setShowFurigana ? showFurigana : localShowFurigana;
   const [isFlashcardCompleted, setIsFlashcardCompleted] = useState(false);
   const [cardDirection, setCardDirection] = useState(() => {
     try {
@@ -184,13 +184,12 @@ export default function VocabPractice({
   }, [cardDirection, vocabDirectionKey]);
 
   const handleToggleFurigana = useCallback(() => {
-    const next = !cardShowFurigana;
-    setCardShowFurigana(next);
     if (setShowFurigana) {
-      setPrevGlobalFurigana(next);
-      setShowFurigana(next);
+      setShowFurigana((prev) => !prev);
+    } else {
+      setLocalShowFurigana((prev) => !prev);
     }
-  }, [cardShowFurigana, setShowFurigana]);
+  }, [setShowFurigana]);
 
   const handleToggleDirection = (dir) => {
     if (dir === cardDirection) return;
@@ -226,11 +225,6 @@ export default function VocabPractice({
     if (selected.length > 0) return;
     setIsFlipped((prev) => !prev);
   };
-
-  if (showFurigana !== prevGlobalFurigana) {
-    setPrevGlobalFurigana(showFurigana);
-    setCardShowFurigana(showFurigana);
-  }
 
   // Dữ liệu từ vựng gốc đã loại bỏ thẻ bị xóa và áp dụng các chỉnh sửa đã lưu
   const activeBaseVocab = useMemo(
@@ -1191,7 +1185,7 @@ export default function VocabPractice({
                               <span className="font-bold text-sm text-slate-900 dark:text-white font-japanese">
                                 {w.word_jp}
                               </span>
-                              {cardShowFurigana && w.reading && w.reading !== w.word_jp && (
+                              {effectiveShowFurigana && w.reading && w.reading !== w.word_jp && (
                                 <span className="text-[11px] text-violet-600 dark:text-violet-400 font-japanese">
                                   ({w.reading})
                                 </span>
@@ -1472,20 +1466,21 @@ export default function VocabPractice({
                   </div>
 
                   <button
+                    type="button"
                     onClick={handleToggleFurigana}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-semibold border transition-all ${
-                      cardShowFurigana
+                      effectiveShowFurigana
                         ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60'
                         : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 shadow-2xs'
                     }`}
                     title={
-                      cardShowFurigana
+                      effectiveShowFurigana
                         ? 'Bấm để ẩn chữ Hiragana (chỉ hiện chữ Hán ở mặt trước — Phím F)'
                         : 'Đang ẩn chữ Hiragana (chỉ hiện chữ Hán) — Bấm để hiện lại (Phím F)'
                     }
                   >
-                    {cardShowFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                    <span>{cardShowFurigana ? 'Đang hiện Hira' : 'Đang ẩn Hira (chỉ Hán)'}</span>
+                    {effectiveShowFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    <span>{effectiveShowFurigana ? 'Đang hiện Hira' : 'Đang ẩn Hira (chỉ Hán)'}</span>
                   </button>
 
                   {setSpeed && (
@@ -1658,7 +1653,7 @@ export default function VocabPractice({
 
                     {cardDirection === 'jp-vi' ? (
                       <div className="my-auto text-center space-y-3 py-4 flex flex-col items-center">
-                        {cardShowFurigana &&
+                        {effectiveShowFurigana &&
                           currentWord.reading &&
                           currentWord.reading !== currentWord.word_jp && (
                             <p
@@ -1710,7 +1705,7 @@ export default function VocabPractice({
                     <div className="my-auto text-center space-y-4 py-3 flex flex-col items-center">
                       {cardDirection === 'jp-vi' ? (
                         <div className="space-y-1.5 flex flex-col items-center">
-                          {!cardShowFurigana &&
+                          {!effectiveShowFurigana &&
                             currentWord.reading &&
                             currentWord.reading !== currentWord.word_jp && (
                               <p
@@ -1745,7 +1740,7 @@ export default function VocabPractice({
                               Âm Hán: {currentWord.han_viet}
                             </span>
                           )}
-                          {cardShowFurigana &&
+                          {effectiveShowFurigana &&
                             currentWord.reading &&
                             currentWord.reading !== currentWord.word_jp && (
                               <p
@@ -1826,7 +1821,11 @@ export default function VocabPractice({
                 <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
                   S
                 </kbd>{' '}
-                Phát âm
+                Phát âm •{' '}
+                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
+                  F
+                </kbd>{' '}
+                Ẩn/Hiện Hira
               </p>
             </>
           )}
