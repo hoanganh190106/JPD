@@ -81,10 +81,17 @@ function createRandomSeed() {
   return Math.floor(Math.random() * 0x7fffffff) + 1;
 }
 
+const KANJI_CHAR_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf々]/;
+
+function hasKanjiChar(text = '') {
+  return KANJI_CHAR_REGEX.test(String(text));
+}
+
 export default function VocabPractice({
   level = 'N5',
   onSwitchToN5,
   showFurigana,
+  setShowFurigana,
   speech,
   speed,
   setSpeed,
@@ -105,6 +112,7 @@ export default function VocabPractice({
   const [selectedLesson, setSelectedLesson] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [filterReviewOnly, setFilterReviewOnly] = useState(false);
+  const [filterKanjiOnly, setFilterKanjiOnly] = useState(false);
   const [customVocab, setCustomVocab] = useState(() => (level === 'N5' ? getCustomVocab() : []));
   const [deletedIds, setDeletedIds] = useState(() => (level === 'N5' ? getDeletedVocabIds() : new Set()));
   const [editedMap, setEditedMap] = useState(() => (level === 'N5' ? getEditedVocabMap() : {}));
@@ -175,6 +183,15 @@ export default function VocabPractice({
     }
   }, [cardDirection, vocabDirectionKey]);
 
+  const handleToggleFurigana = useCallback(() => {
+    const next = !cardShowFurigana;
+    setCardShowFurigana(next);
+    if (setShowFurigana) {
+      setPrevGlobalFurigana(next);
+      setShowFurigana(next);
+    }
+  }, [cardShowFurigana, setShowFurigana]);
+
   const handleToggleDirection = (dir) => {
     if (dir === cardDirection) return;
     setCardDirection(dir);
@@ -237,6 +254,10 @@ export default function VocabPractice({
       list = list.filter((item) => item.lesson === lessonNum);
     }
 
+    if (filterKanjiOnly) {
+      list = list.filter((item) => hasKanjiChar(item.word_jp));
+    }
+
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       list = list.filter(
@@ -250,7 +271,7 @@ export default function VocabPractice({
     }
 
     return list;
-  }, [activeBaseVocab, selectedLesson, searchQuery, customVocab]);
+  }, [activeBaseVocab, selectedLesson, filterKanjiOnly, searchQuery, customVocab]);
 
   const activeReviewStatus =
     filterReviewOnly && !reviewSessionIds && !shuffleSessionIds ? vocabStatus : null;
@@ -651,6 +672,9 @@ export default function VocabPractice({
       } else if (e.key.toLowerCase() === 's' && currentWord) {
         e.preventDefault();
         speech.speak(currentWord.reading || currentWord.word_jp, speed);
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        handleToggleFurigana();
       }
     };
 
@@ -662,6 +686,7 @@ export default function VocabPractice({
     editingWord,
     handleNextCard,
     handlePrevCard,
+    handleToggleFurigana,
     currentWord,
     speed,
     speech,
@@ -1027,6 +1052,22 @@ export default function VocabPractice({
 
               <button
                 onClick={() => {
+                  setFilterKanjiOnly((prev) => !prev);
+                  resetFlashcardSession();
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                  filterKanjiOnly
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                }`}
+                title="Chỉ hiển thị các từ có chứa chữ Hán (bỏ qua từ thuần Hiragana/Katakana)"
+              >
+                <span className="font-japanese font-black text-xs leading-none">漢</span>
+                <span>Chỉ từ có Hán</span>
+              </button>
+
+              <button
+                onClick={() => {
                   setFilterReviewOnly((prev) => !prev);
                   resetFlashcardSession();
                 }}
@@ -1150,7 +1191,7 @@ export default function VocabPractice({
                               <span className="font-bold text-sm text-slate-900 dark:text-white font-japanese">
                                 {w.word_jp}
                               </span>
-                              {w.reading && w.reading !== w.word_jp && (
+                              {cardShowFurigana && w.reading && w.reading !== w.word_jp && (
                                 <span className="text-[11px] text-violet-600 dark:text-violet-400 font-japanese">
                                   ({w.reading})
                                 </span>
@@ -1431,15 +1472,20 @@ export default function VocabPractice({
                   </div>
 
                   <button
-                    onClick={() => setCardShowFurigana(!cardShowFurigana)}
+                    onClick={handleToggleFurigana}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-semibold border transition-all ${
                       cardShowFurigana
                         ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60'
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                        : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 shadow-2xs'
                     }`}
+                    title={
+                      cardShowFurigana
+                        ? 'Bấm để ẩn chữ Hiragana (chỉ hiện chữ Hán ở mặt trước — Phím F)'
+                        : 'Đang ẩn chữ Hiragana (chỉ hiện chữ Hán) — Bấm để hiện lại (Phím F)'
+                    }
                   >
                     {cardShowFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                    <span>Furigana</span>
+                    <span>{cardShowFurigana ? 'Đang hiện Hira' : 'Đang ẩn Hira (chỉ Hán)'}</span>
                   </button>
 
                   {setSpeed && (
@@ -1664,6 +1710,16 @@ export default function VocabPractice({
                     <div className="my-auto text-center space-y-4 py-3 flex flex-col items-center">
                       {cardDirection === 'jp-vi' ? (
                         <div className="space-y-1.5 flex flex-col items-center">
+                          {!cardShowFurigana &&
+                            currentWord.reading &&
+                            currentWord.reading !== currentWord.word_jp && (
+                              <p
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-block px-3 py-1 rounded-xl text-base sm:text-lg font-bold bg-violet-100/80 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 font-japanese select-text cursor-text"
+                              >
+                                {currentWord.reading}
+                              </p>
+                            )}
                           {currentWord.han_viet && (
                             <span
                               onClick={(e) => e.stopPropagation()}

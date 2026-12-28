@@ -136,6 +136,7 @@ export default function App() {
                 level={level}
                 onSwitchToN5={handleSwitchToN5}
                 showFurigana={showFurigana}
+                setShowFurigana={setShowFurigana}
                 speech={speech}
                 speed={speed}
                 setSpeed={setSpeed}

@@ -218,19 +218,23 @@ export default function Header({
               <span className="hidden md:inline">Cài đặt AI</span>
             </button>
 
-            {/* Furigana Toggle */}
+            {/* Furigana / Hiragana Toggle */}
             <button
               onClick={() => setShowFurigana(!showFurigana)}
               className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all active:scale-95 ${
                 showFurigana
                   ? 'bg-indigo-600 border-indigo-600 text-white shadow-2xs'
-                  : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  : 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60'
               }`}
-              title={showFurigana ? 'Đang bật Furigana' : 'Đang tắt Furigana'}
+              title={
+                showFurigana
+                  ? 'Đang hiện chữ Hiragana (Furigana) — Bấm để ẩn, chỉ xem chữ Hán'
+                  : 'Đang ẩn chữ Hiragana (chỉ hiện chữ Hán) — Bấm để hiện lại'
+              }
             >
               <Languages className="w-3.5 h-3.5" />
-              <span className="hidden 2xl:inline">Furigana:</span>
-              <span>{showFurigana ? 'Bật' : 'Tắt'}</span>
+              <span className="hidden sm:inline">Hira:</span>
+              <span>{showFurigana ? 'Hiện' : 'Ẩn'}</span>
             </button>
 
             {/* Speed Selector */}
