@@ -7,7 +7,7 @@ import { getCurrentUser, logoutUser } from './utils/auth';
 
 // Code-splitting: chỉ tải code & dữ liệu các tab khi người dùng chuyển sang
 const VocabPractice = lazy(() => import('./components/VocabPractice'));
-const KanjiPractice = lazy(() => import('./components/KanjiPractice'));
+const KanjiBloomApp = lazy(() => import('./components/kanji-bloom/KanjiBloomApp'));
 const AiLookupView = lazy(() => import('./components/AiLookupView'));
 const GeneralDrawer = lazy(() => import('./components/GeneralDrawer'));
 const AiSettingsModal = lazy(() => import('./components/AiSettingsModal'));
@@ -185,14 +185,12 @@ export default function App() {
           )}
 
           {activeTab === 'kanji' && (
-            <Suspense fallback={<TabLoadingFallback label={`Đang tải bộ Kanji ${level}...`} />}>
-              <KanjiPractice
-                key={`kanji-${currentUser.username}-${level}`}
+            <Suspense fallback={<TabLoadingFallback label={`Đang tải Kanji Bloom ${level}...`} />}>
+              <KanjiBloomApp
                 level={level}
+                setLevel={setLevel}
                 username={currentUser.username}
-                onSwitchToN5={handleSwitchToN5}
                 speech={speech}
-                speed={speed}
               />
             </Suspense>
           )}
