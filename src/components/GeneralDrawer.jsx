@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { X, Layers, Bot, Sparkles, KeyRound, Languages, FolderOpen, ArrowLeft, LogOut, ShieldCheck, User } from 'lucide-react';
 import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
@@ -18,8 +18,7 @@ export default function GeneralDrawer({
   const username = currentUser?.username;
 
   const activeVocab = useMemo(() => {
-    if (level !== 'N5') return levelData.vocabulary;
-    const deletedIds = getDeletedVocabIds();
+    const deletedIds = getDeletedVocabIds(level);
     return levelData.vocabulary.filter((v) => !deletedIds.has(v.id));
   }, [level, levelData.vocabulary]);
 
@@ -57,16 +56,40 @@ export default function GeneralDrawer({
     return counts;
   }, [activeVocab]);
 
+  const [openedAt] = useState(() => Date.now());
+
   const kanjiStats = useMemo(() => {
     try {
-      const saved = localStorage.getItem(getUserStorageKey(levelData.storageKeys.kanjiStatus, username));
-      const statusMap = saved ? JSON.parse(saved) : {};
+      const kbRaw = localStorage.getItem(getUserStorageKey('jpd_kanji_bloom_state_v1', username));
+      const kbState = kbRaw ? JSON.parse(kbRaw) : null;
+      const learnedMap = kbState?.learned && typeof kbState.learned === 'object' ? kbState.learned : {};
+      const srsMap = kbState?.srs && typeof kbState.srs === 'object' ? kbState.srs : {};
+
+      const legacyRaw = localStorage.getItem(getUserStorageKey(levelData.storageKeys.kanjiStatus, username));
+      const legacyMap = legacyRaw ? JSON.parse(legacyRaw) : {};
+
       let mastered = 0;
       let review = 0;
+
       levelData.kanji.forEach((item) => {
-        if (statusMap[item.id] === 'mastered') mastered++;
-        else if (statusMap[item.id] === 'review') review++;
+        const ch = item.kanji || item.k;
+        const hasDueOrWeakSrs =
+          ch &&
+          Object.values(srsMap).some(
+            (rec) =>
+              rec &&
+              rec.k === ch &&
+              (rec.dueAt <= openedAt || (rec.wrongCount || 0) > 0 || (rec.assistedCount || 0) > 0)
+          );
+
+        if ((ch && learnedMap[ch]) || legacyMap[item.id] === 'mastered') {
+          if (hasDueOrWeakSrs) review++;
+          else mastered++;
+        } else if (hasDueOrWeakSrs || legacyMap[item.id] === 'review') {
+          review++;
+        }
       });
+
       return {
         total: levelData.kanji.length,
         mastered,
@@ -75,7 +98,7 @@ export default function GeneralDrawer({
     } catch {
       return { total: levelData.kanji.length, mastered: 0, review: 0 };
     }
-  }, [levelData.kanji, levelData.storageKeys.kanjiStatus, username]);
+  }, [levelData.kanji, levelData.storageKeys.kanjiStatus, username, openedAt]);
 
   const kanjiTopics = useMemo(() => {
     const map = {};

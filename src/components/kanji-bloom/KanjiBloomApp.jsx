@@ -100,13 +100,16 @@ export default function KanjiBloomApp({
     saveUserState(username, state);
   }, [username, state]);
 
-  // Sync top JPD header level into Kanji Bloom settings
+  // Sync top JPD header level into Kanji Bloom settings when header level changes
   useEffect(() => {
     const lvNum = LEVEL_STR_TO_NUM[level];
-    if (lvNum && state.settings.level !== lvNum) {
-      setState((prev) => ({ ...prev, settings: { ...prev.settings, level: lvNum } }));
-    }
-  }, [level, state.settings.level]);
+    if (!lvNum) return;
+    setState((prev) =>
+      prev.settings.level === lvNum
+        ? prev
+        : { ...prev, settings: { ...prev.settings, level: lvNum } }
+    );
+  }, [level]);
 
   const handleChangeLevel = useCallback(
     (lvNum) => {
@@ -601,7 +604,13 @@ export default function KanjiBloomApp({
           setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
           if (patch.level) handleChangeLevel(patch.level);
         }}
-        onImportState={(imported) => setState(imported)}
+        onImportState={(imported) => {
+          setState(imported);
+          const importedLv = imported?.settings?.level;
+          if (setLevel && LEVEL_NUM_TO_STR[importedLv]) {
+            setLevel(LEVEL_NUM_TO_STR[importedLv]);
+          }
+        }}
         onOpenProgress={() => setSubTab('progress')}
         onOpenFeedback={() => setFeedbackModal({ open: true, k: '' })}
         onClose={() => setSettingsModal((p) => ({ ...p, open: false }))}

@@ -64,8 +64,12 @@ function sortWithSeed(items, seed, getKey) {
   });
 }
 
-function createRandomSeed() {
-  return Math.floor(Math.random() * 0x7fffffff) + 1;
+function createRandomSeed(prevSeed = null) {
+  let seed = Math.floor(Math.random() * 0x7fffffff) + 1;
+  if (prevSeed !== null && seed === prevSeed) {
+    seed = (seed % 0x7ffffffe) + 1;
+  }
+  return seed;
 }
 
 const KANJI_CHAR_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf々]/;
@@ -74,12 +78,34 @@ function hasKanjiChar(text = '') {
   return KANJI_CHAR_REGEX.test(String(text));
 }
 
+function getDeckStateKey(lesson, filterKanjiOnly, filterReviewOnly) {
+  return `${lesson}|k:${filterKanjiOnly ? 1 : 0}|r:${filterReviewOnly ? 1 : 0}`;
+}
+
+function getReviewSnapshotKey(lesson, filterKanjiOnly) {
+  return `${lesson}|k:${filterKanjiOnly ? 1 : 0}`;
+}
+
+function normalizeDeckEntry(entry) {
+  if (!entry || typeof entry !== 'object') {
+    return { currentIndex: 0, shuffleSeed: null };
+  }
+  return {
+    currentIndex:
+      Number.isInteger(entry.currentIndex) && entry.currentIndex >= 0 ? entry.currentIndex : 0,
+    shuffleSeed:
+      Number.isInteger(entry.shuffleSeed) && entry.shuffleSeed > 0 ? entry.shuffleSeed : null,
+  };
+}
+
 function loadVocabSession(sessionKey) {
   const defaults = {
     selectedLesson: 'all',
-    currentIndex: 0,
     filterKanjiOnly: false,
     filterReviewOnly: false,
+    deckStates: {},
+    reviewSession: null,
+    reviewFilterSnapshots: {},
   };
   if (!sessionKey) return defaults;
   try {
@@ -87,11 +113,57 @@ function loadVocabSession(sessionKey) {
     if (!raw) return defaults;
     const saved = JSON.parse(raw);
     if (!saved || typeof saved !== 'object') return defaults;
+
+    const selectedLesson = typeof saved.selectedLesson === 'string' ? saved.selectedLesson : 'all';
+    const filterKanjiOnly = Boolean(saved.filterKanjiOnly);
+    const filterReviewOnly = Boolean(saved.filterReviewOnly);
+
+    const deckStates = {};
+    if (saved.deckStates && typeof saved.deckStates === 'object') {
+      Object.entries(saved.deckStates).forEach(([key, value]) => {
+        deckStates[key] = normalizeDeckEntry(value);
+      });
+    }
+
+    // Tương thích dữ liệu cũ (chỉ lưu 1 currentIndex ở top-level)
+    const activeKey = getDeckStateKey(selectedLesson, filterKanjiOnly, filterReviewOnly);
+    if (!deckStates[activeKey] && Number.isInteger(saved.currentIndex) && saved.currentIndex > 0) {
+      deckStates[activeKey] = {
+        currentIndex: saved.currentIndex,
+        shuffleSeed:
+          Number.isInteger(saved.shuffleSeed) && saved.shuffleSeed > 0 ? saved.shuffleSeed : null,
+      };
+    }
+
+    let reviewSession = null;
+    if (
+      saved.reviewSession &&
+      typeof saved.reviewSession === 'object' &&
+      Array.isArray(saved.reviewSession.ids) &&
+      saved.reviewSession.ids.length > 0
+    ) {
+      reviewSession = {
+        ids: saved.reviewSession.ids,
+        ...normalizeDeckEntry(saved.reviewSession),
+      };
+    }
+
+    const reviewFilterSnapshots = {};
+    if (saved.reviewFilterSnapshots && typeof saved.reviewFilterSnapshots === 'object') {
+      Object.entries(saved.reviewFilterSnapshots).forEach(([key, ids]) => {
+        if (Array.isArray(ids)) {
+          reviewFilterSnapshots[key] = ids;
+        }
+      });
+    }
+
     return {
-      selectedLesson: typeof saved.selectedLesson === 'string' ? saved.selectedLesson : 'all',
-      currentIndex: Number.isInteger(saved.currentIndex) && saved.currentIndex >= 0 ? saved.currentIndex : 0,
-      filterKanjiOnly: Boolean(saved.filterKanjiOnly),
-      filterReviewOnly: Boolean(saved.filterReviewOnly),
+      selectedLesson,
+      filterKanjiOnly,
+      filterReviewOnly,
+      deckStates,
+      reviewSession,
+      reviewFilterSnapshots,
     };
   } catch {
     return defaults;
@@ -123,8 +195,8 @@ export default function VocabPractice({
   const [filterReviewOnly, setFilterReviewOnly] = useState(initialSession.filterReviewOnly);
   const [filterKanjiOnly, setFilterKanjiOnly] = useState(initialSession.filterKanjiOnly);
   const [customVocab, setCustomVocab] = useState(() => (level === 'N5' ? getCustomVocab() : []));
-  const [deletedIds, setDeletedIds] = useState(() => (level === 'N5' ? getDeletedVocabIds() : new Set()));
-  const [editedMap, setEditedMap] = useState(() => (level === 'N5' ? getEditedVocabMap() : {}));
+  const [deletedIds, setDeletedIds] = useState(() => getDeletedVocabIds(level));
+  const [editedMap, setEditedMap] = useState(() => getEditedVocabMap(level));
   const [editingWord, setEditingWord] = useState(null);
   const [editForm, setEditForm] = useState({
     word_jp: '',
@@ -135,7 +207,6 @@ export default function VocabPractice({
     example_jp: '',
     example_vi: '',
   });
-  const [shuffleNotice, setShuffleNotice] = useState('');
 
   const [vocabStatus, setVocabStatus] = useState(() => {
     try {
@@ -157,7 +228,36 @@ export default function VocabPractice({
   // ==========================================
   // FLASHCARD STATE
   // ==========================================
-  const [currentIndex, setCurrentIndex] = useState(initialSession.currentIndex);
+  const [deckStates, setDeckStates] = useState(initialSession.deckStates);
+  const [reviewSession, setReviewSession] = useState(initialSession.reviewSession); // null | { ids, currentIndex, shuffleSeed }
+  const [reviewFilterSnapshots, setReviewFilterSnapshots] = useState(() => {
+    const snaps = { ...initialSession.reviewFilterSnapshots };
+    if (initialSession.filterReviewOnly) {
+      const initSnapKey = getReviewSnapshotKey(
+        initialSession.selectedLesson,
+        initialSession.filterKanjiOnly
+      );
+      if (!Array.isArray(snaps[initSnapKey])) {
+        let list = vocabData.filter((item) => !deletedIds.has(item.id));
+        if (initialSession.selectedLesson === 'custom') {
+          list = customVocab;
+        } else if (initialSession.selectedLesson === 'all') {
+          list = customVocab.length > 0 ? [...customVocab, ...list] : list;
+        } else {
+          const lessonNum = Number(initialSession.selectedLesson);
+          list = list.filter((item) => item.lesson === lessonNum);
+        }
+        if (initialSession.filterKanjiOnly) {
+          list = list.filter((item) => hasKanjiChar(item.word_jp));
+        }
+        snaps[initSnapKey] = list
+          .filter((item) => vocabStatus[item.id] === 'review')
+          .map((item) => item.id);
+      }
+    }
+    return snaps;
+  });
+  const [searchDeckState, setSearchDeckState] = useState({ currentIndex: 0, shuffleSeed: null });
   const [isFlipped, setIsFlipped] = useState(false);
   const [localShowFurigana, setLocalShowFurigana] = useState(showFurigana);
   const effectiveShowFurigana = setShowFurigana ? showFurigana : localShowFurigana;
@@ -170,13 +270,75 @@ export default function VocabPractice({
       return 'jp-vi';
     }
   });
-  const [reviewSessionIds, setReviewSessionIds] = useState(null); // null | array of word ids
-  const [shuffleSessionIds, setShuffleSessionIds] = useState(null); // null | array of untouched word ids
-  const [shuffleSeed, setShuffleSeed] = useState(null); // null = thứ tự gốc | number = đã tráo thẻ
   const [cardAnimKey, setCardAnimKey] = useState(0);
   const [slideDirection, setSlideDirection] = useState('next');
   const [copiedKey, setCopiedKey] = useState(null);
   const copyTimerRef = useRef(null);
+
+  const isSearching = searchQuery.trim().length > 0;
+  const activeScopeKey = getDeckStateKey(selectedLesson, filterKanjiOnly, filterReviewOnly);
+  const reviewSessionIds = reviewSession ? reviewSession.ids : null;
+  const activeDeckState = reviewSession
+    ? reviewSession
+    : isSearching
+      ? searchDeckState
+      : deckStates[activeScopeKey] || { currentIndex: 0, shuffleSeed: null };
+  const currentIndex = activeDeckState.currentIndex;
+  const shuffleSeed = activeDeckState.shuffleSeed;
+
+  const updateActiveDeckState = useCallback(
+    (updater) => {
+      if (reviewSession) {
+        setReviewSession((prev) => {
+          if (!prev) return prev;
+          const next = typeof updater === 'function' ? updater(prev) : { ...prev, ...updater };
+          return {
+            ...prev,
+            currentIndex: Math.max(0, next.currentIndex ?? prev.currentIndex),
+            shuffleSeed: next.shuffleSeed !== undefined ? next.shuffleSeed : prev.shuffleSeed,
+          };
+        });
+        return;
+      }
+
+      if (isSearching) {
+        setSearchDeckState((prev) => {
+          const next = typeof updater === 'function' ? updater(prev) : { ...prev, ...updater };
+          return {
+            currentIndex: Math.max(0, next.currentIndex ?? prev.currentIndex),
+            shuffleSeed: next.shuffleSeed !== undefined ? next.shuffleSeed : prev.shuffleSeed,
+          };
+        });
+        return;
+      }
+
+      setDeckStates((prev) => {
+        const current = prev[activeScopeKey] || { currentIndex: 0, shuffleSeed: null };
+        const next = typeof updater === 'function' ? updater(current) : { ...current, ...updater };
+        return {
+          ...prev,
+          [activeScopeKey]: {
+            currentIndex: Math.max(0, next.currentIndex ?? current.currentIndex),
+            shuffleSeed: next.shuffleSeed !== undefined ? next.shuffleSeed : current.shuffleSeed,
+          },
+        };
+      });
+    },
+    [reviewSession, isSearching, activeScopeKey]
+  );
+
+  const setCurrentIndex = useCallback(
+    (nextIndexOrFn) => {
+      updateActiveDeckState((prev) => ({
+        ...prev,
+        currentIndex:
+          typeof nextIndexOrFn === 'function'
+            ? nextIndexOrFn(prev.currentIndex)
+            : nextIndexOrFn,
+      }));
+    },
+    [updateActiveDeckState]
+  );
 
   useEffect(() => {
     return () => {
@@ -195,19 +357,33 @@ export default function VocabPractice({
   useEffect(() => {
     if (!vocabSessionKey) return;
     try {
+      const activeEntry = deckStates[activeScopeKey] || { currentIndex: 0, shuffleSeed: null };
       localStorage.setItem(
         vocabSessionKey,
         JSON.stringify({
           selectedLesson,
-          currentIndex,
+          currentIndex: activeEntry.currentIndex,
+          shuffleSeed: activeEntry.shuffleSeed,
           filterKanjiOnly,
           filterReviewOnly,
+          deckStates,
+          reviewSession,
+          reviewFilterSnapshots,
         })
       );
     } catch {
       // Ignore storage error
     }
-  }, [vocabSessionKey, selectedLesson, currentIndex, filterKanjiOnly, filterReviewOnly]);
+  }, [
+    vocabSessionKey,
+    selectedLesson,
+    filterKanjiOnly,
+    filterReviewOnly,
+    deckStates,
+    reviewSession,
+    reviewFilterSnapshots,
+    activeScopeKey,
+  ]);
 
   const handleToggleFurigana = useCallback(() => {
     if (setShowFurigana) {
@@ -293,8 +469,28 @@ export default function VocabPractice({
     return list;
   }, [activeBaseVocab, selectedLesson, filterKanjiOnly, searchQuery, customVocab]);
 
-  const activeReviewStatus =
-    filterReviewOnly && !reviewSessionIds && !shuffleSessionIds ? vocabStatus : null;
+  const buildReviewSnapshotForScope = useCallback(
+    (targetLesson, targetKanjiOnly, statusMap = vocabStatus) => {
+      let list = activeBaseVocab;
+      if (targetLesson === 'custom') {
+        list = customVocab;
+      } else if (targetLesson === 'all') {
+        list = customVocab.length > 0 ? [...customVocab, ...activeBaseVocab] : activeBaseVocab;
+      } else {
+        const lessonNum = Number(targetLesson);
+        list = list.filter((item) => item.lesson === lessonNum);
+      }
+      if (targetKanjiOnly) {
+        list = list.filter((item) => hasKanjiChar(item.word_jp));
+      }
+      return list.filter((item) => statusMap[item.id] === 'review').map((item) => item.id);
+    },
+    [activeBaseVocab, customVocab, vocabStatus]
+  );
+
+  const activeReviewSnapshotKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
+  const activeReviewSnapshotIds =
+    filterReviewOnly && !reviewSessionIds ? reviewFilterSnapshots[activeReviewSnapshotKey] : null;
 
   const filteredVocab = useMemo(() => {
     let list = baseScopeVocab;
@@ -305,14 +501,16 @@ export default function VocabPractice({
       list = reviewSessionIds
         .map((id) => mapById.get(id))
         .filter((item) => item && idSet.has(item.id));
-    } else if (shuffleSessionIds) {
-      const idSet = new Set(shuffleSessionIds);
-      const mapById = new Map(baseScopeVocab.map((item) => [item.id, item]));
-      list = shuffleSessionIds
-        .map((id) => mapById.get(id))
-        .filter((item) => item && idSet.has(item.id));
-    } else if (activeReviewStatus) {
-      list = baseScopeVocab.filter((item) => activeReviewStatus[item.id] === 'review');
+    } else if (filterReviewOnly) {
+      if (Array.isArray(activeReviewSnapshotIds)) {
+        const idSet = new Set(activeReviewSnapshotIds);
+        const mapById = new Map(baseScopeVocab.map((item) => [item.id, item]));
+        list = activeReviewSnapshotIds
+          .map((id) => mapById.get(id))
+          .filter((item) => item && idSet.has(item.id));
+      } else {
+        list = baseScopeVocab.filter((item) => vocabStatus[item.id] === 'review');
+      }
     }
 
     if (shuffleSeed !== null) {
@@ -320,7 +518,14 @@ export default function VocabPractice({
     }
 
     return list;
-  }, [baseScopeVocab, reviewSessionIds, shuffleSessionIds, activeReviewStatus, shuffleSeed]);
+  }, [
+    baseScopeVocab,
+    reviewSessionIds,
+    filterReviewOnly,
+    activeReviewSnapshotIds,
+    vocabStatus,
+    shuffleSeed,
+  ]);
 
   const safeIndex =
     filteredVocab.length === 0 ? 0 : Math.min(currentIndex, filteredVocab.length - 1);
@@ -366,57 +571,36 @@ export default function VocabPractice({
   }, []);
 
   const handleNextCard = useCallback(() => {
-    if (filteredVocab.length === 0) return;
+    if (filteredVocab.length === 0 || safeIndex + 1 >= filteredVocab.length) return;
     triggerCardTransition('next');
-    setCurrentIndex((prev) => (prev + 1) % filteredVocab.length);
-  }, [filteredVocab.length, triggerCardTransition]);
+    setCurrentIndex(safeIndex + 1);
+  }, [filteredVocab.length, safeIndex, triggerCardTransition, setCurrentIndex]);
 
   const handlePrevCard = useCallback(() => {
-    if (filteredVocab.length === 0) return;
+    if (filteredVocab.length === 0 || safeIndex <= 0) return;
     triggerCardTransition('prev');
-    setCurrentIndex((prev) => (prev - 1 + filteredVocab.length) % filteredVocab.length);
-  }, [filteredVocab.length, triggerCardTransition]);
+    setCurrentIndex(safeIndex - 1);
+  }, [filteredVocab.length, safeIndex, triggerCardTransition, setCurrentIndex]);
 
-  // Tráo ngẫu nhiên:
-  // - Nếu đang ở vòng ôn từ chưa thuộc: tráo trong vòng ôn đó
-  // - Ngược lại: CHỈ lấy những thẻ CHƯA CÓ THAO TÁC GÌ (!vocabStatus[id]) để tráo (bỏ qua Đã nhớ / Cần ôn lại)
+  // Tráo ngẫu nhiên toàn bộ danh sách thẻ đang hiển thị (cho phép tráo ngay cả khi tất cả từ đã được đánh dấu)
   const handleShuffleDeck = () => {
-    setShuffleNotice('');
-
-    if (reviewSessionIds) {
-      if (filteredVocab.length <= 1) return;
-      setShuffleSeed(createRandomSeed());
-      setCurrentIndex(0);
-      setIsFlashcardCompleted(false);
-      triggerCardTransition('next');
-      return;
-    }
-
-    const untouchedIds = baseScopeVocab
-      .filter((item) => !vocabStatus[item.id])
-      .map((item) => item.id);
-
-    if (untouchedIds.length === 0) {
-      setShuffleNotice(
-        'Tất cả các từ trong phần này đều đã được đánh dấu (Đã nhớ hoặc Cần ôn lại), không còn từ chưa thao tác để tráo.'
-      );
-      return;
-    }
-
-    setFilterReviewOnly(false);
-    setShuffleSessionIds(untouchedIds);
-    setShuffleSeed(createRandomSeed());
-    setCurrentIndex(0);
+    if (filteredVocab.length <= 1) return;
+    const nextSeed = createRandomSeed(shuffleSeed);
+    updateActiveDeckState({
+      currentIndex: 0,
+      shuffleSeed: nextSeed,
+    });
     setIsFlashcardCompleted(false);
     triggerCardTransition('next');
   };
 
   // Khôi phục toàn bộ danh sách theo thứ tự gốc của giáo trình
   const handleResetOrder = () => {
-    setShuffleNotice('');
-    setShuffleSessionIds(null);
-    setShuffleSeed(null);
-    setCurrentIndex(0);
+    updateActiveDeckState({
+      currentIndex: 0,
+      shuffleSeed: null,
+    });
+    setIsFlashcardCompleted(false);
     triggerCardTransition('prev');
   };
 
@@ -439,7 +623,7 @@ export default function VocabPractice({
       if (isCustom) {
         setCustomVocab(removeCustomVocab(word.id));
       } else {
-        setDeletedIds(addDeletedVocabId(word.id));
+        setDeletedIds(addDeletedVocabId(word.id, level));
       }
 
       setVocabStatus((prev) => {
@@ -449,21 +633,33 @@ export default function VocabPractice({
         return copy;
       });
 
-      if (reviewSessionIds) {
-        const nextReview = reviewSessionIds.filter((id) => id !== word.id);
-        setReviewSessionIds(nextReview.length > 0 ? nextReview : null);
-        if (nextReview.length === 0) {
-          setIsFlashcardCompleted(true);
-        }
-      }
+      setReviewFilterSnapshots((prev) => {
+        const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
+        if (!Array.isArray(prev[snapKey])) return prev;
+        return {
+          ...prev,
+          [snapKey]: prev[snapKey].filter((id) => id !== word.id),
+        };
+      });
 
-      if (shuffleSessionIds) {
-        const nextShuffle = shuffleSessionIds.filter((id) => id !== word.id);
-        setShuffleSessionIds(nextShuffle.length > 0 ? nextShuffle : null);
-        if (nextShuffle.length === 0) {
-          setShuffleSeed(null);
+      if (reviewSession) {
+        const nextIds = reviewSession.ids.filter((id) => id !== word.id);
+        if (nextIds.length === 0) {
+          setReviewSession(null);
           setIsFlashcardCompleted(true);
+        } else {
+          setReviewSession((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  ids: nextIds,
+                  currentIndex: Math.min(prev.currentIndex, nextIds.length - 1),
+                }
+              : null
+          );
+          triggerCardTransition('next');
         }
+        return;
       }
 
       const nextLen = filteredVocab.length - 1;
@@ -476,10 +672,13 @@ export default function VocabPractice({
     },
     [
       customVocab,
-      reviewSessionIds,
-      shuffleSessionIds,
+      level,
+      selectedLesson,
+      filterKanjiOnly,
+      reviewSession,
       filteredVocab.length,
       triggerCardTransition,
+      setCurrentIndex,
     ]
   );
 
@@ -522,7 +721,7 @@ export default function VocabPractice({
     if (isCustom) {
       setCustomVocab(updateCustomVocabItem(editingWord.id, patch));
     } else {
-      setEditedMap(saveEditedVocabItem(editingWord.id, patch));
+      setEditedMap(saveEditedVocabItem(editingWord.id, patch, level));
     }
 
     setEditingWord(null);
@@ -530,11 +729,12 @@ export default function VocabPractice({
 
   const handleRestoreDefaultCard = () => {
     if (!editingWord) return;
-    setEditedMap(removeEditedVocabItem(editingWord.id));
+    setEditedMap(removeEditedVocabItem(editingWord.id, level));
     setEditingWord(null);
   };
 
   // Đánh dấu "Đã nhớ" / "Cần ôn lại" -> Ghi nhớ trạng thái + Tự động lướt sang thẻ tiếp theo (hoặc sang trang Tổng kết nếu hết bài)
+  // Giữ cố định danh sách thẻ của lượt ôn hiện tại để người học có thể bấm Trước (<-) xem lại các từ vừa thuộc mà không bị mất thẻ hay reset
   const handleMarkAndAdvance = useCallback(
     (wordId, newStatus) => {
       if (!wordId) return;
@@ -546,33 +746,16 @@ export default function VocabPractice({
       setVocabStatus(updatedStatus);
       setIsFlipped(false);
 
-      // Trường hợp đang bật filterReviewOnly trực tiếp (ngoài reviewSessionIds) và vừa bấm "Đã nhớ"
-      if (filterReviewOnly && !reviewSessionIds && newStatus === 'mastered') {
-        const remainingCount = filteredVocab.length - 1;
-        if (remainingCount <= 0 || safeIndex >= remainingCount) {
-          setFilterReviewOnly(false);
-          setIsFlashcardCompleted(true);
-          if (remainingCount <= 0) {
-            confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-          }
-          return;
-        }
-        // Phần tử kế tiếp tự động dồn lên đúng vị trí safeIndex
-        triggerCardTransition('next');
-        setCurrentIndex(safeIndex);
-        return;
-      }
-
       if (safeIndex + 1 < filteredVocab.length) {
         triggerCardTransition('next');
         setCurrentIndex(safeIndex + 1);
       } else {
         // Đã học hết thẻ cuối cùng -> Mở màn hình tổng kết & gợi ý ôn lại từ chưa thuộc
         setIsFlashcardCompleted(true);
-        const remainingNotMastered = baseScopeVocab.filter(
-          (item) => updatedStatus[item.id] !== 'mastered'
-        );
-        if (remainingNotMastered.length === 0 && baseScopeVocab.length > 0) {
+        const remainingNotMastered = filterReviewOnly
+          ? filteredVocab.filter((item) => updatedStatus[item.id] !== 'mastered')
+          : baseScopeVocab.filter((item) => updatedStatus[item.id] !== 'mastered');
+        if (remainingNotMastered.length === 0 && filteredVocab.length > 0) {
           confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
         }
       }
@@ -580,11 +763,11 @@ export default function VocabPractice({
     [
       vocabStatus,
       filterReviewOnly,
-      reviewSessionIds,
-      filteredVocab.length,
+      filteredVocab,
       safeIndex,
       triggerCardTransition,
       baseScopeVocab,
+      setCurrentIndex,
     ]
   );
 
@@ -592,49 +775,34 @@ export default function VocabPractice({
   const handleStartReviewUnmastered = (shouldShuffle = false) => {
     const ids = scopeStats.unmasteredList.map((item) => item.id);
     if (ids.length === 0) return;
-    setShuffleNotice('');
     setFilterReviewOnly(false);
-    setShuffleSessionIds(null);
-    setReviewSessionIds(ids);
-    if (shouldShuffle) {
-      setShuffleSeed(createRandomSeed());
-    } else {
-      setShuffleSeed(null);
-    }
+    setReviewSession({
+      ids,
+      currentIndex: 0,
+      shuffleSeed: shouldShuffle ? createRandomSeed() : null,
+    });
     setIsFlashcardCompleted(false);
-    setCurrentIndex(0);
     triggerCardTransition('next');
   };
 
   // Học lại toàn bộ danh sách hiện tại từ đầu
   const handleRestartFlashcardDeck = (shouldShuffle = false) => {
-    setShuffleNotice('');
-    setReviewSessionIds(null);
+    const targetKey = getDeckStateKey(selectedLesson, filterKanjiOnly, false);
+    const nextSeed = shouldShuffle
+      ? createRandomSeed(deckStates[targetKey]?.shuffleSeed ?? null)
+      : null;
+
+    setReviewSession(null);
     setFilterReviewOnly(false);
-
-    if (shouldShuffle) {
-      const untouchedIds = baseScopeVocab
-        .filter((item) => !vocabStatus[item.id])
-        .map((item) => item.id);
-      if (untouchedIds.length === 0) {
-        setShuffleSessionIds(null);
-        setShuffleSeed(null);
-        setIsFlashcardCompleted(false);
-        setCurrentIndex(0);
-        setShuffleNotice(
-          'Tất cả các từ trong phần này đều đã được đánh dấu (Đã nhớ hoặc Cần ôn lại), không còn từ chưa thao tác để tráo.'
-        );
-        return;
-      }
-      setShuffleSessionIds(untouchedIds);
-      setShuffleSeed(createRandomSeed());
-    } else {
-      setShuffleSessionIds(null);
-      setShuffleSeed(null);
-    }
-
+    setSearchDeckState({ currentIndex: 0, shuffleSeed: nextSeed });
+    setDeckStates((prev) => ({
+      ...prev,
+      [targetKey]: {
+        currentIndex: 0,
+        shuffleSeed: nextSeed,
+      },
+    }));
     setIsFlashcardCompleted(false);
-    setCurrentIndex(0);
     triggerCardTransition('next');
   };
 
@@ -647,7 +815,24 @@ export default function VocabPractice({
       });
       return next;
     });
-    handleRestartFlashcardDeck(false);
+    const normalKey = getDeckStateKey(selectedLesson, filterKanjiOnly, false);
+    const reviewKey = getDeckStateKey(selectedLesson, filterKanjiOnly, true);
+    const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
+    setReviewSession(null);
+    setFilterReviewOnly(false);
+    setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+    setReviewFilterSnapshots((prev) => {
+      const next = { ...prev };
+      delete next[snapKey];
+      return next;
+    });
+    setDeckStates((prev) => ({
+      ...prev,
+      [normalKey]: { currentIndex: 0, shuffleSeed: null },
+      [reviewKey]: { currentIndex: 0, shuffleSeed: null },
+    }));
+    setIsFlashcardCompleted(false);
+    triggerCardTransition('next');
   };
 
   // Nút Reset thẻ: xóa trạng thái Đã nhớ / Cần ôn của phạm vi đang học (có xác nhận) và quay về thẻ 1
@@ -711,20 +896,30 @@ export default function VocabPractice({
     speech,
   ]);
 
-  const resetFlashcardSession = () => {
-    setShuffleNotice('');
-    setCurrentIndex(0);
+  // Chuyển sang bài học / bộ lọc khác mà vẫn giữ nguyên tiến độ thẻ của từng bài đã lưu
+  const switchDeckView = () => {
     setIsFlipped(false);
     setIsFlashcardCompleted(false);
-    setReviewSessionIds(null);
-    setShuffleSessionIds(null);
-    setShuffleSeed(null);
+    setReviewSession(null);
     setCardAnimKey((k) => k + 1);
   };
 
   const handleSelectLesson = (lessonVal) => {
+    if (lessonVal === selectedLesson && !reviewSession && !isFlashcardCompleted) {
+      return;
+    }
+    if (filterReviewOnly) {
+      const nextSnapKey = getReviewSnapshotKey(lessonVal, filterKanjiOnly);
+      setReviewFilterSnapshots((prev) => {
+        if (Array.isArray(prev[nextSnapKey]) && prev[nextSnapKey].length > 0) return prev;
+        return {
+          ...prev,
+          [nextSnapKey]: buildReviewSnapshotForScope(lessonVal, filterKanjiOnly),
+        };
+      });
+    }
     setSelectedLesson(lessonVal);
-    resetFlashcardSession();
+    switchDeckView();
   };
 
   const lessonNumber = Number(selectedLesson);
@@ -827,7 +1022,10 @@ export default function VocabPractice({
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
-                    resetFlashcardSession();
+                    setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+                    setIsFlipped(false);
+                    setIsFlashcardCompleted(false);
+                    setCardAnimKey((k) => k + 1);
                   }}
                   placeholder="Tìm Kanji, Kana, Tiếng Việt..."
                   className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-violet-500 focus:bg-white dark:focus:bg-slate-800"
@@ -836,7 +1034,10 @@ export default function VocabPractice({
                   <button
                     onClick={() => {
                       setSearchQuery('');
-                      resetFlashcardSession();
+                      setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+                      setIsFlipped(false);
+                      setIsFlashcardCompleted(false);
+                      setCardAnimKey((k) => k + 1);
                     }}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                   >
@@ -847,8 +1048,21 @@ export default function VocabPractice({
 
               <button
                 onClick={() => {
-                  setFilterKanjiOnly((prev) => !prev);
-                  resetFlashcardSession();
+                  const nextKanjiOnly = !filterKanjiOnly;
+                  if (filterReviewOnly) {
+                    const nextSnapKey = getReviewSnapshotKey(selectedLesson, nextKanjiOnly);
+                    setReviewFilterSnapshots((prev) => {
+                      if (Array.isArray(prev[nextSnapKey]) && prev[nextSnapKey].length > 0) {
+                        return prev;
+                      }
+                      return {
+                        ...prev,
+                        [nextSnapKey]: buildReviewSnapshotForScope(selectedLesson, nextKanjiOnly),
+                      };
+                    });
+                  }
+                  setFilterKanjiOnly(nextKanjiOnly);
+                  switchDeckView();
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   filterKanjiOnly
@@ -863,8 +1077,25 @@ export default function VocabPractice({
 
               <button
                 onClick={() => {
-                  setFilterReviewOnly((prev) => !prev);
-                  resetFlashcardSession();
+                  const nextReviewOnly = !filterReviewOnly;
+                  if (nextReviewOnly) {
+                    const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
+                    const ids = buildReviewSnapshotForScope(selectedLesson, filterKanjiOnly);
+                    const reviewDeckKey = getDeckStateKey(selectedLesson, filterKanjiOnly, true);
+                    setReviewFilterSnapshots((prev) => ({
+                      ...prev,
+                      [snapKey]: ids,
+                    }));
+                    setDeckStates((prev) => ({
+                      ...prev,
+                      [reviewDeckKey]: {
+                        currentIndex: 0,
+                        shuffleSeed: prev[reviewDeckKey]?.shuffleSeed ?? null,
+                      },
+                    }));
+                  }
+                  setFilterReviewOnly(nextReviewOnly);
+                  switchDeckView();
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                   filterReviewOnly
@@ -1035,10 +1266,10 @@ export default function VocabPractice({
 
                 {hasNextLesson && (
                   <button
-                    onClick={() => handleSelectLesson(String(lessonNumber + 1))}
+                    onClick={() => handleSelectLesson(String(lessons[currentLessonPos + 1]))}
                     className="flex items-center gap-2 px-5 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl text-sm font-bold shadow-sm transition-all active:scale-95"
                   >
-                    <span>Học tiếp Bài {lessonNumber + 1}</span>
+                    <span>Học tiếp Bài {lessons[currentLessonPos + 1]}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 )}
@@ -1051,13 +1282,13 @@ export default function VocabPractice({
                   <span>Học lại cả bài ({scopeStats.total} từ)</span>
                 </button>
 
-                {scopeStats.unseen > 0 && (
+                {scopeStats.total > 1 && (
                   <button
                     onClick={() => handleRestartFlashcardDeck(true)}
                     className="flex items-center gap-2 px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-bold transition-all active:scale-95"
                   >
                     <Shuffle className="w-4 h-4" />
-                    <span>Tráo {scopeStats.unseen} từ chưa thao tác</span>
+                    <span>Tráo &amp; học lại cả bài ({scopeStats.total} từ)</span>
                   </button>
                 )}
               </div>
@@ -1090,8 +1321,10 @@ export default function VocabPractice({
                 onClick={() => {
                   setSelectedLesson('all');
                   setSearchQuery('');
+                  setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+                  setFilterKanjiOnly(false);
                   setFilterReviewOnly(false);
-                  resetFlashcardSession();
+                  switchDeckView();
                 }}
                 className="px-4 py-2 bg-violet-600 text-white rounded-xl text-xs font-bold hover:bg-violet-700"
               >
@@ -1100,36 +1333,20 @@ export default function VocabPractice({
             </div>
           ) : (
             <>
-              {/* Thông báo khi không còn từ chưa thao tác để tráo */}
-              {shuffleNotice && (
-                <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl text-xs text-indigo-900 dark:text-indigo-200 animate-fadeIn">
-                  <div className="flex items-center gap-2 font-medium">
-                    <AlertCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                    <span>{shuffleNotice}</span>
-                  </div>
-                  <button
-                    onClick={() => setShuffleNotice('')}
-                    className="p-1 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-
-              {/* Banner thông báo khi đang trong chế độ tráo các từ chưa thao tác */}
-              {shuffleSessionIds && !reviewSessionIds && (
+              {/* Banner thông báo khi đang trong chế độ tráo thẻ */}
+              {shuffleSeed !== null && !reviewSession && (
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70 rounded-2xl text-xs text-violet-900 dark:text-violet-200 animate-fadeIn">
                   <div className="flex items-center gap-2 font-semibold">
                     <Shuffle className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
                     <span>
-                      Đang tráo <b>{filteredVocab.length} từ chưa có thao tác</b> (đã loại bỏ các từ Đã nhớ &amp; Cần ôn)
+                      Đang tráo ngẫu nhiên <b>{filteredVocab.length} thẻ</b>
                     </span>
                   </div>
                   <button
                     onClick={handleResetOrder}
                     className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-violet-200 dark:border-violet-700 text-violet-800 dark:text-violet-200 font-bold hover:bg-violet-100 transition-colors"
                   >
-                    Thoát tráo thẻ
+                    Thứ tự gốc
                   </button>
                 </div>
               )}
@@ -1157,7 +1374,8 @@ export default function VocabPractice({
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={handlePrevCard}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95"
+                    disabled={safeIndex <= 0}
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
                     title="Từ trước (Phím ←)"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -1170,7 +1388,8 @@ export default function VocabPractice({
 
                   <button
                     onClick={handleNextCard}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95"
+                    disabled={safeIndex + 1 >= filteredVocab.length}
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
                     title="Từ sau (Phím →)"
                   >
                     <span className="hidden sm:inline">Sau</span>
@@ -1179,15 +1398,16 @@ export default function VocabPractice({
 
                   <button
                     onClick={handleShuffleDeck}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all active:scale-95 ${
+                    disabled={filteredVocab.length <= 1}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ${
                       shuffleSeed !== null
                         ? 'bg-violet-600 text-white shadow-xs hover:bg-violet-700'
                         : 'bg-slate-100 dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/70 hover:text-violet-600 dark:hover:text-violet-300 text-slate-600 dark:text-slate-300'
                     }`}
                     title={
-                      reviewSessionIds
-                        ? 'Tráo ngẫu nhiên các từ đang ôn'
-                        : 'Tráo ngẫu nhiên chỉ những từ chưa có thao tác gì'
+                      filteredVocab.length <= 1
+                        ? 'Cần ít nhất 2 thẻ để tráo'
+                        : 'Tráo ngẫu nhiên toàn bộ thẻ trong danh sách hiện tại'
                     }
                   >
                     <Shuffle className="w-3.5 h-3.5" />
@@ -1212,8 +1432,7 @@ export default function VocabPractice({
                       scopeStats.review === 0 &&
                       safeIndex === 0 &&
                       shuffleSeed === null &&
-                      !shuffleSessionIds &&
-                      !reviewSessionIds
+                      !reviewSession
                     }
                     className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold transition-all active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed"
                     title="Reset tiến độ thẻ (Đã nhớ / Cần ôn) của bài hiện tại và quay về thẻ 1"
@@ -1526,16 +1745,14 @@ export default function VocabPractice({
                               Âm Hán: {currentWord.han_viet}
                             </span>
                           )}
-                          {effectiveShowFurigana &&
-                            currentWord.reading &&
-                            currentWord.reading !== currentWord.word_jp && (
-                              <p
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-block px-2 py-0.5 rounded-lg text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300 font-japanese select-text cursor-text"
-                              >
-                                {currentWord.reading}
-                              </p>
-                            )}
+                          {currentWord.reading && currentWord.reading !== currentWord.word_jp && (
+                            <p
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-block px-2 py-0.5 rounded-lg text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300 font-japanese select-text cursor-text"
+                            >
+                              {currentWord.reading}
+                            </p>
+                          )}
                           <h3
                             onClick={(e) => e.stopPropagation()}
                             className="inline-block px-3 py-0.5 rounded-2xl text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-wide font-japanese select-text cursor-text"

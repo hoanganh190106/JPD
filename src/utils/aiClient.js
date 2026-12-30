@@ -12,12 +12,38 @@ const MAX_CACHE_ENTRIES = 150;
 export const DEFAULT_AI_CONFIG = {
   provider: 'gemini',
   apiKey: '',
-  model: 'gemini-3.8-flash',
+  model: 'gemini-2.5-flash',
 };
 
+const VALID_GEMINI_MODELS = new Set([
+  'gemini-2.5-flash',
+  'gemini-2.5-pro',
+  'gemini-2.0-flash',
+]);
+
+function normalizeGeminiModel(model) {
+  if (!model || model === 'gemini-3.8-flash' || model === 'gemini-1.5-flash') {
+    return 'gemini-2.5-flash';
+  }
+  if (model === 'gemini-3.8-pro') {
+    return 'gemini-2.5-pro';
+  }
+  return VALID_GEMINI_MODELS.has(model) ? model : 'gemini-2.5-flash';
+}
+
+function getDeletedStorageKey(level = 'N5') {
+  const lv = String(level || 'N5').toUpperCase();
+  return lv === 'N5' ? DELETED_VOCAB_KEY : `jpd133_deleted_vocab_${lv.toLowerCase()}_v1`;
+}
+
+function getEditedStorageKey(level = 'N5') {
+  const lv = String(level || 'N5').toUpperCase();
+  return lv === 'N5' ? EDITED_VOCAB_KEY : `jpd133_edited_vocab_${lv.toLowerCase()}_v1`;
+}
+
 let customVocabMemoryCache = null;
-let deletedVocabMemoryCache = null;
-let editedVocabMemoryCache = null;
+const deletedVocabMemoryCache = {};
+const editedVocabMemoryCache = {};
 let aiCacheMemory = null;
 
 // ====================================================================
@@ -29,8 +55,9 @@ export function getAiConfig() {
     if (saved) {
       const config = { ...DEFAULT_AI_CONFIG, ...JSON.parse(saved) };
       if (config.provider === 'gemini') {
-        if (!config.model || config.model === 'gemini-2.5-flash') {
-          config.model = 'gemini-3.8-flash';
+        const normalized = normalizeGeminiModel(config.model);
+        if (config.model !== normalized) {
+          config.model = normalized;
           localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(config));
         }
       }
@@ -155,28 +182,30 @@ export function removeCustomVocab(id) {
   }
 }
 
-export function getDeletedVocabIds() {
-  if (deletedVocabMemoryCache !== null) return deletedVocabMemoryCache;
+export function getDeletedVocabIds(level = 'N5') {
+  const storageKey = getDeletedStorageKey(level);
+  if (deletedVocabMemoryCache[storageKey]) return deletedVocabMemoryCache[storageKey];
   try {
-    const saved = localStorage.getItem(DELETED_VOCAB_KEY);
+    const saved = localStorage.getItem(storageKey);
     const arr = saved ? JSON.parse(saved) : [];
-    deletedVocabMemoryCache = new Set(Array.isArray(arr) ? arr : []);
+    deletedVocabMemoryCache[storageKey] = new Set(Array.isArray(arr) ? arr : []);
   } catch {
-    deletedVocabMemoryCache = new Set();
+    deletedVocabMemoryCache[storageKey] = new Set();
   }
-  return deletedVocabMemoryCache;
+  return deletedVocabMemoryCache[storageKey];
 }
 
-export function addDeletedVocabId(id) {
+export function addDeletedVocabId(id, level = 'N5') {
+  const storageKey = getDeletedStorageKey(level);
   try {
-    const current = new Set(getDeletedVocabIds());
+    const current = new Set(getDeletedVocabIds(level));
     current.add(id);
-    deletedVocabMemoryCache = current;
-    localStorage.setItem(DELETED_VOCAB_KEY, JSON.stringify([...current]));
+    deletedVocabMemoryCache[storageKey] = current;
+    localStorage.setItem(storageKey, JSON.stringify([...current]));
     return current;
   } catch (e) {
     console.error('Error deleting vocab id:', e);
-    return getDeletedVocabIds();
+    return getDeletedVocabIds(level);
   }
 }
 
@@ -193,40 +222,43 @@ export function updateCustomVocabItem(id, patch) {
   }
 }
 
-export function getEditedVocabMap() {
-  if (editedVocabMemoryCache !== null) return editedVocabMemoryCache;
+export function getEditedVocabMap(level = 'N5') {
+  const storageKey = getEditedStorageKey(level);
+  if (editedVocabMemoryCache[storageKey]) return editedVocabMemoryCache[storageKey];
   try {
-    const saved = localStorage.getItem(EDITED_VOCAB_KEY);
-    editedVocabMemoryCache = saved ? JSON.parse(saved) : {};
+    const saved = localStorage.getItem(storageKey);
+    editedVocabMemoryCache[storageKey] = saved ? JSON.parse(saved) : {};
   } catch {
-    editedVocabMemoryCache = {};
+    editedVocabMemoryCache[storageKey] = {};
   }
-  return editedVocabMemoryCache;
+  return editedVocabMemoryCache[storageKey];
 }
 
-export function saveEditedVocabItem(id, patch) {
+export function saveEditedVocabItem(id, patch, level = 'N5') {
+  const storageKey = getEditedStorageKey(level);
   try {
-    const current = { ...getEditedVocabMap() };
+    const current = { ...getEditedVocabMap(level) };
     current[id] = { ...(current[id] || {}), ...patch };
-    editedVocabMemoryCache = current;
-    localStorage.setItem(EDITED_VOCAB_KEY, JSON.stringify(current));
+    editedVocabMemoryCache[storageKey] = current;
+    localStorage.setItem(storageKey, JSON.stringify(current));
     return current;
   } catch (e) {
     console.error('Error saving edited vocab:', e);
-    return getEditedVocabMap();
+    return getEditedVocabMap(level);
   }
 }
 
-export function removeEditedVocabItem(id) {
+export function removeEditedVocabItem(id, level = 'N5') {
+  const storageKey = getEditedStorageKey(level);
   try {
-    const current = { ...getEditedVocabMap() };
+    const current = { ...getEditedVocabMap(level) };
     delete current[id];
-    editedVocabMemoryCache = current;
-    localStorage.setItem(EDITED_VOCAB_KEY, JSON.stringify(current));
+    editedVocabMemoryCache[storageKey] = current;
+    localStorage.setItem(storageKey, JSON.stringify(current));
     return current;
   } catch (e) {
     console.error('Error restoring edited vocab:', e);
-    return getEditedVocabMap();
+    return getEditedVocabMap(level);
   }
 }
 
@@ -285,17 +317,14 @@ export async function testAiConnection(config) {
 
   try {
     if (provider === 'gemini') {
-      let targetModel = model || 'gemini-3.8-flash';
-      if (targetModel === 'gemini-2.5-flash') {
-        targetModel = 'gemini-3.8-flash';
-      }
+      const targetModel = normalizeGeminiModel(model);
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${targetModel}:generateContent?key=${apiKey.trim()}`;
 
       const generationConfig = {
         maxOutputTokens: 10,
         temperature: 0.1,
       };
-      if (targetModel.includes('gemini-3.8') || targetModel.includes('gemini-2.5')) {
+      if (targetModel.includes('gemini-2.5')) {
         generationConfig.thinkingConfig = { thinkingBudget: 0 };
       }
 
@@ -366,10 +395,7 @@ async function callAiRaw(prompt, systemInstruction = '', signal = null) {
   }
 
   if (provider === 'gemini') {
-    let targetModel = model || 'gemini-3.8-flash';
-    if (targetModel === 'gemini-2.5-flash') {
-      targetModel = 'gemini-3.8-flash';
-    }
+    const targetModel = normalizeGeminiModel(model);
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${targetModel}:generateContent?key=${apiKey.trim()}`;
 
     const contents = [];
@@ -385,7 +411,7 @@ async function callAiRaw(prompt, systemInstruction = '', signal = null) {
       responseMimeType: 'application/json',
     };
 
-    if (targetModel.includes('gemini-3.8') || targetModel.includes('gemini-2.5')) {
+    if (targetModel.includes('gemini-2.5')) {
       generationConfig.thinkingConfig = {
         thinkingBudget: 0,
       };

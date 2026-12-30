@@ -187,6 +187,7 @@ export default function App() {
           {activeTab === 'kanji' && (
             <Suspense fallback={<TabLoadingFallback label={`Đang tải Kanji Bloom ${level}...`} />}>
               <KanjiBloomApp
+                key={`kanji-${currentUser.username}`}
                 level={level}
                 setLevel={setLevel}
                 username={currentUser.username}

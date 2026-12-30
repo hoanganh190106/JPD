@@ -17,9 +17,13 @@ import { getAiConfig, saveAiConfig, testAiConnection } from '../utils/aiClient';
 export default function AiSettingsModal({ isOpen, onClose }) {
   const initialConfig = getAiConfig();
   const initialModel =
-    initialConfig.model === 'gemini-2.5-flash'
-      ? 'gemini-3.8-flash'
-      : initialConfig.model || (initialConfig.provider === 'deepseek' ? 'deepseek-chat' : 'gemini-3.8-flash');
+    initialConfig.provider === 'deepseek'
+      ? initialConfig.model || 'deepseek-chat'
+      : initialConfig.model === 'gemini-3.8-pro'
+        ? 'gemini-2.5-pro'
+        : ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'].includes(initialConfig.model)
+          ? initialConfig.model
+          : 'gemini-2.5-flash';
 
   const [provider, setProvider] = useState(initialConfig.provider || 'gemini');
   const [apiKey, setApiKey] = useState(initialConfig.apiKey || '');
@@ -33,7 +37,7 @@ export default function AiSettingsModal({ isOpen, onClose }) {
   const handleProviderChange = (newProvider) => {
     setProvider(newProvider);
     if (newProvider === 'gemini') {
-      setModel('gemini-3.8-flash');
+      setModel('gemini-2.5-flash');
     } else {
       setModel('deepseek-chat');
     }
@@ -70,11 +74,10 @@ export default function AiSettingsModal({ isOpen, onClose }) {
   };
 
   const handleSave = () => {
-    const finalModel = (provider === 'gemini' && model === 'gemini-2.5-flash') ? 'gemini-3.8-flash' : model;
     saveAiConfig({
       provider,
       apiKey: apiKey.trim(),
-      model: finalModel
+      model,
     });
     setSavedSuccess(true);
     setTimeout(() => {
@@ -134,7 +137,7 @@ export default function AiSettingsModal({ isOpen, onClose }) {
                   <span className="font-bold text-slate-900 dark:text-white text-sm">Google Gemini</span>
                   {provider === 'gemini' && <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
                 </div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Mặc định: gemini-3.8-flash (Nhanh & Miễn phí)</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">Mặc định: gemini-2.5-flash (Nhanh &amp; Miễn phí)</span>
               </button>
 
               <button
@@ -162,13 +165,13 @@ export default function AiSettingsModal({ isOpen, onClose }) {
             </label>
             {provider === 'gemini' ? (
               <select
-                value={model === 'gemini-2.5-flash' ? 'gemini-3.8-flash' : model}
+                value={model}
                 onChange={(e) => setModel(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:border-indigo-500"
               >
-                <option value="gemini-3.8-flash">gemini-3.8-flash (Khuyên dùng - Nhanh, chuẩn nhất)</option>
-                <option value="gemini-3.8-pro">gemini-3.8-pro (Phân tích sâu, chính xác cao)</option>
-                <option value="gemini-1.5-flash">gemini-1.5-flash (Dự phòng ổn định)</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash (Khuyên dùng - Nhanh, chuẩn nhất)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (Phân tích sâu, chính xác cao)</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng ổn định)</option>
               </select>
             ) : (
               <input
