@@ -357,6 +357,9 @@ export function saveUserState(username, state) {
   const key = getUserStorageKey(KB_STORAGE_BASE, username);
   try {
     localStorage.setItem(key, JSON.stringify(state));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('jpd-progress-updated'));
+    }
   } catch {
     // ignore quota errors
   }

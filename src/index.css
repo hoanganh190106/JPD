@@ -5,6 +5,78 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
   --font-japanese: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-serif: "Lora", "Noto Serif JP", Georgia, serif;
+}
+
+:root {
+  --kb-bg: #faf9f5;
+  --kb-surface: #ffffff;
+  --kb-header: rgba(255, 254, 250, 0.9);
+  --kb-border: #e4e5dc;
+  --kb-border-strong: #d5d9ce;
+  --kb-text: #233e35;
+  --kb-muted: #596c62;
+  --kb-subtle: #78887f;
+  --kb-green: #265a48;
+  --kb-green-hover: #154132;
+  --kb-green-soft: #e7f2e9;
+  --kb-green-soft-2: #edf5ef;
+  --kb-sage: #e4f0df;
+  --kb-peach: #faebd4;
+  --kb-peach-2: #ffebd7;
+  --kb-hint-bg: #fff3e8;
+  --kb-hint-text: #a05139;
+  --kb-coral: #b44245;
+  --kb-sakura: #e68a87;
+  --kb-sakura-strong: #cf6d62;
+  --kb-dot: #eb9083;
+  --kb-badge-due: #b74f48;
+  --kb-ok-bg: #dcf0df;
+  --kb-ok-text: #16573c;
+  --kb-ok-border: #46825d;
+  --kb-err-bg: #fbe6e1;
+  --kb-err-text: #883026;
+  --kb-warn-bg: #fff2df;
+  --kb-warn-text: #a16910;
+  --kb-tile-bg: #fffcf6;
+  --kb-tile-warm: #fbf3e4;
+  --kb-serif: "Lora", "Noto Serif JP", "Times New Roman", Georgia, serif;
+  --kb-kanji-font: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --kb-jp-sans: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+.dark {
+  --kb-bg: #0f1714;
+  --kb-surface: #15211d;
+  --kb-header: rgba(18, 28, 24, 0.9);
+  --kb-border: #24352e;
+  --kb-border-strong: #324940;
+  --kb-text: #e6efe9;
+  --kb-muted: #9eb3a8;
+  --kb-subtle: #7c9488;
+  --kb-green: #2f755d;
+  --kb-green-hover: #3b8d71;
+  --kb-green-soft: #1b3229;
+  --kb-green-soft-2: #172b23;
+  --kb-sage: #1a2f26;
+  --kb-peach: #2a2219;
+  --kb-peach-2: #2c2119;
+  --kb-hint-bg: #2b211a;
+  --kb-hint-text: #f0a88c;
+  --kb-coral: #f07b7e;
+  --kb-sakura: #e68a87;
+  --kb-sakura-strong: #e07b70;
+  --kb-dot: #eb9083;
+  --kb-badge-due: #cf5b54;
+  --kb-ok-bg: #153526;
+  --kb-ok-text: #7ce2b0;
+  --kb-ok-border: #2e7b57;
+  --kb-err-bg: #361c1a;
+  --kb-err-text: #fca5a5;
+  --kb-warn-bg: #332714;
+  --kb-warn-text: #fbbf24;
+  --kb-tile-bg: #1a2722;
+  --kb-tile-warm: #26231c;
 }
 
 @layer base {
@@ -13,23 +85,77 @@
   }
 
   body {
-    @apply bg-[#f6f7fb] dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased font-sans selection:bg-rose-500 selection:text-white min-h-screen transition-colors duration-200;
+    background-color: var(--kb-bg);
+    color: var(--kb-text);
+    @apply antialiased font-sans selection:bg-[#bc5452] selection:text-white min-h-screen transition-colors duration-200;
     font-feature-settings: "palt";
     background-image:
-      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
-      radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.06) 0px, transparent 42%);
+      radial-gradient(at 0% 0%, rgba(38, 90, 72, 0.06) 0px, transparent 48%),
+      radial-gradient(at 100% 0%, rgba(230, 138, 135, 0.08) 0px, transparent 42%);
     background-attachment: fixed;
   }
 
   .dark body {
     background-image:
-      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.08) 0px, transparent 45%);
+      radial-gradient(at 0% 0%, rgba(47, 117, 93, 0.14) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(224, 123, 112, 0.09) 0px, transparent 45%);
   }
 
   button:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Shared Washi Studio Surfaces & Typography */
+.jpd-serif {
+  font-family: var(--kb-serif);
+  letter-spacing: -0.02em;
+}
+
+.jpd-kanji {
+  font-family: var(--kb-kanji-font);
+}
+
+.jpd-card {
+  background: var(--kb-surface);
+  border: 1px solid var(--kb-border);
+  border-radius: 20px;
+  box-shadow: 0 3px 14px rgba(19, 47, 33, 0.03);
+}
+
+.jpd-btn-primary {
+  background: var(--kb-green);
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background 0.15s, transform 0.12s;
+}
+.jpd-btn-primary:hover:not(:disabled) {
+  background: var(--kb-green-hover);
+}
+.jpd-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.jpd-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.jpd-btn-outline {
+  background: var(--kb-surface);
+  color: var(--kb-text);
+  border: 1px solid var(--kb-border-strong);
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.jpd-btn-outline:hover:not(:disabled) {
+  background: var(--kb-green-soft-2);
+  border-color: var(--kb-green);
+}
+.jpd-btn-outline:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 
 /* Animations */
@@ -67,7 +193,7 @@
 @keyframes cardSlideNext {
   from {
     opacity: 0;
-    transform: translateX(28px) scale(0.985);
+    transform: translateX(24px) scale(0.988);
   }
   to {
     opacity: 1;
@@ -78,7 +204,7 @@
 @keyframes cardSlidePrev {
   from {
     opacity: 0;
-    transform: translateX(-28px) scale(0.985);
+    transform: translateX(-24px) scale(0.988);
   }
   to {
     opacity: 1;
@@ -95,11 +221,11 @@
 }
 
 .animate-card-next {
-  animation: cardSlideNext 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardSlideNext 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-card-prev {
-  animation: cardSlidePrev 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardSlidePrev 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sound-bar {
@@ -145,17 +271,17 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c8cec3;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9ea89a;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #2c4038;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3d584d;
 }
 
 /* Japanese ruby styling */
@@ -166,6 +292,7 @@ rt {
   font-size: 0.6em;
   font-weight: 500;
   line-height: 1.2;
+  color: var(--kb-muted);
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;

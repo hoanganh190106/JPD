@@ -22,7 +22,6 @@ import {
   buildRecallItems,
   shuffleArr,
 } from './kanjiBloomStore';
-import { SakuraLogo } from './SakuraArt';
 import KanjiHomeView from './KanjiHomeView';
 import KanjiLearnView from './KanjiLearnView';
 import KanjiReviewView from './KanjiReviewView';
@@ -49,6 +48,8 @@ const LEVEL_NUM_TO_STR = { 5: 'N5', 4: 'N4', 3: 'N3' };
 export default function KanjiBloomApp({
   level = 'N5',
   setLevel,
+  subTab: controlledSubTab,
+  setSubTab: setControlledSubTab,
   username,
   speech,
 }) {
@@ -57,7 +58,15 @@ export default function KanjiBloomApp({
   const [state, setState] = useState(() => loadUserState(username));
 
   // Sub-navigation: 'home' | 'learn' | 'review' | 'library' | 'games' | 'exam' | 'notebook' | 'progress'
-  const [subTab, setSubTab] = useState('learn');
+  const [localSubTab, setLocalSubTab] = useState('learn');
+  const subTab = controlledSubTab || localSubTab;
+  const setSubTab = useCallback(
+    (next) => {
+      if (setControlledSubTab) setControlledSubTab(next);
+      else setLocalSubTab(next);
+    },
+    [setControlledSubTab]
+  );
   const [studyTarget, setStudyTarget] = useState(null);
   const [examPrefill, setExamPrefill] = useState(null);
   const [quickGameTrigger, setQuickGameTrigger] = useState(null);
@@ -175,7 +184,7 @@ export default function KanjiBloomApp({
       setSubTab('learn');
       setStudyTarget({ k, listKey: c.lv, groupIdx: 0, isSession: false });
     },
-    [dataset, handleChangeLevel]
+    [dataset, handleChangeLevel, setSubTab]
   );
 
   const handleOpenRecall = useCallback(
@@ -195,7 +204,7 @@ export default function KanjiBloomApp({
     } else {
       setSubTab('review');
     }
-  }, [dataset, dueItems]);
+  }, [dataset, dueItems, setSubTab]);
 
   const handleStartGroupReview = useCallback(
     (grp, title) => {
@@ -267,93 +276,75 @@ export default function KanjiBloomApp({
   ];
 
   return (
-    <div className="kb-root max-w-[1200px] mx-auto">
-      {/* Exact Kanji Bloom Header */}
-      <header className="kb-header px-4 sm:px-7">
-        <div className="flex items-center justify-between gap-3 min-h-[72px]">
-          {/* Brand Logo */}
+    <div className="kb-root max-w-5xl mx-auto space-y-4">
+      {/* Unified Single-Row Kanji Sub-Navigation Bar (no duplicate nested brand header) */}
+      <div className="jpd-card px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+        <nav
+          aria-label="Phân mục học Kanji"
+          className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5"
+        >
+          {NAV_ITEMS.map(({ id, label, Icon, badge }) => {
+            const active = subTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setSubTab(id);
+                  if (id !== 'learn') setStudyTarget(null);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] whitespace-nowrap transition-all ${
+                  active
+                    ? 'bg-[var(--kb-green)] text-white font-bold shadow-2xs'
+                    : 'text-[var(--kb-muted)] font-semibold hover:text-[var(--kb-text)] hover:bg-[var(--kb-bg)]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{label}</span>
+                {badge > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
+                      active
+                        ? 'bg-white text-[var(--kb-green)]'
+                        : 'text-white bg-[var(--kb-badge-due)]'
+                    }`}
+                  >
+                    {badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={() => {
-              setSubTab('home');
-              setStudyTarget(null);
-            }}
-            className="flex items-center gap-2 shrink-0 py-2"
+            onClick={() => setSubTab('notebook')}
+            className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
+              subTab === 'notebook'
+                ? 'bg-[var(--kb-green)] text-white border-[var(--kb-green)]'
+                : 'bg-[var(--kb-surface)] text-[var(--kb-text)] border-[var(--kb-border)] hover:border-[var(--kb-green)]'
+            }`}
+            title="Sổ tay (Kanji & Từ đã lưu)"
           >
-            <SakuraLogo size={28} />
-            <span className="kb-serif text-2xl font-bold tracking-tight text-[var(--kb-text)]">
-              Kanji <span className="italic font-normal text-[#bc5452]">Bloom</span>
-            </span>
+            <Bookmark className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Sổ tay</span>
           </button>
-
-          {/* Center 6 Navigation Tabs */}
-          <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
-            {NAV_ITEMS.map(({ id, label, Icon, badge }) => {
-              const active = subTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    setSubTab(id);
-                    if (id !== 'learn') setStudyTarget(null);
-                  }}
-                  className={`kb-nav-btn ${active ? 'active' : ''}`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{label}</span>
-                  {badge > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[11px] font-bold leading-none text-white bg-[var(--kb-badge-due)]">
-                      {badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right Circular Utility Buttons (Sổ tay + Cài đặt) */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setSubTab('notebook')}
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
-                subTab === 'notebook'
-                  ? 'bg-[var(--kb-green)] text-white border-[var(--kb-green)]'
-                  : 'bg-[var(--kb-surface)] text-[var(--kb-text)] border-[var(--kb-border)] hover:border-[var(--kb-green)]'
-              }`}
-              title="Sổ tay (Kanji & Từ đã lưu)"
-              aria-label="Sổ tay"
-            >
-              <Bookmark className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setSettingsModal({ open: true, mode: 'settings' })}
-              className="w-10 h-10 rounded-full border border-[var(--kb-border)] bg-[var(--kb-surface)] text-[var(--kb-text)] hover:border-[var(--kb-green)] flex items-center justify-center transition-colors"
-              title="Cài đặt học & Sao lưu"
-              aria-label="Cài đặt"
-            >
-              <Settings className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSettingsModal({ open: true, mode: 'settings' })}
+            className="px-2.5 py-1.5 rounded-xl border border-[var(--kb-border)] bg-[var(--kb-surface)] text-[var(--kb-text)] hover:border-[var(--kb-green)] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+            title="Cài đặt học & Sao lưu dữ liệu"
+          >
+            <Settings className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Cài đặt &amp; Sao lưu</span>
+          </button>
         </div>
-      </header>
-
-      {/* Status Strip below Header */}
-      <div className="px-5 sm:px-8 pt-3 pb-1 flex items-center justify-between gap-2 text-xs text-[var(--kb-muted)]">
-        <span>Học tự do · Tiến độ lưu trên trình duyệt này</span>
-        <button
-          type="button"
-          onClick={() => setSettingsModal({ open: true, mode: 'backup' })}
-          className="underline font-semibold text-[var(--kb-text)] hover:text-[var(--kb-green)]"
-        >
-          Sao lưu
-        </button>
       </div>
 
       {/* Main Content Container */}
-      <div className="px-4 sm:px-8 py-5 sm:py-6">
+      <div>
         {subTab === 'home' && (
           <KanjiHomeView
             state={effectiveState}
@@ -486,12 +477,14 @@ export default function KanjiBloomApp({
       </div>
 
       {/* Footer */}
-      <footer className="px-5 sm:px-8 py-4 border-t border-[var(--kb-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--kb-muted)]">
+      <footer className="pt-3 border-t border-[var(--kb-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--kb-muted)]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-semibold text-[var(--kb-text)]">Kanji Bloom</span>
+          <button type="button" onClick={() => setSubTab('progress')} className="hover:underline font-semibold text-[var(--kb-text)]">
+            Vườn Sakura &amp; Tiến độ
+          </button>
           <span>·</span>
-          <button type="button" onClick={() => setSubTab('progress')} className="hover:underline">
-            Tiến độ
+          <button type="button" onClick={() => setSettingsModal({ open: true, mode: 'backup' })} className="hover:underline">
+            Sao lưu JSON
           </button>
           <span>·</span>
           <button type="button" onClick={() => setFeedbackModal({ open: true, k: '' })} className="hover:underline">
@@ -502,7 +495,7 @@ export default function KanjiBloomApp({
             Nguồn học liệu
           </button>
         </div>
-        <span>Dữ liệu Kanji Bloom v{dataset.version} · CC BY-SA 4.0 · KanjiVG CC BY-SA 3.0</span>
+        <span>Dữ liệu Kanji v{dataset.version} · CC BY-SA 4.0 · KanjiVG CC BY-SA 3.0</span>
       </footer>
 
       {/* ==================== ALL MODALS (Conditional mount) ==================== */}

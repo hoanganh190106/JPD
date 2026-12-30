@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { useSpeech } from './hooks/useSpeech';
 import Header from './components/Header';
 import LoginScreen from './components/LoginScreen';
 import { LEVELS, DEFAULT_LEVEL, LEVEL_STORAGE_KEY } from './data/levelRegistry';
 import { getCurrentUser, logoutUser } from './utils/auth';
+import { parseHashRoute, buildHashRoute, syncHashRoute } from './utils/hashRouter';
 
-// Code-splitting: chỉ tải code & dữ liệu các tab khi người dùng chuyển sang
 const VocabPractice = lazy(() => import('./components/VocabPractice'));
 const KanjiBloomApp = lazy(() => import('./components/kanji-bloom/KanjiBloomApp'));
 const AiLookupView = lazy(() => import('./components/AiLookupView'));
@@ -19,19 +19,19 @@ const TAB_KEY = 'jpd_active_tab_v1';
 
 function TabLoadingFallback({ label = 'Đang tải nội dung...' }) {
   return (
-    <div className="max-w-4xl mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-3xl border border-slate-200/80 dark:border-slate-800 p-12 text-center text-slate-500 dark:text-slate-400 text-sm shadow-sm animate-fadeIn">
-      <div className="w-8 h-8 border-2 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+    <div className="max-w-4xl mx-auto jpd-card p-12 text-center text-[var(--kb-muted)] text-sm animate-fadeIn">
+      <div className="w-8 h-8 border-2 border-[var(--kb-green)] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
       <p className="font-medium">{label}</p>
     </div>
   );
 }
 
 export default function App() {
-  // Auth session (lưu trong localStorage, không mất khi F5)
   const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
+  const [initialHash] = useState(() => parseHashRoute());
 
-  // Tabs: 'vocabulary' | 'kanji' | 'ai-lookup'
-  const [activeTab, setActiveTab] = useState(() => {
+  const [activeTab, setActiveTabState] = useState(() => {
+    if (initialHash?.tab) return initialHash.tab;
     try {
       const saved = localStorage.getItem(TAB_KEY);
       return ['vocabulary', 'kanji', 'ai-lookup'].includes(saved) ? saved : 'vocabulary';
@@ -39,6 +39,43 @@ export default function App() {
       return 'vocabulary';
     }
   });
+
+  const [level, setLevelState] = useState(() => {
+    if (initialHash?.level) return initialHash.level;
+    try {
+      const saved = localStorage.getItem(LEVEL_STORAGE_KEY);
+      return LEVELS.includes(saved) ? saved : DEFAULT_LEVEL;
+    } catch {
+      return DEFAULT_LEVEL;
+    }
+  });
+
+  const [kanjiSubTab, setKanjiSubTabState] = useState(
+    () => initialHash?.kanjiSubTab || 'learn'
+  );
+  const [vocabRoute, setVocabRoute] = useState(() => ({
+    lesson: initialHash?.lesson || null,
+    studyMode: initialHash?.studyMode || null,
+  }));
+  const [externalRouteEpoch, setExternalRouteEpoch] = useState(0);
+
+  const lastWrittenHashRef = useRef('');
+  const latestRouteRef = useRef({
+    tab: activeTab,
+    level,
+    lesson: vocabRoute.lesson || 'all',
+    studyMode: vocabRoute.studyMode || 'flashcard',
+    kanjiSubTab,
+  });
+
+  useEffect(() => {
+    latestRouteRef.current = {
+      ...latestRouteRef.current,
+      tab: activeTab,
+      level,
+      kanjiSubTab,
+    };
+  }, [activeTab, level, kanjiSubTab]);
 
   useEffect(() => {
     try {
@@ -48,16 +85,6 @@ export default function App() {
     }
   }, [activeTab]);
 
-  // JLPT Level: 'N5' | 'N4' | 'N3'
-  const [level, setLevel] = useState(() => {
-    try {
-      const saved = localStorage.getItem(LEVEL_STORAGE_KEY);
-      return LEVELS.includes(saved) ? saved : DEFAULT_LEVEL;
-    } catch {
-      return DEFAULT_LEVEL;
-    }
-  });
-
   useEffect(() => {
     try {
       localStorage.setItem(LEVEL_STORAGE_KEY, level);
@@ -66,14 +93,100 @@ export default function App() {
     }
   }, [level]);
 
+  // Write initial hash URL if empty and listen to Browser Back / Forward
+  useEffect(() => {
+    if (!currentUser) return undefined;
+    if (!window.location.hash) {
+      const h = buildHashRoute(latestRouteRef.current);
+      lastWrittenHashRef.current = h;
+      syncHashRoute(latestRouteRef.current, { replace: true });
+    }
+
+    const onHashChange = () => {
+      if (window.location.hash === lastWrittenHashRef.current) return;
+      const parsed = parseHashRoute(window.location.hash);
+      if (!parsed) return;
+
+      setActiveTabState(parsed.tab);
+      if (parsed.level) setLevelState(parsed.level);
+      if (parsed.tab === 'kanji' && parsed.kanjiSubTab) {
+        setKanjiSubTabState(parsed.kanjiSubTab);
+      }
+      if (parsed.tab === 'vocabulary') {
+        setVocabRoute({
+          lesson: parsed.lesson || 'all',
+          studyMode: parsed.studyMode || 'flashcard',
+        });
+        setExternalRouteEpoch((n) => n + 1);
+      }
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [currentUser]);
+
+  const pushRoute = useCallback((nextPartial, replace = false) => {
+    const merged = { ...latestRouteRef.current, ...nextPartial };
+    latestRouteRef.current = merged;
+    const h = buildHashRoute(merged);
+    lastWrittenHashRef.current = h;
+    syncHashRoute(merged, { replace });
+  }, []);
+
+  const setActiveTab = useCallback(
+    (nextTab) => {
+      setActiveTabState(nextTab);
+      pushRoute({ tab: nextTab }, false);
+    },
+    [pushRoute]
+  );
+
+  const setLevel = useCallback(
+    (nextLv) => {
+      setLevelState(nextLv);
+      setVocabRoute({ lesson: null, studyMode: null });
+      pushRoute({ level: nextLv }, false);
+    },
+    [pushRoute]
+  );
+
+  const setKanjiSubTab = useCallback(
+    (nextSub) => {
+      setKanjiSubTabState(nextSub);
+      pushRoute({ tab: 'kanji', kanjiSubTab: nextSub }, false);
+    },
+    [pushRoute]
+  );
+
+  const handleVocabRouteChange = useCallback(
+    ({ lesson, studyMode }) => {
+      latestRouteRef.current = {
+        ...latestRouteRef.current,
+        lesson: lesson || 'all',
+        studyMode: studyMode || 'flashcard',
+      };
+      if (latestRouteRef.current.tab === 'vocabulary') {
+        const h = buildHashRoute(latestRouteRef.current);
+        lastWrittenHashRef.current = h;
+        syncHashRoute(latestRouteRef.current, { replace: true });
+      }
+    },
+    []
+  );
+
+  const handleOpenProgressGarden = useCallback(() => {
+    setActiveTabState('kanji');
+    setKanjiSubTabState('progress');
+    pushRoute({ tab: 'kanji', kanjiSubTab: 'progress' }, false);
+  }, [pushRoute]);
+
   const handleSwitchToN5 = useCallback(() => {
     setLevel('N5');
-  }, []);
+  }, [setLevel]);
 
   const [isGeneralDrawerOpen, setIsGeneralDrawerOpen] = useState(false);
   const [isAiSettingsOpen, setIsAiSettingsOpen] = useState(false);
 
-  // Settings
   const [speed, setSpeed] = useState(() => {
     const saved = localStorage.getItem(SPEED_KEY);
     return saved ? Number(saved) : 1.0;
@@ -96,7 +209,6 @@ export default function App() {
     localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
-  // Speech Controller
   const speech = useSpeech(speed);
 
   useEffect(() => {
@@ -128,15 +240,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-slate-800 dark:text-slate-100">
-      {/* Top Header */}
+    <div className="min-h-screen flex flex-col font-sans text-[var(--kb-text)]">
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         level={level}
         setLevel={setLevel}
-        speed={speed}
-        setSpeed={setSpeed}
         showFurigana={showFurigana}
         setShowFurigana={setShowFurigana}
         isDark={isDark}
@@ -144,13 +253,12 @@ export default function App() {
         toggleSidebar={handleToggleSidebar}
         isSidebarOpen={isGeneralDrawerOpen}
         onOpenAiSettings={() => setIsAiSettingsOpen(true)}
+        onOpenProgressGarden={handleOpenProgressGarden}
         currentUser={currentUser}
         onLogout={handleLogout}
       />
 
-      {/* Main Layout Area */}
-      <div className="flex-1 flex max-w-[1600px] w-full mx-auto">
-        {/* General Navigation Drawer */}
+      <div className="flex-1 flex max-w-[1440px] w-full mx-auto">
         {isGeneralDrawerOpen && (
           <Suspense fallback={null}>
             <GeneralDrawer
@@ -162,18 +270,24 @@ export default function App() {
               onLogout={handleLogout}
               onSwitchToN5={handleSwitchToN5}
               onOpenAiSettings={() => setIsAiSettingsOpen(true)}
+              onOpenProgressGarden={() => {
+                setIsGeneralDrawerOpen(false);
+                handleOpenProgressGarden();
+              }}
             />
           </Suspense>
         )}
 
-        {/* Center Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-7 overflow-y-auto">
           {activeTab === 'vocabulary' && (
             <Suspense fallback={<TabLoadingFallback label="Đang tải kho từ vựng..." />}>
               <VocabPractice
-                key={`vocab-${currentUser.username}-${level}`}
+                key={`vocab-${currentUser.username}-${level}-${externalRouteEpoch}`}
                 level={level}
                 username={currentUser.username}
+                routeLesson={vocabRoute.lesson}
+                routeStudyMode={vocabRoute.studyMode}
+                onRouteChange={handleVocabRouteChange}
                 onSwitchToN5={handleSwitchToN5}
                 showFurigana={showFurigana}
                 setShowFurigana={setShowFurigana}
@@ -185,11 +299,13 @@ export default function App() {
           )}
 
           {activeTab === 'kanji' && (
-            <Suspense fallback={<TabLoadingFallback label={`Đang tải Kanji Bloom ${level}...`} />}>
+            <Suspense fallback={<TabLoadingFallback label={`Đang tải Kanji ${level}...`} />}>
               <KanjiBloomApp
                 key={`kanji-${currentUser.username}`}
                 level={level}
                 setLevel={setLevel}
+                subTab={kanjiSubTab}
+                setSubTab={setKanjiSubTab}
                 username={currentUser.username}
                 speech={speech}
               />
@@ -208,7 +324,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* AI Settings Modal (lazy-mount khi mở) */}
       {isAiSettingsOpen && (
         <Suspense fallback={null}>
           <AiSettingsModal

@@ -1,4 +1,11 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef,
+  useDeferredValue,
+} from 'react';
 import {
   RotateCw,
   Volume2,
@@ -23,6 +30,11 @@ import {
   Copy,
   Pencil,
   ArrowLeftRight,
+  MoreHorizontal,
+  Clock,
+  ListChecks,
+  Headphones,
+  Keyboard,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import {
@@ -34,6 +46,7 @@ import {
 } from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
 import EmptyLevelState from './EmptyLevelState';
+import VocabActivePractice from './VocabActivePractice';
 import {
   getCustomVocab,
   removeCustomVocab,
@@ -44,6 +57,14 @@ import {
   saveEditedVocabItem,
   removeEditedVocabItem,
 } from '../utils/aiClient';
+import {
+  loadVocabSrsMap,
+  saveVocabSrsMap,
+  updateVocabSrsEntry,
+  getDueVocabIds,
+  formatVocabNextReview,
+  awardVocabStudyXp,
+} from '../utils/studyProgress';
 
 function hashWithSeed(str, seed) {
   let h = 2166136261 ^ seed;
@@ -107,6 +128,7 @@ function normalizeDeckEntry(entry) {
 function loadVocabSession(sessionKey) {
   const defaults = {
     selectedLesson: 'all',
+    studyMode: 'flashcard',
     filterKanjiOnly: false,
     filterReviewOnly: false,
     deckStates: {},
@@ -121,6 +143,9 @@ function loadVocabSession(sessionKey) {
     if (!saved || typeof saved !== 'object') return defaults;
 
     const selectedLesson = typeof saved.selectedLesson === 'string' ? saved.selectedLesson : 'all';
+    const studyMode = ['flashcard', 'quiz', 'listen', 'typing'].includes(saved.studyMode)
+      ? saved.studyMode
+      : 'flashcard';
     const filterKanjiOnly = Boolean(saved.filterKanjiOnly);
     const filterReviewOnly = Boolean(saved.filterReviewOnly);
 
@@ -131,7 +156,6 @@ function loadVocabSession(sessionKey) {
       });
     }
 
-    // Tương thích dữ liệu cũ (chỉ lưu 1 currentIndex ở top-level)
     const activeKey = getDeckStateKey(selectedLesson, filterKanjiOnly, filterReviewOnly);
     if (!deckStates[activeKey] && Number.isInteger(saved.currentIndex) && saved.currentIndex > 0) {
       deckStates[activeKey] = {
@@ -165,6 +189,7 @@ function loadVocabSession(sessionKey) {
 
     return {
       selectedLesson,
+      studyMode,
       filterKanjiOnly,
       filterReviewOnly,
       deckStates,
@@ -176,9 +201,19 @@ function loadVocabSession(sessionKey) {
   }
 }
 
+const STUDY_MODES = [
+  { id: 'flashcard', label: 'Thẻ lật', Icon: Layers },
+  { id: 'quiz', label: 'Trắc nghiệm', Icon: ListChecks },
+  { id: 'listen', label: 'Nghe chọn', Icon: Headphones },
+  { id: 'typing', label: 'Gõ từ', Icon: Keyboard },
+];
+
 export default function VocabPractice({
   level = 'N5',
   username,
+  routeLesson = null,
+  routeStudyMode = null,
+  onRouteChange,
   onSwitchToN5,
   showFurigana,
   setShowFurigana,
@@ -215,7 +250,12 @@ export default function VocabPractice({
 
   const initialSession = useMemo(() => loadVocabSession(vocabSessionKey), [vocabSessionKey]);
 
-  const [selectedLesson, setSelectedLesson] = useState(initialSession.selectedLesson);
+  const [selectedLesson, setSelectedLesson] = useState(
+    () => routeLesson || initialSession.selectedLesson
+  );
+  const [studyMode, setStudyMode] = useState(
+    () => routeStudyMode || initialSession.studyMode || 'flashcard'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [filterReviewOnly, setFilterReviewOnly] = useState(initialSession.filterReviewOnly);
@@ -224,6 +264,7 @@ export default function VocabPractice({
   const [deletedIds, setDeletedIds] = useState(() => getDeletedVocabIds(level));
   const [editedMap, setEditedMap] = useState(() => getEditedVocabMap(level));
   const [editingWord, setEditingWord] = useState(null);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [editForm, setEditForm] = useState({
     word_jp: '',
     reading: '',
@@ -243,22 +284,34 @@ export default function VocabPractice({
     }
   });
 
+  const [vocabSrs, setVocabSrs] = useState(() => loadVocabSrsMap(level, username));
+  const [srsTick, setSrsTick] = useState(() => Date.now());
+
   useEffect(() => {
     try {
       localStorage.setItem(vocabStatusKey, JSON.stringify(vocabStatus));
-    } catch (e) {
-      console.error(e);
+    } catch {
+      // ignore storage error
     }
   }, [vocabStatus, vocabStatusKey]);
+
+  useEffect(() => {
+    saveVocabSrsMap(level, username, vocabSrs);
+  }, [level, username, vocabSrs]);
+
+  // Sync URL route whenever selectedLesson or studyMode changes
+  useEffect(() => {
+    onRouteChange?.({ lesson: selectedLesson, studyMode });
+  }, [selectedLesson, studyMode, onRouteChange]);
 
   // ==========================================
   // FLASHCARD STATE
   // ==========================================
   const [deckStates, setDeckStates] = useState(initialSession.deckStates);
-  const [reviewSession, setReviewSession] = useState(initialSession.reviewSession); // null | { ids, currentIndex, shuffleSeed }
+  const [reviewSession, setReviewSession] = useState(initialSession.reviewSession); // null | { ids, currentIndex, shuffleSeed, isSrs }
   const [reviewFilterSnapshots, setReviewFilterSnapshots] = useState(() => {
     const snaps = { ...initialSession.reviewFilterSnapshots };
-    if (initialSession.filterReviewOnly) {
+    if (initialSession.filterReviewOnly && vocabData.length > 0) {
       const initSnapKey = getReviewSnapshotKey(
         initialSession.selectedLesson,
         initialSession.filterKanjiOnly
@@ -300,6 +353,11 @@ export default function VocabPractice({
   const [slideDirection, setSlideDirection] = useState('next');
   const [copiedKey, setCopiedKey] = useState(null);
   const copyTimerRef = useRef(null);
+  const moreMenuRef = useRef(null);
+
+  // Touch swipe state for Mobile
+  const touchStartRef = useRef(null);
+  const [swipeDx, setSwipeDx] = useState(0);
 
   const isSearching = searchQuery.trim().length > 0;
   const activeScopeKey = getDeckStateKey(selectedLesson, filterKanjiOnly, filterReviewOnly);
@@ -372,6 +430,18 @@ export default function VocabPractice({
     };
   }, []);
 
+  // Close `⋯` menu when clicking outside
+  useEffect(() => {
+    if (!showMoreMenu) return undefined;
+    const onDocClick = (e) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target)) {
+        setShowMoreMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, [showMoreMenu]);
+
   useEffect(() => {
     try {
       localStorage.setItem(vocabDirectionKey, cardDirection);
@@ -388,6 +458,7 @@ export default function VocabPractice({
         vocabSessionKey,
         JSON.stringify({
           selectedLesson,
+          studyMode,
           currentIndex: activeEntry.currentIndex,
           shuffleSeed: activeEntry.shuffleSeed,
           filterKanjiOnly,
@@ -403,6 +474,7 @@ export default function VocabPractice({
   }, [
     vocabSessionKey,
     selectedLesson,
+    studyMode,
     filterKanjiOnly,
     filterReviewOnly,
     deckStates,
@@ -419,9 +491,8 @@ export default function VocabPractice({
     }
   }, [setShowFurigana]);
 
-  const handleToggleDirection = (dir) => {
-    if (dir === cardDirection) return;
-    setCardDirection(dir);
+  const handleToggleDirection = () => {
+    setCardDirection((prev) => (prev === 'jp-vi' ? 'vi-jp' : 'jp-vi'));
     setIsFlipped(false);
   };
 
@@ -454,7 +525,6 @@ export default function VocabPractice({
     setIsFlipped((prev) => !prev);
   };
 
-  // Dữ liệu từ vựng gốc đã loại bỏ thẻ bị xóa và áp dụng các chỉnh sửa đã lưu
   const activeBaseVocab = useMemo(
     () =>
       vocabData
@@ -463,7 +533,6 @@ export default function VocabPractice({
     [vocabData, deletedIds, editedMap]
   );
 
-  // Phạm vi từ vựng gốc theo bài học & tìm kiếm (chưa lọc reviewSessionIds / shuffleSessionIds / filterReviewOnly)
   const baseScopeVocab = useMemo(() => {
     let list = activeBaseVocab;
 
@@ -557,7 +626,11 @@ export default function VocabPractice({
     filteredVocab.length === 0 ? 0 : Math.min(currentIndex, filteredVocab.length - 1);
   const currentWord = filteredVocab[safeIndex] || null;
 
-  // Thống kê của phạm vi đang học (để hiển thị chính xác ở trang tổng kết & thanh trên)
+  const dueSrsIds = useMemo(
+    () => getDueVocabIds(vocabSrs, baseScopeVocab, vocabStatus, srsTick),
+    [vocabSrs, baseScopeVocab, vocabStatus, srsTick]
+  );
+
   const scopeStats = useMemo(() => {
     let mastered = 0;
     let review = 0;
@@ -577,7 +650,6 @@ export default function VocabPractice({
       }
     }
 
-    // Ưu tiên các từ đánh dấu "Cần ôn lại" lên đầu danh sách ôn tập
     const unseenList = unmasteredList.filter((item) => vocabStatus[item.id] !== 'review');
     const orderedUnmastered = [...reviewOnlyList, ...unseenList];
 
@@ -594,6 +666,7 @@ export default function VocabPractice({
     setSlideDirection(direction);
     setCardAnimKey((k) => k + 1);
     setIsFlipped(false);
+    setSwipeDx(0);
   }, []);
 
   const handleNextCard = useCallback(() => {
@@ -608,7 +681,6 @@ export default function VocabPractice({
     setCurrentIndex(safeIndex - 1);
   }, [filteredVocab.length, safeIndex, triggerCardTransition, setCurrentIndex]);
 
-  // Tráo ngẫu nhiên toàn bộ danh sách thẻ đang hiển thị (cho phép tráo ngay cả khi tất cả từ đã được đánh dấu)
   const handleShuffleDeck = () => {
     if (filteredVocab.length <= 1) return;
     const nextSeed = createRandomSeed(shuffleSeed);
@@ -620,7 +692,6 @@ export default function VocabPractice({
     triggerCardTransition('next');
   };
 
-  // Khôi phục toàn bộ danh sách theo thứ tự gốc của giáo trình
   const handleResetOrder = () => {
     updateActiveDeckState({
       currentIndex: 0,
@@ -630,10 +701,10 @@ export default function VocabPractice({
     triggerCardTransition('prev');
   };
 
-  // Xóa vĩnh viễn 1 thẻ khỏi dữ liệu (không còn xuất hiện lại sau khi tải lại)
   const handleDeleteCard = useCallback(
     (word) => {
       if (!word) return;
+      setShowMoreMenu(false);
       if (
         !window.confirm(
           `Xóa vĩnh viễn thẻ "${word.word_jp}" (${word.meaning_vi})?\nThẻ này sẽ không còn trong dữ liệu nữa.`
@@ -708,9 +779,9 @@ export default function VocabPractice({
     ]
   );
 
-  // Mở modal chỉnh sửa thẻ hiện tại
   const handleOpenEditModal = useCallback((word) => {
     if (!word) return;
+    setShowMoreMenu(false);
     setEditingWord(word);
     setEditForm({
       word_jp: word.word_jp || '',
@@ -759,13 +830,33 @@ export default function VocabPractice({
     setEditingWord(null);
   };
 
-  // Đánh dấu "Đã nhớ" / "Cần ôn lại" -> Ghi nhớ trạng thái + Tự động lướt sang thẻ tiếp theo (hoặc sang trang Tổng kết nếu hết bài)
-  // Giữ cố định danh sách thẻ của lượt ôn hiện tại để người học có thể bấm Trước (<-) xem lại các từ vừa thuộc mà không bị mất thẻ hay reset
+  // Ghi nhận kết quả học chung (cho cả Flashcard, Trắc nghiệm, Nghe chọn, Gõ từ) -> cập nhật trạng thái + lịch SRS + XP & Streak
+  const recordWordStudyOutcome = useCallback(
+    (wordId, { correct, assisted = false, mode = 'flashcard' }) => {
+      if (wordId === undefined || wordId === null) return 0;
+      const now = Date.now();
+      const nextStatus = correct && !assisted ? 'mastered' : 'review';
+
+      setVocabStatus((prev) => ({
+        ...prev,
+        [wordId]: nextStatus,
+      }));
+      setVocabSrs((prev) => updateVocabSrsEntry(prev, wordId, { correct, assisted }, now));
+      setSrsTick(now);
+
+      if (correct && !assisted) {
+        return awardVocabStudyXp(username, { level, wordId, mode, xp: 2 }, now) || 0;
+      }
+      return 0;
+    },
+    [username, level]
+  );
+
+  // Đánh dấu "Đã nhớ" / "Cần ôn lại" trên Flashcard
   const handleMarkAndAdvance = useCallback(
     (wordId, newStatus) => {
       if (!wordId) return;
 
-      // Bảo đảm chế độ "Từ cần ôn" luôn có snapshot cố định trước khi đổi trạng thái thẻ
       if (filterReviewOnly && !reviewSession && !Array.isArray(activeReviewSnapshotIds)) {
         const currentIds = filteredVocab.map((item) => item.id);
         setReviewFilterSnapshots((prev) => ({
@@ -774,56 +865,120 @@ export default function VocabPractice({
         }));
       }
 
+      const isMastered = newStatus === 'mastered';
+      recordWordStudyOutcome(wordId, {
+        correct: isMastered,
+        assisted: false,
+        mode: 'flashcard',
+      });
+      setIsFlipped(false);
+      setSwipeDx(0);
+
       const updatedStatus = {
         ...vocabStatus,
         [wordId]: newStatus,
       };
-      setVocabStatus(updatedStatus);
-      setIsFlipped(false);
 
       if (safeIndex + 1 < filteredVocab.length) {
         triggerCardTransition('next');
         setCurrentIndex(safeIndex + 1);
       } else {
-        // Đã học hết thẻ cuối cùng -> Mở màn hình tổng kết & gợi ý ôn lại từ chưa thuộc
         setIsFlashcardCompleted(true);
         const remainingNotMastered = filterReviewOnly
           ? filteredVocab.filter((item) => updatedStatus[item.id] !== 'mastered')
           : baseScopeVocab.filter((item) => updatedStatus[item.id] !== 'mastered');
         if (remainingNotMastered.length === 0 && filteredVocab.length > 0) {
-          confetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+          confetti({ particleCount: 100, spread: 72, origin: { y: 0.6 } });
         }
       }
     },
     [
-      vocabStatus,
       filterReviewOnly,
       reviewSession,
       activeReviewSnapshotIds,
       activeReviewSnapshotKey,
       filteredVocab,
+      recordWordStudyOutcome,
+      vocabStatus,
       safeIndex,
       triggerCardTransition,
-      baseScopeVocab,
       setCurrentIndex,
+      baseScopeVocab,
     ]
   );
 
-  // Bắt đầu vòng ôn lại các từ chưa thuộc (tùy chọn tráo ngẫu nhiên luôn)
+  // Mobile Touch Swipe Handlers (Vuốt phải = Đã nhớ, Vuốt trái = Cần ôn lại)
+  const handleTouchStart = (e) => {
+    if (!currentWord || e.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      lockedAxis: null,
+    };
+  };
+
+  const handleTouchMove = (e) => {
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+
+    if (!start.lockedAxis) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      start.lockedAxis = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'x' : 'y';
+    }
+
+    if (start.lockedAxis === 'x') {
+      setSwipeDx(Math.max(-130, Math.min(130, dx)));
+    }
+  };
+
+  const handleTouchEnd = () => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || start.lockedAxis !== 'x' || !currentWord) {
+      setSwipeDx(0);
+      return;
+    }
+    if (swipeDx >= 68) {
+      handleMarkAndAdvance(currentWord.id, 'mastered');
+    } else if (swipeDx <= -68) {
+      handleMarkAndAdvance(currentWord.id, 'review');
+    } else {
+      setSwipeDx(0);
+    }
+  };
+
   const handleStartReviewUnmastered = (shouldShuffle = false) => {
     const ids = scopeStats.unmasteredList.map((item) => item.id);
     if (ids.length === 0) return;
+    setStudyMode('flashcard');
     setFilterReviewOnly(false);
     setReviewSession({
       ids,
       currentIndex: 0,
       shuffleSeed: shouldShuffle ? createRandomSeed() : null,
+      isSrs: false,
     });
     setIsFlashcardCompleted(false);
     triggerCardTransition('next');
   };
 
-  // Học lại toàn bộ danh sách hiện tại từ đầu
+  const handleStartSrsDueSession = () => {
+    const ids = getDueVocabIds(vocabSrs, baseScopeVocab, vocabStatus, Date.now());
+    if (ids.length === 0) return;
+    setStudyMode('flashcard');
+    setFilterReviewOnly(false);
+    setReviewSession({
+      ids,
+      currentIndex: 0,
+      shuffleSeed: null,
+      isSrs: true,
+    });
+    setIsFlashcardCompleted(false);
+    triggerCardTransition('next');
+  };
+
   const handleRestartFlashcardDeck = (shouldShuffle = false) => {
     const targetKey = getDeckStateKey(selectedLesson, filterKanjiOnly, false);
     const nextSeed = shouldShuffle
@@ -844,7 +999,6 @@ export default function VocabPractice({
     triggerCardTransition('next');
   };
 
-  // Xóa tiến độ riêng bài/phạm vi hiện tại để học mới hoàn toàn
   const handleResetScopeProgress = () => {
     setVocabStatus((prev) => {
       const next = { ...prev };
@@ -853,6 +1007,14 @@ export default function VocabPractice({
       });
       return next;
     });
+    setVocabSrs((prev) => {
+      const next = { ...prev };
+      baseScopeVocab.forEach((item) => {
+        delete next[String(item.id)];
+      });
+      return next;
+    });
+    setSrsTick(Date.now());
     const normalKey = getDeckStateKey(selectedLesson, filterKanjiOnly, false);
     const reviewKey = getDeckStateKey(selectedLesson, filterKanjiOnly, true);
     const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
@@ -873,8 +1035,8 @@ export default function VocabPractice({
     triggerCardTransition('next');
   };
 
-  // Nút Reset thẻ: xóa trạng thái Đã nhớ / Cần ôn của phạm vi đang học (có xác nhận) và quay về thẻ 1
   const handleConfirmResetCards = () => {
+    setShowMoreMenu(false);
     const scopeLabel =
       selectedLesson === 'all'
         ? `tất cả ${lessonRangeLabel}`
@@ -885,7 +1047,7 @@ export default function VocabPractice({
     if (scopeStats.mastered > 0 || scopeStats.review > 0) {
       if (
         !window.confirm(
-          `Reset trạng thái (Đã nhớ / Cần ôn) của ${scopeLabel} về 0 và quay lại thẻ đầu tiên?`
+          `Reset trạng thái (Đã nhớ / Cần ôn / Lịch SRS) của ${scopeLabel} về 0 và quay lại thẻ đầu tiên?`
         )
       ) {
         return;
@@ -900,7 +1062,7 @@ export default function VocabPractice({
   const keydownRef = useRef(null);
   useEffect(() => {
     keydownRef.current = {
-      isDisabled: isFlashcardCompleted || Boolean(editingWord),
+      isDisabled: studyMode !== 'flashcard' || isFlashcardCompleted || Boolean(editingWord),
       handleNextCard,
       handlePrevCard,
       handleToggleFurigana,
@@ -914,7 +1076,9 @@ export default function VocabPractice({
     const handleKeyDown = (e) => {
       const ctx = keydownRef.current;
       if (!ctx || ctx.isDisabled) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+        return;
+      }
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -938,11 +1102,11 @@ export default function VocabPractice({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Chuyển sang bài học / bộ lọc khác mà vẫn giữ nguyên tiến độ thẻ của từng bài đã lưu
   const switchDeckView = () => {
     setIsFlipped(false);
     setIsFlashcardCompleted(false);
     setReviewSession(null);
+    setShowMoreMenu(false);
     setCardAnimKey((k) => k + 1);
   };
 
@@ -966,12 +1130,13 @@ export default function VocabPractice({
 
   const lessonNumber = Number(selectedLesson);
   const currentLessonPos = lessons.indexOf(lessonNumber);
-  const hasNextLesson = !Number.isNaN(lessonNumber) && currentLessonPos !== -1 && currentLessonPos < lessons.length - 1;
+  const hasNextLesson =
+    !Number.isNaN(lessonNumber) && currentLessonPos !== -1 && currentLessonPos < lessons.length - 1;
 
   if (isVocabLoading) {
     return (
-      <div className="max-w-4xl mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-3xl border border-slate-200/80 dark:border-slate-800 p-12 text-center text-slate-500 dark:text-slate-400 text-sm shadow-sm animate-fadeIn">
-        <div className="w-8 h-8 border-2 border-violet-600 dark:border-violet-400 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+      <div className="max-w-4xl mx-auto jpd-card p-12 text-center text-[var(--kb-muted)] text-sm animate-fadeIn">
+        <div className="w-8 h-8 border-2 border-[var(--kb-green)] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
         <p className="font-medium">Đang tải từ vựng {level}...</p>
       </div>
     );
@@ -979,14 +1144,14 @@ export default function VocabPractice({
 
   if (loadError) {
     return (
-      <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-800 p-10 text-center space-y-2">
-        <p className="text-sm font-bold text-rose-600 dark:text-rose-400">{loadError}</p>
+      <div className="max-w-4xl mx-auto jpd-card p-10 text-center space-y-3">
+        <p className="text-sm font-bold text-[var(--kb-err-text)]">{loadError}</p>
         <button
           onClick={() => {
             setLoadError('');
             setLoadedVocab(null);
           }}
-          className="px-4 py-2 bg-violet-600 text-white rounded-xl text-xs font-bold hover:bg-violet-700"
+          className="jpd-btn-primary px-4 py-2 text-xs"
         >
           Thử tải lại
         </button>
@@ -1005,48 +1170,112 @@ export default function VocabPractice({
     );
   }
 
+  const currentSrsRec = currentWord ? vocabSrs[String(currentWord.id)] : null;
+  const currentSrsLabel = currentSrsRec ? formatVocabNextReview(currentSrsRec, srsTick) : null;
+
   return (
-    <div className="space-y-5 max-w-5xl mx-auto animate-fadeIn">
-      {/* Top Controller Bar */}
-      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-md p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-violet-100 dark:bg-violet-950/70 text-violet-600 dark:text-violet-300 flex items-center justify-center">
-              <Layers className="w-4 h-4" />
+    <div className="space-y-4 max-w-5xl mx-auto animate-fadeIn">
+      {/* ==================== UNIFIED TOP STUDIO BAR ==================== */}
+      <div className="jpd-card p-4 sm:p-5 space-y-3.5">
+        {/* Row 1: Title + Stats Pills + 4 Study Modes */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--kb-border)] pb-3.5">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--kb-green-soft)] text-[var(--kb-green)] flex items-center justify-center shrink-0">
+              <Layers className="w-5 h-5" />
             </div>
-            <div>
-              <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
-                Flashcard Từ Vựng {level}
-              </h1>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {levelData.sourceLabel} • {vocabData.length} từ ({lessonRangeLabel})
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="jpd-serif text-base sm:text-xl font-bold text-[var(--kb-text)] leading-tight">
+                  Từ vựng {level}
+                </h1>
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>
+                    {scopeStats.mastered}/{scopeStats.total}
+                  </span>
+                </span>
+                {scopeStats.review > 0 && (
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] inline-flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3" />
+                    <span>Cần ôn: {scopeStats.review}</span>
+                  </span>
+                )}
+                {dueSrsIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleStartSrsDueSession}
+                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg text-white bg-[var(--kb-badge-due)] hover:brightness-105 inline-flex items-center gap-1 transition-all"
+                    title="Bấm để ôn ngay các từ vựng đến hạn lặp lại ngắt quãng (SRS)"
+                  >
+                    <Clock className="w-3 h-3" />
+                    <span>Đến hạn SRS ({dueSrsIds.length})</span>
+                  </button>
+                )}
+              </div>
+              <p className="text-[11px] text-[var(--kb-muted)] truncate mt-0.5">
+                {levelData.sourceLabel} · {vocabData.length} từ ({lessonRangeLabel})
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold">
-            <span className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 rounded-xl flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>
-                Đã nhớ: {scopeStats.mastered}/{scopeStats.total}
-              </span>
-            </span>
-            <span className="px-2.5 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 rounded-xl flex items-center gap-1.5">
-              <AlertCircle className="w-3.5 h-3.5" />
-              <span>Cần ôn: {scopeStats.review}</span>
-            </span>
+          {/* 4 Study Mode Switcher */}
+          <div
+            role="tablist"
+            aria-label="Chế độ luyện từ vựng"
+            className="flex items-center gap-1 p-1 rounded-2xl bg-[var(--kb-bg)] border border-[var(--kb-border)] overflow-x-auto no-scrollbar max-w-full"
+          >
+            {STUDY_MODES.map(({ id, label, Icon }) => {
+              const active = studyMode === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStudyMode(id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    active
+                      ? 'bg-[var(--kb-green)] text-white shadow-2xs'
+                      : 'text-[var(--kb-muted)] hover:text-[var(--kb-text)] hover:bg-[var(--kb-surface)]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Filter Bar */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        {/* Row 2: Mobile Quick-Select + Horizontal Scrollable Lesson Strip */}
+        <div className="flex items-center gap-2">
+          {/* Mobile Compact Dropdown */}
+          <select
+            aria-label="Chọn nhanh bài học"
+            value={selectedLesson}
+            onChange={(e) => handleSelectLesson(e.target.value)}
+            className="sm:hidden px-3 py-1.5 rounded-xl border border-[var(--kb-border-strong)] bg-[var(--kb-surface)] text-xs font-bold text-[var(--kb-text)] shrink-0"
+          >
+            <option value="all">Tất cả ({lessonRangeLabel})</option>
+            {customVocab.length > 0 && (
+              <option value="custom">Tự thêm ({customVocab.length})</option>
+            )}
+            {lessons.map((num) => (
+              <option key={num} value={String(num)}>
+                Bài {num}
+              </option>
+            ))}
+          </select>
+
+          {/* Horizontal Scrollable Pill Strip */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
             <button
+              type="button"
               onClick={() => handleSelectLesson('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 selectedLesson === 'all'
-                  ? 'bg-violet-600 text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[var(--kb-green)] text-white'
+                  : 'bg-[var(--kb-bg)] text-[var(--kb-muted)] border border-[var(--kb-border)] hover:border-[var(--kb-green)] hover:text-[var(--kb-text)]'
               }`}
             >
               Tất cả ({lessonRangeLabel})
@@ -1054,13 +1283,13 @@ export default function VocabPractice({
 
             {customVocab.length > 0 && (
               <button
+                type="button"
                 onClick={() => handleSelectLesson('custom')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all inline-flex items-center gap-1.5 shrink-0 ${
                   selectedLesson === 'custom'
-                    ? 'bg-purple-600 text-white shadow-xs'
-                    : 'bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/50 border border-purple-200/80 dark:border-purple-800/60'
+                    ? 'bg-[#bc5452] text-white'
+                    : 'bg-[var(--kb-hint-bg)] text-[var(--kb-hint-text)] border border-[var(--kb-border)] hover:border-[#bc5452]'
                 }`}
-                title="Các từ vựng đã lưu từ Trợ lý Dịch AI"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Tự thêm ({customVocab.length})</span>
@@ -1070,128 +1299,144 @@ export default function VocabPractice({
             {lessons.map((num) => (
               <button
                 key={num}
+                type="button"
                 onClick={() => handleSelectLesson(String(num))}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                   selectedLesson === String(num)
-                    ? 'bg-violet-600 text-white shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'bg-[var(--kb-green)] text-white'
+                    : 'bg-[var(--kb-bg)] text-[var(--kb-muted)] border border-[var(--kb-border)] hover:border-[var(--kb-green)] hover:text-[var(--kb-text)]'
                 }`}
               >
                 Bài {num}
               </button>
             ))}
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <div className="relative flex-1 sm:w-64">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
-                    setIsFlipped(false);
-                    setIsFlashcardCompleted(false);
-                    setCardAnimKey((k) => k + 1);
-                  }}
-                  placeholder="Tìm Kanji, Kana, Tiếng Việt..."
-                  className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-violet-500 focus:bg-white dark:focus:bg-slate-800"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => {
-                      setSearchQuery('');
-                      setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
-                      setIsFlipped(false);
-                      setIsFlashcardCompleted(false);
-                      setCardAnimKey((k) => k + 1);
-                    }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-
+        {/* Row 3: Search + Focused Filters */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 min-w-[190px] sm:max-w-xs">
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--kb-subtle)]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+                setIsFlipped(false);
+                setIsFlashcardCompleted(false);
+                setCardAnimKey((k) => k + 1);
+              }}
+              placeholder="Tìm Kanji, Kana, Tiếng Việt..."
+              className="w-full pl-8.5 pr-7 py-1.5 text-xs bg-[var(--kb-bg)] text-[var(--kb-text)] placeholder:text-[var(--kb-subtle)] border border-[var(--kb-border-strong)] rounded-xl focus:outline-none focus:border-[var(--kb-green)] focus:bg-[var(--kb-surface)]"
+            />
+            {searchQuery && (
               <button
+                type="button"
                 onClick={() => {
-                  const nextKanjiOnly = !filterKanjiOnly;
-                  if (filterReviewOnly) {
-                    const nextSnapKey = getReviewSnapshotKey(selectedLesson, nextKanjiOnly);
-                    setReviewFilterSnapshots((prev) => {
-                      if (Array.isArray(prev[nextSnapKey]) && prev[nextSnapKey].length > 0) {
-                        return prev;
-                      }
-                      return {
-                        ...prev,
-                        [nextSnapKey]: buildReviewSnapshotForScope(selectedLesson, nextKanjiOnly),
-                      };
-                    });
-                  }
-                  setFilterKanjiOnly(nextKanjiOnly);
-                  switchDeckView();
+                  setSearchQuery('');
+                  setSearchDeckState({ currentIndex: 0, shuffleSeed: null });
+                  setIsFlipped(false);
+                  setIsFlashcardCompleted(false);
+                  setCardAnimKey((k) => k + 1);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                  filterKanjiOnly
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
-                }`}
-                title="Chỉ hiển thị các từ có chứa chữ Hán (bỏ qua từ thuần Hiragana/Katakana)"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--kb-subtle)] hover:text-[var(--kb-text)]"
               >
-                <span className="font-japanese font-black text-xs leading-none">漢</span>
-                <span>Chỉ từ có Hán</span>
+                <X className="w-3.5 h-3.5" />
               </button>
+            )}
+          </div>
 
-              <button
-                onClick={() => {
-                  const nextReviewOnly = !filterReviewOnly;
-                  if (nextReviewOnly) {
-                    const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
-                    const ids = buildReviewSnapshotForScope(selectedLesson, filterKanjiOnly);
-                    const reviewDeckKey = getDeckStateKey(selectedLesson, filterKanjiOnly, true);
-                    setReviewFilterSnapshots((prev) => ({
-                      ...prev,
-                      [snapKey]: ids,
-                    }));
-                    setDeckStates((prev) => ({
-                      ...prev,
-                      [reviewDeckKey]: {
-                        currentIndex: 0,
-                        shuffleSeed: prev[reviewDeckKey]?.shuffleSeed ?? null,
-                      },
-                    }));
+          <button
+            type="button"
+            onClick={() => {
+              const nextKanjiOnly = !filterKanjiOnly;
+              if (filterReviewOnly) {
+                const nextSnapKey = getReviewSnapshotKey(selectedLesson, nextKanjiOnly);
+                setReviewFilterSnapshots((prev) => {
+                  if (Array.isArray(prev[nextSnapKey]) && prev[nextSnapKey].length > 0) {
+                    return prev;
                   }
-                  setFilterReviewOnly(nextReviewOnly);
-                  switchDeckView();
-                }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                  filterReviewOnly
-                    ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
-                }`}
-                title="Lọc chỉ những từ cần ôn lại"
-              >
-                <Filter className="w-3.5 h-3.5" />
-                <span>Từ cần ôn</span>
-              </button>
-            </div>
+                  return {
+                    ...prev,
+                    [nextSnapKey]: buildReviewSnapshotForScope(selectedLesson, nextKanjiOnly),
+                  };
+                });
+              }
+              setFilterKanjiOnly(nextKanjiOnly);
+              switchDeckView();
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+              filterKanjiOnly
+                ? 'bg-[var(--kb-green)] text-white border-[var(--kb-green)]'
+                : 'bg-[var(--kb-surface)] text-[var(--kb-text)] border-[var(--kb-border-strong)] hover:border-[var(--kb-green)]'
+            }`}
+            title="Chỉ hiển thị các từ có chứa chữ Hán"
+          >
+            <span className="jpd-kanji font-bold text-xs leading-none">漢</span>
+            <span>Có chữ Hán</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const nextReviewOnly = !filterReviewOnly;
+              if (nextReviewOnly) {
+                const snapKey = getReviewSnapshotKey(selectedLesson, filterKanjiOnly);
+                const ids = buildReviewSnapshotForScope(selectedLesson, filterKanjiOnly);
+                const reviewDeckKey = getDeckStateKey(selectedLesson, filterKanjiOnly, true);
+                setReviewFilterSnapshots((prev) => ({
+                  ...prev,
+                  [snapKey]: ids,
+                }));
+                setDeckStates((prev) => ({
+                  ...prev,
+                  [reviewDeckKey]: {
+                    currentIndex: 0,
+                    shuffleSeed: prev[reviewDeckKey]?.shuffleSeed ?? null,
+                  },
+                }));
+              }
+              setFilterReviewOnly(nextReviewOnly);
+              switchDeckView();
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+              filterReviewOnly
+                ? 'bg-[#b45309] text-white border-[#b45309]'
+                : 'bg-[var(--kb-surface)] text-[var(--kb-text)] border-[var(--kb-border-strong)] hover:border-[#b45309]'
+            }`}
+            title="Lọc các từ đánh dấu Cần ôn lại (giữ cố định danh sách trong suốt lượt ôn)"
+          >
+            <Filter className="w-3.5 h-3.5" />
+            <span>Từ cần ôn</span>
+          </button>
         </div>
       </div>
 
-      {/* FLASHCARD 3D */}
-      <div className="space-y-4">
+      {/* ==================== ACTIVE RECALL MODES (QUIZ / LISTEN / TYPING) ==================== */}
+      {studyMode !== 'flashcard' ? (
+        <VocabActivePractice
+          key={`${studyMode}-${selectedLesson}-${filterKanjiOnly}-${filterReviewOnly}-${deferredSearchQuery}`}
+          mode={studyMode}
+          words={filteredVocab}
+          allPoolWords={activeBaseVocab}
+          showFurigana={effectiveShowFurigana}
+          speech={speech}
+          speed={speed}
+          onRecordResult={recordWordStudyOutcome}
+          onBackToFlashcard={() => setStudyMode('flashcard')}
+        />
+      ) : (
+        /* ==================== STREAMLINED 3D FLASHCARD STUDIO ==================== */
+        <div className="space-y-3.5">
           {isFlashcardCompleted ? (
-            /* ===================================================== */
-            /* MÀN HÌNH TỔNG KẾT SAU KHI HỌC HẾT BỘ THẺ             */
-            /* ===================================================== */
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-md space-y-6 animate-fadeIn">
+            <div className="jpd-card p-6 sm:p-10 space-y-6 animate-fadeIn">
               <div className="text-center space-y-2.5">
                 <div
-                  className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center shadow-md ${
+                  className={`w-16 h-16 mx-auto rounded-2xl flex items-center justify-center ${
                     scopeStats.unmasteredList.length === 0
-                      ? 'bg-gradient-to-tr from-emerald-500 to-teal-500 text-white'
-                      : 'bg-gradient-to-tr from-amber-500 to-rose-500 text-white'
+                      ? 'bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)]'
+                      : 'bg-[var(--kb-peach)] text-[var(--kb-hint-text)]'
                   }`}
                 >
                   {scopeStats.unmasteredList.length === 0 ? (
@@ -1201,120 +1446,51 @@ export default function VocabPractice({
                   )}
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                <h2 className="jpd-serif text-xl sm:text-2xl font-bold text-[var(--kb-text)]">
                   {scopeStats.unmasteredList.length === 0
-                    ? 'Xuất sắc! Bạn đã thuộc hết tất cả từ vựng'
-                    : 'Bạn đã lướt hết lượt học!'}
+                    ? 'Xuất sắc! Bạn đã thuộc trọn bộ từ vựng này'
+                    : 'Hoàn thành lượt lật thẻ!'}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
+                <p className="text-xs sm:text-sm text-[var(--kb-muted)] max-w-lg mx-auto">
                   {scopeStats.unmasteredList.length === 0
-                    ? `Toàn bộ ${scopeStats.total} từ trong ${
-                        selectedLesson === 'all'
-                          ? lessonRangeLabel
-                          : selectedLesson === 'custom'
-                            ? 'kho Tự thêm'
-                            : `Bài ${selectedLesson}`
-                      } đã được đánh dấu Đã nhớ.`
-                    : `Bạn còn ${scopeStats.unmasteredList.length} từ chưa thuộc (${scopeStats.review} từ đánh dấu Cần ôn lại${
+                    ? `Toàn bộ ${scopeStats.total} từ trong phạm vi đang chọn đã được đánh dấu Đã nhớ và lên lịch ôn SRS.`
+                    : `Còn ${scopeStats.unmasteredList.length} từ chưa thuộc (${scopeStats.review} từ Cần ôn${
                         scopeStats.unseen > 0 ? `, ${scopeStats.unseen} từ chưa đánh dấu` : ''
-                      }). Bạn có muốn ôn lại những từ chưa thuộc ngay không?`}
+                      }). Bạn có thể ôn lại ngay hoặc thử Trắc nghiệm để nhớ sâu hơn.`}
                 </p>
               </div>
 
-              {/* Thống kê tổng kết */}
               <div className="grid grid-cols-3 gap-3 max-w-lg mx-auto text-center">
-                <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                  <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase">
-                    Đã nhớ
-                  </p>
-                  <p className="text-2xl font-black text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">
+                <div className="p-3.5 rounded-2xl bg-[var(--kb-ok-bg)] border border-[var(--kb-ok-border)]/35">
+                  <p className="text-[11px] font-bold text-[var(--kb-ok-text)] uppercase">Đã nhớ</p>
+                  <p className="jpd-serif text-2xl font-bold text-[var(--kb-ok-text)] mt-0.5 tabular-nums">
                     {scopeStats.mastered}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60">
-                  <p className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase">
-                    Cần ôn lại
-                  </p>
-                  <p className="text-2xl font-black text-amber-700 dark:text-amber-300 mt-0.5 tabular-nums">
+                <div className="p-3.5 rounded-2xl bg-[var(--kb-warn-bg)] border border-[#d4a359]/35">
+                  <p className="text-[11px] font-bold text-[var(--kb-warn-text)] uppercase">Cần ôn</p>
+                  <p className="jpd-serif text-2xl font-bold text-[var(--kb-warn-text)] mt-0.5 tabular-nums">
                     {scopeStats.review}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">
-                  <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">
-                    Tổng số từ
-                  </p>
-                  <p className="text-2xl font-black text-slate-800 dark:text-white mt-0.5 tabular-nums">
+                <div className="p-3.5 rounded-2xl bg-[var(--kb-tile-bg)] border border-[var(--kb-border)]">
+                  <p className="text-[11px] font-bold text-[var(--kb-muted)] uppercase">Tổng số từ</p>
+                  <p className="jpd-serif text-2xl font-bold text-[var(--kb-text)] mt-0.5 tabular-nums">
                     {scopeStats.total}
                   </p>
                 </div>
               </div>
 
-              {/* Danh sách xem nhanh các từ chưa thuộc */}
-              {scopeStats.unmasteredList.length > 0 && (
-                <div className="space-y-2.5 max-w-2xl mx-auto">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                      Danh sách từ chưa thuộc ({scopeStats.unmasteredList.length})
-                    </span>
-                    <span className="text-[11px] text-slate-400">
-                      Bấm biểu tượng loa để nghe nhanh
-                    </span>
-                  </div>
-
-                  <div className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200/80 dark:border-slate-800 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40">
-                    {scopeStats.unmasteredList.map((w) => (
-                      <div
-                        key={w.id}
-                        className="px-4 py-2.5 flex items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <span
-                            className={`w-2 h-2 rounded-full shrink-0 ${
-                              vocabStatus[w.id] === 'review'
-                                ? 'bg-amber-500'
-                                : 'bg-slate-300 dark:bg-slate-600'
-                            }`}
-                          />
-                          <div className="min-w-0">
-                            <div className="flex items-baseline gap-2 flex-wrap">
-                              <span className="font-bold text-sm text-slate-900 dark:text-white font-japanese">
-                                {w.word_jp}
-                              </span>
-                              {effectiveShowFurigana && w.reading && w.reading !== w.word_jp && (
-                                <span className="text-[11px] text-violet-600 dark:text-violet-400 font-japanese">
-                                  ({w.reading})
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-slate-600 dark:text-slate-400 truncate">
-                              {w.meaning_vi}
-                            </p>
-                          </div>
-                        </div>
-
-                        <button
-                          onClick={() => speech.speak(w.reading || w.word_jp, speed)}
-                          className="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-violet-600 dark:hover:text-violet-300 shrink-0 transition-colors"
-                          title="Nghe phát âm"
-                        >
-                          <Volume2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Nút hành động chính */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 {scopeStats.unmasteredList.length > 0 && (
                   <>
                     <button
+                      type="button"
                       onClick={() => handleStartReviewUnmastered(false)}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-105 text-white rounded-2xl text-sm font-bold shadow-md shadow-amber-500/20 transition-all active:scale-95"
+                      className="jpd-btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
                     >
                       <RotateCcw className="w-4 h-4" />
                       <span>Ôn lại {scopeStats.unmasteredList.length} từ chưa thuộc</span>
@@ -1322,8 +1498,9 @@ export default function VocabPractice({
 
                     {scopeStats.unmasteredList.length > 1 && (
                       <button
+                        type="button"
                         onClick={() => handleStartReviewUnmastered(true)}
-                        className="flex items-center gap-2 px-5 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl text-sm font-bold shadow-sm transition-all active:scale-95"
+                        className="jpd-btn-outline px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
                       >
                         <Shuffle className="w-4 h-4" />
                         <span>Tráo &amp; ôn lại</span>
@@ -1332,10 +1509,23 @@ export default function VocabPractice({
                   </>
                 )}
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsFlashcardCompleted(false);
+                    setStudyMode('quiz');
+                  }}
+                  className="jpd-btn-outline px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
+                >
+                  <ListChecks className="w-4 h-4 text-[var(--kb-green)]" />
+                  <span>Làm Trắc nghiệm bài này</span>
+                </button>
+
                 {hasNextLesson && (
                   <button
+                    type="button"
                     onClick={() => handleSelectLesson(String(lessons[currentLessonPos + 1]))}
-                    className="flex items-center gap-2 px-5 py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-2xl text-sm font-bold shadow-sm transition-all active:scale-95"
+                    className="jpd-btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
                   >
                     <span>Học tiếp Bài {lessons[currentLessonPos + 1]}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1343,8 +1533,9 @@ export default function VocabPractice({
                 )}
 
                 <button
+                  type="button"
                   onClick={() => handleRestartFlashcardDeck(false)}
-                  className="flex items-center gap-2 px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-2xl text-sm font-bold transition-all active:scale-95"
+                  className="jpd-btn-outline px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
                 >
                   <RefreshCcw className="w-4 h-4" />
                   <span>Học lại cả bài ({scopeStats.total} từ)</span>
@@ -1352,40 +1543,27 @@ export default function VocabPractice({
 
                 {scopeStats.total > 1 && (
                   <button
+                    type="button"
                     onClick={() => handleRestartFlashcardDeck(true)}
-                    className="flex items-center gap-2 px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/60 text-violet-700 dark:text-violet-300 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-bold transition-all active:scale-95"
+                    className="jpd-btn-outline px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5"
                   >
                     <Shuffle className="w-4 h-4" />
-                    <span>Tráo &amp; học lại cả bài ({scopeStats.total} từ)</span>
+                    <span>Tráo &amp; học lại ({scopeStats.total} từ)</span>
                   </button>
                 )}
               </div>
-
-              {scopeStats.mastered > 0 && (
-                <div className="text-center pt-1">
-                  <button
-                    onClick={() => {
-                      if (window.confirm('Đặt lại trạng thái Đã nhớ / Cần ôn của phần từ vựng này?')) {
-                        handleResetScopeProgress();
-                      }
-                    }}
-                    className="text-[11px] text-slate-400 hover:text-rose-500 underline"
-                  >
-                    Đặt lại tiến độ bài này để học mới
-                  </button>
-                </div>
-              )}
             </div>
           ) : filteredVocab.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800 space-y-3">
-              <AlertCircle className="w-12 h-12 text-amber-500 mx-auto" />
-              <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
+            <div className="jpd-card p-10 text-center space-y-3">
+              <AlertCircle className="w-10 h-10 text-[var(--kb-coral)] mx-auto" />
+              <h3 className="jpd-serif text-lg font-bold text-[var(--kb-text)]">
                 Không tìm thấy từ vựng phù hợp
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--kb-muted)]">
                 Hãy thử đổi bài học, xóa từ khóa tìm kiếm hoặc tắt bộ lọc &ldquo;Từ cần ôn&rdquo;.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSelectedLesson('all');
                   setSearchQuery('');
@@ -1394,70 +1572,83 @@ export default function VocabPractice({
                   setFilterReviewOnly(false);
                   switchDeckView();
                 }}
-                className="px-4 py-2 bg-violet-600 text-white rounded-xl text-xs font-bold hover:bg-violet-700"
+                className="jpd-btn-primary px-4 py-2 text-xs"
               >
                 Xem tất cả {activeBaseVocab.length} từ vựng
               </button>
             </div>
           ) : (
             <>
-              {/* Banner thông báo khi đang trong chế độ tráo thẻ */}
+              {/* Active Session Banners */}
               {shuffleSeed !== null && !reviewSession && (
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70 rounded-2xl text-xs text-violet-900 dark:text-violet-200 animate-fadeIn">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl text-xs text-[var(--kb-text)]">
                   <div className="flex items-center gap-2 font-semibold">
-                    <Shuffle className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
+                    <Shuffle className="w-3.5 h-3.5 text-[var(--kb-green)] shrink-0" />
                     <span>
                       Đang tráo ngẫu nhiên <b>{filteredVocab.length} thẻ</b>
                     </span>
                   </div>
                   <button
+                    type="button"
                     onClick={handleResetOrder}
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-violet-200 dark:border-violet-700 text-violet-800 dark:text-violet-200 font-bold hover:bg-violet-100 transition-colors"
+                    className="jpd-btn-outline px-2.5 py-1 text-xs"
                   >
                     Thứ tự gốc
                   </button>
                 </div>
               )}
 
-              {/* Banner thông báo khi đang trong vòng ôn lại các từ chưa thuộc */}
-              {reviewSessionIds && (
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-2xl text-xs text-amber-900 dark:text-amber-200 animate-fadeIn">
+              {reviewSession && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[var(--kb-hint-bg)] border border-[var(--kb-border-strong)] rounded-2xl text-xs text-[var(--kb-hint-text)]">
                   <div className="flex items-center gap-2 font-semibold">
-                    <RotateCcw className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                    {reviewSession.isSrs ? (
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                    )}
                     <span>
-                      Đang ôn tập <b>{filteredVocab.length} từ chưa thuộc</b> • Bấm &ldquo;Đã nhớ&rdquo; khi bạn đã thuộc từ này
+                      {reviewSession.isSrs
+                        ? `Đang ôn SRS đến hạn (${filteredVocab.length} từ)`
+                        : `Đang ôn tập ${filteredVocab.length} từ chưa thuộc`}
                     </span>
                   </div>
                   <button
-                    onClick={() => handleRestartFlashcardDeck(false)}
-                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-200 font-bold hover:bg-amber-100 transition-colors"
+                    type="button"
+                    onClick={() => {
+                      setReviewSession(null);
+                      setCardAnimKey((k) => k + 1);
+                    }}
+                    className="jpd-btn-outline px-2.5 py-1 text-xs"
                   >
                     Thoát chế độ ôn
                   </button>
                 </div>
               )}
 
-              {/* Flashcard Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 dark:bg-slate-900/90 px-4 py-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-xs">
+              {/* ==================== CLEAN, DE-CLUTTERED FLASHCARD ACTION BAR ==================== */}
+              <div className="flex flex-wrap items-center justify-between gap-2 jpd-card px-3.5 py-2.5 text-xs">
+                {/* Left: Navigation + Shuffle */}
                 <div className="flex items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={handlePrevCard}
                     disabled={safeIndex <= 0}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                    className="jpd-btn-outline flex items-center gap-1 px-2.5 sm:px-3 py-1.5"
                     title="Từ trước (Phím ←)"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">Trước</span>
                   </button>
 
-                  <span className="px-3 py-1.5 font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/60 border border-violet-200/60 dark:border-violet-800/60 rounded-xl tabular-nums">
+                  <span className="px-3 py-1.5 font-extrabold text-[var(--kb-green)] bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-xl tabular-nums">
                     {safeIndex + 1} / {filteredVocab.length}
                   </span>
 
                   <button
+                    type="button"
                     onClick={handleNextCard}
                     disabled={safeIndex + 1 >= filteredVocab.length}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                    className="jpd-btn-outline flex items-center gap-1 px-2.5 sm:px-3 py-1.5"
                     title="Từ sau (Phím →)"
                   >
                     <span className="hidden sm:inline">Sau</span>
@@ -1465,466 +1656,482 @@ export default function VocabPractice({
                   </button>
 
                   <button
+                    type="button"
                     onClick={handleShuffleDeck}
                     disabled={filteredVocab.length <= 1}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                       shuffleSeed !== null
-                        ? 'bg-violet-600 text-white shadow-xs hover:bg-violet-700'
-                        : 'bg-slate-100 dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-violet-950/70 hover:text-violet-600 dark:hover:text-violet-300 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[var(--kb-green)] text-white'
+                        : 'jpd-btn-outline'
                     }`}
-                    title={
-                      filteredVocab.length <= 1
-                        ? 'Cần ít nhất 2 thẻ để tráo'
-                        : 'Tráo ngẫu nhiên toàn bộ thẻ trong danh sách hiện tại'
-                    }
+                    title="Tráo ngẫu nhiên toàn bộ thẻ trong danh sách hiện tại"
                   >
                     <Shuffle className="w-3.5 h-3.5" />
                     <span>{shuffleSeed !== null ? 'Tráo lại' : 'Tráo thẻ'}</span>
                   </button>
-
-                  {shuffleSeed !== null && (
-                    <button
-                      onClick={handleResetOrder}
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition-all active:scale-95"
-                      title="Khôi phục toàn bộ danh sách theo thứ tự gốc"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Thứ tự gốc</span>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={handleConfirmResetCards}
-                    disabled={
-                      scopeStats.mastered === 0 &&
-                      scopeStats.review === 0 &&
-                      safeIndex === 0 &&
-                      shuffleSeed === null &&
-                      !reviewSession
-                    }
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold transition-all active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed"
-                    title="Reset tiến độ thẻ (Đã nhớ / Cần ôn) của bài hiện tại và quay về thẻ 1"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Reset thẻ</span>
-                  </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <div
-                    className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs"
-                    title="Đổi chiều học thẻ: Nhật → Việt hoặc Việt → Nhật"
+                {/* Right: 1-Click Direction + Hira + `⋯` More Menu */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleToggleDirection}
+                    className="jpd-btn-outline flex items-center gap-1.5 px-2.5 py-1.5"
+                    title="Đổi chiều mặt trước thẻ: Nhật → Việt hoặc Việt → Nhật"
                   >
-                    <button
-                      onClick={() => handleToggleDirection('jp-vi')}
-                      className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
-                        cardDirection === 'jp-vi'
-                          ? 'bg-white dark:bg-slate-700 text-violet-700 dark:text-violet-300 shadow-2xs'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      Nhật → Việt
-                    </button>
-                    <button
-                      onClick={() => handleToggleDirection('vi-jp')}
-                      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition-all ${
-                        cardDirection === 'vi-jp'
-                          ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-2xs'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                      }`}
-                    >
-                      <ArrowLeftRight className="w-3 h-3" />
-                      <span>Việt → Nhật</span>
-                    </button>
-                  </div>
+                    <ArrowLeftRight className="w-3.5 h-3.5 text-[var(--kb-green)]" />
+                    <span>{cardDirection === 'jp-vi' ? 'Nhật → Việt' : 'Việt → Nhật'}</span>
+                  </button>
 
                   <button
                     type="button"
                     onClick={handleToggleFurigana}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl font-semibold border transition-all ${
                       effectiveShowFurigana
-                        ? 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800/60'
-                        : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 shadow-2xs'
+                        ? 'bg-[var(--kb-green-soft)] text-[var(--kb-green)] border-[var(--kb-border-strong)]'
+                        : 'bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] border-[#d4a359]'
                     }`}
-                    title={
-                      effectiveShowFurigana
-                        ? 'Bấm để ẩn chữ Hiragana (chỉ hiện chữ Hán ở mặt trước — Phím F)'
-                        : 'Đang ẩn chữ Hiragana (chỉ hiện chữ Hán) — Bấm để hiện lại (Phím F)'
-                    }
+                    title="Ẩn / hiện chữ Hiragana ở mặt trước (Phím F)"
                   >
-                    {effectiveShowFurigana ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                    <span>{effectiveShowFurigana ? 'Đang hiện Hira' : 'Đang ẩn Hira (chỉ Hán)'}</span>
+                    {effectiveShowFurigana ? (
+                      <Eye className="w-3.5 h-3.5" />
+                    ) : (
+                      <EyeOff className="w-3.5 h-3.5" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {effectiveShowFurigana ? 'Hiện Hira' : 'Ẩn Hira'}
+                    </span>
                   </button>
 
-                  {setSpeed && (
-                    <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
-                      {[0.5, 0.75, 1.0, 1.25].map((s) => (
+                  {/* `⋯` More Options Popover (keeps card clean & distraction-free!) */}
+                  <div className="relative" ref={moreMenuRef}>
+                    <button
+                      type="button"
+                      onClick={() => setShowMoreMenu((v) => !v)}
+                      className="jpd-btn-outline p-1.5 px-2.5 flex items-center gap-1"
+                      title="Tùy chọn khác: Tốc độ đọc, Copy, Sửa, Reset, Xóa thẻ"
+                      aria-expanded={showMoreMenu}
+                    >
+                      <MoreHorizontal className="w-4 h-4" />
+                      <span className="hidden md:inline">Tùy chọn</span>
+                    </button>
+
+                    {showMoreMenu && currentWord && (
+                      <div className="absolute right-0 mt-2 w-60 jpd-card p-2 shadow-xl z-30 space-y-1 text-xs animate-fadeIn">
+                        {setSpeed && (
+                          <div className="px-2.5 py-1.5 space-y-1.5 border-b border-[var(--kb-border)]">
+                            <span className="text-[11px] font-bold text-[var(--kb-muted)] block">
+                              Tốc độ phát âm
+                            </span>
+                            <div className="grid grid-cols-4 gap-1">
+                              {[0.5, 0.75, 1.0, 1.25].map((s) => (
+                                <button
+                                  key={s}
+                                  type="button"
+                                  onClick={() => setSpeed(s)}
+                                  className={`py-1 rounded-lg font-bold border transition-all ${
+                                    speed === s
+                                      ? 'bg-[var(--kb-green)] text-white border-[var(--kb-green)]'
+                                      : 'bg-[var(--kb-bg)] text-[var(--kb-text)] border-[var(--kb-border)]'
+                                  }`}
+                                >
+                                  {s}x
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         <button
-                          key={s}
-                          onClick={() => setSpeed(s)}
-                          className={`px-2 py-0.5 rounded-lg text-xs font-bold transition-all ${
-                            speed === s
-                              ? 'bg-white dark:bg-slate-700 text-violet-700 dark:text-violet-300 shadow-2xs'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                          }`}
-                          title={`Tốc độ đọc ${s}x`}
+                          type="button"
+                          onClick={() => {
+                            handleCopyText(
+                              isFlipped && cardDirection === 'jp-vi'
+                                ? currentWord.meaning_vi
+                                : currentWord.word_jp,
+                              'menu_copy'
+                            );
+                            setShowMoreMenu(false);
+                          }}
+                          className="w-full px-2.5 py-2 rounded-xl hover:bg-[var(--kb-green-soft-2)] flex items-center gap-2 text-left font-medium text-[var(--kb-text)]"
                         >
-                          {s}x
+                          <Copy className="w-3.5 h-3.5 text-[var(--kb-muted)]" />
+                          <span>Sao chép từ hiện tại</span>
                         </button>
-                      ))}
-                    </div>
-                  )}
+
+                        <button
+                          type="button"
+                          onClick={() => handleOpenEditModal(currentWord)}
+                          className="w-full px-2.5 py-2 rounded-xl hover:bg-[var(--kb-green-soft-2)] flex items-center gap-2 text-left font-medium text-[var(--kb-text)]"
+                        >
+                          <Pencil className="w-3.5 h-3.5 text-[var(--kb-muted)]" />
+                          <span>Chỉnh sửa nội dung thẻ</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleConfirmResetCards}
+                          className="w-full px-2.5 py-2 rounded-xl hover:bg-[var(--kb-warn-bg)] flex items-center gap-2 text-left font-medium text-[var(--kb-warn-text)]"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          <span>Reset tiến độ phạm vi này</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCard(currentWord)}
+                          className="w-full px-2.5 py-2 rounded-xl hover:bg-[var(--kb-err-bg)] flex items-center gap-2 text-left font-medium text-[var(--kb-err-text)]"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Xóa vĩnh viễn thẻ này</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Session Progress Bar */}
-              <div className="w-full bg-slate-200/70 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+              {/* Thin Washi Progress Bar */}
+              <div className="w-full bg-[var(--kb-border)] h-1.5 rounded-full overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${
-                    reviewSessionIds
-                      ? 'bg-gradient-to-r from-amber-500 to-rose-500'
-                      : 'bg-gradient-to-r from-violet-600 to-indigo-500'
+                    reviewSession ? 'bg-[#bc5452]' : 'bg-[var(--kb-green)]'
                   }`}
                   style={{ width: `${((safeIndex + 1) / filteredVocab.length) * 100}%` }}
                 />
               </div>
 
-              {/* 3D Flip Flashcard với hiệu ứng lướt chuyển trang */}
+              {/* ==================== 3D FLIP + TOUCH-SWIPE WASHI FLASHCARD ==================== */}
               {(() => {
-                const renderCardFooter = (face) => {
-                  const isShowingJpMain = cardDirection === 'jp-vi' || face === 'back';
-                  const copyText = isShowingJpMain ? currentWord.word_jp : currentWord.meaning_vi;
-                  const copyKey = `${face}_word`;
-                  return (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70 dark:border-slate-800 select-none"
-                    >
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <button
-                          onClick={() => speech.speak(currentWord.reading || currentWord.word_jp, speed)}
-                          className="flex items-center gap-2 px-4 py-2 bg-violet-100/90 dark:bg-violet-950/80 hover:bg-violet-200 dark:hover:bg-violet-900 text-violet-800 dark:text-violet-200 rounded-xl text-xs sm:text-sm font-bold transition-all"
-                          title="Nghe phát âm tiếng Nhật (Phím S)"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                          <span>Phát âm ({speed}x)</span>
-                        </button>
+                const renderCardFooter = () => (
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-[var(--kb-border)] select-none"
+                  >
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          speech.speak(currentWord.reading || currentWord.word_jp, speed)
+                        }
+                        className="jpd-btn-outline flex items-center gap-2 px-4 py-2 text-xs sm:text-sm"
+                        title="Nghe phát âm tiếng Nhật (Phím S)"
+                      >
+                        <Volume2 className="w-4 h-4 text-[var(--kb-green)]" />
+                        <span>Phát âm ({speed}x)</span>
+                      </button>
 
-                        <button
-                          onClick={() => handleCopyText(copyText, copyKey)}
-                          className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all active:scale-95 ${
-                            copiedKey === copyKey
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-                              : 'bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 border-slate-200/80 dark:border-slate-700'
-                          }`}
-                          title={isShowingJpMain ? 'Sao chép từ tiếng Nhật' : 'Sao chép nghĩa tiếng Việt'}
-                        >
-                          {copiedKey === copyKey ? (
-                            <>
-                              <Check className="w-4 h-4" />
-                              <span className="hidden sm:inline">Đã copy</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-4 h-4" />
-                              <span className="hidden sm:inline">Copy chữ</span>
-                            </>
-                          )}
-                        </button>
-
-                        <button
-                          onClick={() => handleOpenEditModal(currentWord)}
-                          className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-600 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 border border-slate-200/80 dark:border-slate-700 rounded-xl text-xs font-semibold transition-all active:scale-95"
-                          title="Chỉnh sửa nội dung thẻ này"
-                        >
-                          <Pencil className="w-4 h-4" />
-                          <span className="hidden sm:inline">Sửa thẻ</span>
-                        </button>
-
-                        <button
-                          onClick={() => handleDeleteCard(currentWord)}
-                          className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200/80 dark:border-slate-700 rounded-xl text-xs font-semibold transition-all active:scale-95"
-                          title="Xóa thẻ này vĩnh viễn khỏi dữ liệu"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                          <span className="hidden sm:inline">Xóa thẻ</span>
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => handleMarkAndAdvance(currentWord.id, 'review')}
-                          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 ${
-                            vocabStatus[currentWord.id] === 'review'
-                              ? 'bg-amber-500 text-white shadow-sm'
-                              : 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/60'
-                          }`}
-                          title="Đánh dấu cần ôn lại và chuyển sang từ tiếp theo"
-                        >
-                          <AlertCircle className="w-4 h-4" />
-                          <span>Cần ôn lại</span>
-                        </button>
-
-                        <button
-                          onClick={() => handleMarkAndAdvance(currentWord.id, 'mastered')}
-                          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 ${
-                            vocabStatus[currentWord.id] === 'mastered'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
-                          }`}
-                          title="Đánh dấu đã nhớ và chuyển sang từ tiếp theo"
-                        >
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Đã nhớ</span>
-                        </button>
-                      </div>
+                      {copiedKey === 'menu_copy' && (
+                        <span className="text-xs font-semibold text-[var(--kb-ok-text)] inline-flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5" /> Đã copy
+                        </span>
+                      )}
                     </div>
-                  );
-                };
+
+                    <div className="flex items-center gap-2 ml-auto">
+                      <button
+                        type="button"
+                        onClick={() => handleMarkAndAdvance(currentWord.id, 'review')}
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all active:scale-95 ${
+                          vocabStatus[currentWord.id] === 'review'
+                            ? 'bg-[#c25e00] text-white border-[#c25e00]'
+                            : 'bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] border-[#d4a359]/50 hover:brightness-97'
+                        }`}
+                        title="Đánh dấu cần ôn lại (nhắc lại sau 10 phút)"
+                      >
+                        <AlertCircle className="w-4 h-4" />
+                        <span>Cần ôn lại</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleMarkAndAdvance(currentWord.id, 'mastered')}
+                        className="jpd-btn-primary flex items-center gap-1.5 px-4.5 py-2 text-xs sm:text-sm shadow-2xs"
+                        title="Đánh dấu đã nhớ (+2 XP & lên lịch SRS)"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Đã nhớ</span>
+                      </button>
+                    </div>
+                  </div>
+                );
 
                 return (
-              <div
-                key={`${currentWord.id}-${cardAnimKey}`}
-                className={`perspective-1000 ${
-                  slideDirection === 'prev' ? 'animate-card-prev' : 'animate-card-next'
-                }`}
-              >
-                <div
-                  onClick={handleCardFlipClick}
-                  className={`relative min-h-[340px] sm:min-h-[380px] w-full cursor-pointer preserve-3d transition-transform duration-500 ease-out ${
-                    isFlipped ? 'rotate-y-180' : ''
-                  }`}
-                >
-                  {/* FRONT FACE */}
-                  <div className="absolute inset-0 backface-hidden bg-gradient-to-br from-white via-violet-50/35 to-indigo-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-violet-950/30 rounded-3xl border-2 border-violet-200/80 dark:border-slate-700/90 shadow-md p-6 sm:p-9 flex flex-col justify-between hover:border-violet-300 dark:hover:border-violet-700 transition-colors">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 select-none">
-                        <span className="px-3 py-1 bg-violet-600 text-white rounded-xl text-xs font-bold shadow-2xs">
-                          Bài {currentWord.lesson}
-                        </span>
-                        {cardDirection === 'vi-jp' && (
-                          <span className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 text-[11px] font-bold">
-                            Việt → Nhật
-                          </span>
-                        )}
-                        {vocabStatus[currentWord.id] === 'mastered' && (
-                          <span className="px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                            Đã nhớ
-                          </span>
-                        )}
-                        {vocabStatus[currentWord.id] === 'review' && (
-                          <span className="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
-                            Cần ôn
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-violet-600 dark:text-violet-400 font-semibold flex items-center gap-1 shrink-0 select-none">
-                        <RotateCw className="w-3.5 h-3.5" />
-                        <span>Lật thẻ</span>
-                      </span>
-                    </div>
-
-                    {cardDirection === 'jp-vi' ? (
-                      <div className="my-auto text-center space-y-3 py-4 flex flex-col items-center">
-                        {effectiveShowFurigana &&
-                          currentWord.reading &&
-                          currentWord.reading !== currentWord.word_jp && (
-                            <p
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-block px-2 py-0.5 rounded-lg text-sm sm:text-base font-bold text-violet-600 dark:text-violet-400 font-japanese select-text cursor-text"
-                            >
-                              {currentWord.reading}
-                            </p>
-                          )}
-                        <h2
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-block px-3 py-1 rounded-2xl text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-wide font-japanese select-text cursor-text"
-                        >
-                          {currentWord.word_jp}
-                        </h2>
-                        <p className="text-xs text-slate-400 dark:text-slate-500 select-none">
-                          Bôi trực tiếp lên chữ để copy • Nhấn vùng trống hoặc Space để lật thẻ
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="my-auto text-center space-y-3 py-4 flex flex-col items-center">
-                        <h2
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-block px-3 py-1 rounded-2xl text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-wide select-text cursor-text"
-                        >
-                          {currentWord.meaning_vi}
-                        </h2>
-                        <p className="text-xs text-slate-400 dark:text-slate-500 select-none">
-                          Nhớ từ tiếng Nhật tương ứng • Nhấn vùng trống hoặc Space để xem đáp án
-                        </p>
+                  <div
+                    key={`${currentWord.id}-${cardAnimKey}`}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    style={
+                      swipeDx !== 0
+                        ? {
+                            transform: `translateX(${swipeDx}px) rotate(${swipeDx * 0.035}deg)`,
+                            transition: 'none',
+                          }
+                        : undefined
+                    }
+                    className={`perspective-1000 relative ${
+                      slideDirection === 'prev' ? 'animate-card-prev' : 'animate-card-next'
+                    }`}
+                  >
+                    {/* Live Mobile Swipe Overlay Indicator */}
+                    {Math.abs(swipeDx) > 28 && (
+                      <div
+                        className={`pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full text-xs font-bold shadow-md ${
+                          swipeDx > 0
+                            ? 'bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] border border-[var(--kb-ok-border)]'
+                            : 'bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] border border-[#d4a359]'
+                        }`}
+                      >
+                        {swipeDx > 0 ? '✓ Thả để đánh dấu Đã nhớ' : '↻ Thả để đánh dấu Cần ôn lại'}
                       </div>
                     )}
 
-                    {renderCardFooter('front')}
-                  </div>
-
-                  {/* BACK FACE */}
-                  <div className="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-white via-emerald-50/30 to-indigo-50/35 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/25 rounded-3xl border-2 border-emerald-300/80 dark:border-emerald-700/70 shadow-md p-6 sm:p-9 flex flex-col justify-between">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-2xs select-none">
-                        {cardDirection === 'vi-jp' ? 'Đáp án Tiếng Nhật' : 'Nghĩa & Ví dụ'}
-                      </span>
-                      <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 shrink-0 select-none">
-                        <RotateCw className="w-3.5 h-3.5" />
-                        <span>Mặt trước</span>
-                      </span>
-                    </div>
-
-                    <div className="my-auto text-center space-y-4 py-3 flex flex-col items-center">
-                      {cardDirection === 'jp-vi' ? (
-                        <div className="space-y-1.5 flex flex-col items-center">
-                          {!effectiveShowFurigana &&
-                            currentWord.reading &&
-                            currentWord.reading !== currentWord.word_jp && (
-                              <p
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-block px-3 py-1 rounded-xl text-base sm:text-lg font-bold bg-violet-100/80 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/60 font-japanese select-text cursor-text"
-                              >
-                                {currentWord.reading}
-                              </p>
+                    <div
+                      onClick={handleCardFlipClick}
+                      className={`relative min-h-[330px] sm:min-h-[370px] w-full cursor-pointer preserve-3d transition-transform duration-500 ease-out ${
+                        isFlipped ? 'rotate-y-180' : ''
+                      }`}
+                    >
+                      {/* FRONT FACE */}
+                      <div className="absolute inset-0 backface-hidden jpd-card bg-[var(--kb-surface)] hover:border-[var(--kb-border-strong)] p-6 sm:p-8 flex flex-col justify-between transition-colors">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 flex-wrap select-none">
+                            <span className="px-3 py-1 bg-[var(--kb-green)] text-white rounded-xl text-xs font-bold">
+                              Bài {currentWord.lesson}
+                            </span>
+                            {vocabStatus[currentWord.id] === 'mastered' && (
+                              <span className="px-2.5 py-0.5 rounded-lg bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] text-[11px] font-bold">
+                                Đã nhớ
+                              </span>
                             )}
-                          {currentWord.han_viet && (
-                            <span
-                              onClick={(e) => e.stopPropagation()}
-                              className="px-2.5 py-0.5 bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-200 rounded-lg text-xs font-bold border border-purple-200/70 dark:border-purple-800/60 select-text cursor-text"
-                            >
-                              Âm Hán: {currentWord.han_viet}
-                            </span>
-                          )}
-                          <h3
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-block px-3 py-0.5 rounded-xl text-2xl sm:text-3xl font-black text-slate-900 dark:text-white select-text cursor-text"
-                          >
-                            {currentWord.meaning_vi}
-                          </h3>
-                        </div>
-                      ) : (
-                        <div className="space-y-2 flex flex-col items-center">
-                          {currentWord.han_viet && (
-                            <span
-                              onClick={(e) => e.stopPropagation()}
-                              className="px-2.5 py-0.5 bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-200 rounded-lg text-xs font-bold border border-purple-200/70 dark:border-purple-800/60 select-text cursor-text"
-                            >
-                              Âm Hán: {currentWord.han_viet}
-                            </span>
-                          )}
-                          {currentWord.reading && currentWord.reading !== currentWord.word_jp && (
-                            <p
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-block px-2 py-0.5 rounded-lg text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300 font-japanese select-text cursor-text"
-                            >
-                              {currentWord.reading}
-                            </p>
-                          )}
-                          <h3
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-block px-3 py-0.5 rounded-2xl text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-wide font-japanese select-text cursor-text"
-                          >
-                            {currentWord.word_jp}
-                          </h3>
-                        </div>
-                      )}
-
-                      {currentWord.example_jp && (
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-full p-3.5 bg-indigo-50/80 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700 rounded-2xl max-w-lg mx-auto text-left space-y-1 select-text cursor-text"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider select-none">
-                              Ví dụ minh họa
-                            </p>
-                            <button
-                              onClick={() => handleCopyText(currentWord.example_jp, 'back_example')}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/80 dark:bg-slate-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-slate-700 hover:bg-indigo-100 dark:hover:bg-slate-700 transition-colors select-none cursor-pointer"
-                              title="Sao chép câu ví dụ"
-                            >
-                              {copiedKey === 'back_example' ? (
-                                <>
-                                  <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                                  <span>Đã copy</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3 h-3" />
-                                  <span>Copy ví dụ</span>
-                                </>
-                              )}
-                            </button>
+                            {vocabStatus[currentWord.id] === 'review' && (
+                              <span className="px-2.5 py-0.5 rounded-lg bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] text-[11px] font-bold">
+                                Cần ôn
+                              </span>
+                            )}
+                            {currentSrsLabel && (
+                              <span className="px-2 py-0.5 rounded-lg bg-[var(--kb-tile-bg)] border border-[var(--kb-border)] text-[var(--kb-muted)] text-[11px] font-medium">
+                                {currentSrsLabel}
+                              </span>
+                            )}
                           </div>
-                          <p className="text-sm font-bold text-slate-800 dark:text-slate-100 font-japanese">
-                            {currentWord.example_jp}
-                          </p>
-                          {currentWord.example_vi && (
-                            <p className="text-xs text-slate-600 dark:text-slate-300">
-                              {currentWord.example_vi}
+                          <span className="text-xs text-[var(--kb-green)] font-semibold flex items-center gap-1 shrink-0 select-none">
+                            <RotateCw className="w-3.5 h-3.5" />
+                            <span>Lật thẻ</span>
+                          </span>
+                        </div>
+
+                        {cardDirection === 'jp-vi' ? (
+                          <div className="my-auto text-center space-y-2.5 py-4 flex flex-col items-center">
+                            {effectiveShowFurigana &&
+                              currentWord.reading &&
+                              currentWord.reading !== currentWord.word_jp && (
+                                <p
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-block px-2.5 py-0.5 rounded-lg text-sm sm:text-base font-semibold text-[var(--kb-green)] font-japanese select-text cursor-text"
+                                >
+                                  {currentWord.reading}
+                                </p>
+                              )}
+                            <h2
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-block px-3 py-1 jpd-kanji text-4xl sm:text-6xl font-bold text-[var(--kb-text)] tracking-wide select-text cursor-text"
+                            >
+                              {currentWord.word_jp}
+                            </h2>
+                            <p className="text-xs text-[var(--kb-subtle)] select-none">
+                              Chạm hoặc nhấn Space để lật · Điện thoại hỗ trợ vuốt trái/phải
                             </p>
+                          </div>
+                        ) : (
+                          <div className="my-auto text-center space-y-3 py-4 flex flex-col items-center">
+                            <h2
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-block px-3 py-1 jpd-serif text-2xl sm:text-4xl font-bold text-[var(--kb-text)] select-text cursor-text"
+                            >
+                              {currentWord.meaning_vi}
+                            </h2>
+                            <p className="text-xs text-[var(--kb-subtle)] select-none">
+                              Nhớ từ tiếng Nhật tương ứng · Chạm hoặc nhấn Space để xem đáp án
+                            </p>
+                          </div>
+                        )}
+
+                        {renderCardFooter()}
+                      </div>
+
+                      {/* BACK FACE */}
+                      <div className="absolute inset-0 backface-hidden rotate-y-180 jpd-card bg-[var(--kb-tile-bg)] border-[var(--kb-border-strong)] p-6 sm:p-8 flex flex-col justify-between">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-3 py-1 bg-[var(--kb-green-soft)] text-[var(--kb-green)] rounded-xl text-xs font-bold select-none">
+                            {cardDirection === 'vi-jp' ? 'Đáp án Tiếng Nhật' : 'Nghĩa & Ví dụ'}
+                          </span>
+                          <span className="text-xs text-[var(--kb-muted)] font-semibold flex items-center gap-1 shrink-0 select-none">
+                            <RotateCw className="w-3.5 h-3.5" />
+                            <span>Mặt trước</span>
+                          </span>
+                        </div>
+
+                        <div className="my-auto text-center space-y-3.5 py-2 flex flex-col items-center">
+                          {cardDirection === 'jp-vi' ? (
+                            <div className="space-y-1.5 flex flex-col items-center">
+                              {!effectiveShowFurigana &&
+                                currentWord.reading &&
+                                currentWord.reading !== currentWord.word_jp && (
+                                  <p
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-block px-3 py-0.5 rounded-xl text-base sm:text-lg font-bold bg-[var(--kb-green-soft)] text-[var(--kb-green)] font-japanese select-text cursor-text"
+                                  >
+                                    {currentWord.reading}
+                                  </p>
+                                )}
+                              {currentWord.han_viet && (
+                                <span
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="px-2.5 py-0.5 bg-[var(--kb-peach)] text-[var(--kb-hint-text)] rounded-lg text-xs font-bold select-text cursor-text"
+                                >
+                                  Âm Hán: {currentWord.han_viet}
+                                </span>
+                              )}
+                              <h3
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-block px-3 py-0.5 jpd-serif text-2xl sm:text-3xl font-bold text-[var(--kb-text)] select-text cursor-text"
+                              >
+                                {currentWord.meaning_vi}
+                              </h3>
+                            </div>
+                          ) : (
+                            <div className="space-y-1.5 flex flex-col items-center">
+                              {currentWord.han_viet && (
+                                <span
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="px-2.5 py-0.5 bg-[var(--kb-peach)] text-[var(--kb-hint-text)] rounded-lg text-xs font-bold select-text cursor-text"
+                                >
+                                  Âm Hán: {currentWord.han_viet}
+                                </span>
+                              )}
+                              {currentWord.reading && currentWord.reading !== currentWord.word_jp && (
+                                <p
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-block px-2.5 py-0.5 rounded-lg text-sm sm:text-base font-bold text-[var(--kb-green)] font-japanese select-text cursor-text"
+                                >
+                                  {currentWord.reading}
+                                </p>
+                              )}
+                              <h3
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-block px-3 py-0.5 jpd-kanji text-3xl sm:text-5xl font-bold text-[var(--kb-text)] tracking-wide select-text cursor-text"
+                              >
+                                {currentWord.word_jp}
+                              </h3>
+                            </div>
+                          )}
+
+                          {currentWord.example_jp && (
+                            <div
+                              onClick={(e) => e.stopPropagation()}
+                              className="w-full p-3.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded-2xl max-w-lg mx-auto text-left space-y-1 select-text cursor-text"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-[11px] font-bold text-[var(--kb-green)] uppercase tracking-wider select-none">
+                                  Ví dụ minh họa
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleCopyText(currentWord.example_jp, 'back_example')
+                                  }
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold jpd-btn-outline select-none"
+                                >
+                                  {copiedKey === 'back_example' ? (
+                                    <>
+                                      <Check className="w-3 h-3 text-[var(--kb-ok-text)]" />
+                                      <span>Đã copy</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="w-3 h-3" />
+                                      <span>Copy</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
+                              <p className="text-sm font-bold text-[var(--kb-text)] font-japanese">
+                                {currentWord.example_jp}
+                              </p>
+                              {currentWord.example_vi && (
+                                <p className="text-xs text-[var(--kb-muted)]">
+                                  {currentWord.example_vi}
+                                </p>
+                              )}
+                            </div>
                           )}
                         </div>
-                      )}
-                    </div>
 
-                    {renderCardFooter('back')}
+                        {renderCardFooter()}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
                 );
               })()}
 
-              <p className="text-center text-xs text-slate-400 dark:text-slate-500">
+              <p className="text-center text-[11px] text-[var(--kb-subtle)]">
                 Phím tắt:{' '}
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
+                <kbd className="px-1.5 py-0.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded font-mono text-[10px]">
                   Space
                 </kbd>{' '}
-                Lật thẻ •{' '}
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
+                Lật ·{' '}
+                <kbd className="px-1.5 py-0.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded font-mono text-[10px]">
                   ←
                 </kbd>{' '}
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
+                <kbd className="px-1.5 py-0.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded font-mono text-[10px]">
                   →
                 </kbd>{' '}
-                Chuyển từ •{' '}
-                <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-[10px]">
+                Chuyển thẻ ·{' '}
+                <kbd className="px-1.5 py-0.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded font-mono text-[10px]">
                   S
                 </kbd>{' '}
-                Phát âm
+                Phát âm ·{' '}
+                <kbd className="px-1.5 py-0.5 bg-[var(--kb-surface)] border border-[var(--kb-border)] rounded font-mono text-[10px]">
+                  F
+                </kbd>{' '}
+                Ẩn/hiện Hira
               </p>
             </>
           )}
         </div>
+      )}
 
       {/* MODAL CHỈNH SỬA THẺ TỪ VỰNG */}
       {editingWord && (
         <div
           onClick={() => setEditingWord(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-fadeIn"
         >
           <form
             onSubmit={handleSaveEditCard}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]"
+            className="jpd-card w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
           >
-            <div className="px-6 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-[var(--kb-green)] text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
                   <Pencil className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold leading-tight">Chỉnh sửa thẻ từ vựng</h3>
-                  <p className="text-[11px] text-indigo-100">
-                    Bài {editingWord.lesson} • Thay đổi sẽ được lưu tự động
+                  <h3 className="jpd-serif text-base font-bold leading-tight">
+                    Chỉnh sửa thẻ từ vựng
+                  </h3>
+                  <p className="text-[11px] text-white/80">
+                    Bài {editingWord.lesson} · Lưu riêng theo cấp độ {level}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingWord(null)}
-                className="p-1.5 rounded-xl hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+                className="p-1.5 rounded-xl hover:bg-white/15 text-white/85 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1933,7 +2140,7 @@ export default function VocabPractice({
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                  <label className="font-bold text-[var(--kb-text)] text-xs block">
                     Từ tiếng Nhật *
                   </label>
                   <input
@@ -1941,20 +2148,20 @@ export default function VocabPractice({
                     required
                     value={editForm.word_jp}
                     onChange={(e) => setEditForm((f) => ({ ...f, word_jp: e.target.value }))}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-japanese font-bold focus:outline-none focus:border-violet-500"
+                    className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl font-japanese font-bold focus:outline-none focus:border-[var(--kb-green)]"
                     placeholder="Ví dụ: 私"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                  <label className="font-bold text-[var(--kb-text)] text-xs block">
                     Phiên âm (Hiragana / Katakana)
                   </label>
                   <input
                     type="text"
                     value={editForm.reading}
                     onChange={(e) => setEditForm((f) => ({ ...f, reading: e.target.value }))}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-japanese focus:outline-none focus:border-violet-500"
+                    className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl font-japanese focus:outline-none focus:border-[var(--kb-green)]"
                     placeholder="Ví dụ: わたし"
                   />
                 </div>
@@ -1962,7 +2169,7 @@ export default function VocabPractice({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                  <label className="font-bold text-[var(--kb-text)] text-xs block">
                     Nghĩa tiếng Việt *
                   </label>
                   <input
@@ -1970,70 +2177,68 @@ export default function VocabPractice({
                     required
                     value={editForm.meaning_vi}
                     onChange={(e) => setEditForm((f) => ({ ...f, meaning_vi: e.target.value }))}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:border-violet-500"
+                    className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl font-semibold focus:outline-none focus:border-[var(--kb-green)]"
                     placeholder="Ví dụ: Tôi"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                  <label className="font-bold text-[var(--kb-text)] text-xs block">
                     Âm Hán Việt
                   </label>
                   <input
                     type="text"
                     value={editForm.han_viet}
                     onChange={(e) => setEditForm((f) => ({ ...f, han_viet: e.target.value }))}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-violet-500"
+                    className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl focus:outline-none focus:border-[var(--kb-green)]"
                     placeholder="Ví dụ: TƯ"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
-                  Chủ đề
-                </label>
+                <label className="font-bold text-[var(--kb-text)] text-xs block">Chủ đề</label>
                 <input
                   type="text"
                   value={editForm.topic}
                   onChange={(e) => setEditForm((f) => ({ ...f, topic: e.target.value }))}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-violet-500"
+                  className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl focus:outline-none focus:border-[var(--kb-green)]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                <label className="font-bold text-[var(--kb-text)] text-xs block">
                   Câu ví dụ tiếng Nhật
                 </label>
                 <textarea
                   rows={2}
                   value={editForm.example_jp}
                   onChange={(e) => setEditForm((f) => ({ ...f, example_jp: e.target.value }))}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl font-japanese resize-none focus:outline-none focus:border-violet-500"
+                  className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl font-japanese resize-none focus:outline-none focus:border-[var(--kb-green)]"
                   placeholder="Ví dụ minh họa..."
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 text-xs block">
+                <label className="font-bold text-[var(--kb-text)] text-xs block">
                   Dịch nghĩa ví dụ
                 </label>
                 <input
                   type="text"
                   value={editForm.example_vi}
                   onChange={(e) => setEditForm((f) => ({ ...f, example_vi: e.target.value }))}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-violet-500"
+                  className="w-full px-3 py-2 bg-[var(--kb-bg)] text-[var(--kb-text)] border border-[var(--kb-border-strong)] rounded-xl focus:outline-none focus:border-[var(--kb-green)]"
                   placeholder="Nghĩa tiếng Việt của câu ví dụ..."
                 />
               </div>
             </div>
 
-            <div className="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="px-6 py-4 bg-[var(--kb-bg)] border-t border-[var(--kb-border)] flex flex-wrap items-center justify-between gap-2">
               {!String(editingWord.id).startsWith('custom_') && editedMap[editingWord.id] ? (
                 <button
                   type="button"
                   onClick={handleRestoreDefaultCard}
-                  className="px-3 py-2 rounded-xl text-xs font-semibold text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-colors"
+                  className="px-3 py-2 rounded-xl text-xs font-semibold text-[var(--kb-warn-text)] hover:bg-[var(--kb-warn-bg)] transition-colors"
                 >
                   Khôi phục mặc định
                 </button>
@@ -2045,14 +2250,11 @@ export default function VocabPractice({
                 <button
                   type="button"
                   onClick={() => setEditingWord(null)}
-                  className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 font-semibold text-xs transition-colors"
+                  className="jpd-btn-outline px-4 py-2 text-xs"
                 >
                   Hủy
                 </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-md transition-all"
-                >
+                <button type="submit" className="jpd-btn-primary px-5 py-2 text-xs">
                   Lưu thay đổi
                 </button>
               </div>

@@ -1,5 +1,18 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { X, Layers, Bot, Sparkles, KeyRound, Languages, FolderOpen, ArrowLeft, LogOut, ShieldCheck, User } from 'lucide-react';
+import {
+  X,
+  Layers,
+  Bot,
+  Sparkles,
+  KeyRound,
+  BookOpen,
+  FolderOpen,
+  ArrowLeft,
+  LogOut,
+  ShieldCheck,
+  User,
+  Flame,
+} from 'lucide-react';
 import {
   getLevelData,
   getLessonNumbers,
@@ -11,6 +24,7 @@ import {
 } from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
 import { getDeletedVocabIds } from '../utils/aiClient';
+import { getUnifiedStudySummary } from '../utils/studyProgress';
 
 export default function GeneralDrawer({
   isOpen,
@@ -21,6 +35,7 @@ export default function GeneralDrawer({
   onLogout,
   onSwitchToN5,
   onOpenAiSettings,
+  onOpenProgressGarden,
 }) {
   const levelData = useMemo(() => getLevelData(level), [level]);
   const username = currentUser?.username;
@@ -63,7 +78,9 @@ export default function GeneralDrawer({
 
   const vocabStats = useMemo(() => {
     try {
-      const saved = localStorage.getItem(getUserStorageKey(levelData.storageKeys.vocabStatus, username));
+      const saved = localStorage.getItem(
+        getUserStorageKey(levelData.storageKeys.vocabStatus, username)
+      );
       const statusMap = saved ? JSON.parse(saved) : {};
       const activeIds = new Set(activeVocab.map((v) => v.id));
       let mastered = 0;
@@ -96,18 +113,24 @@ export default function GeneralDrawer({
   }, [activeVocab]);
 
   const [openedAt] = useState(() => Date.now());
+  const studySummary = useMemo(
+    () => getUnifiedStudySummary(username, openedAt),
+    [username, openedAt]
+  );
 
   const kanjiStats = useMemo(() => {
     try {
       const kbRaw = localStorage.getItem(getUserStorageKey('jpd_kanji_bloom_state_v1', username));
       const kbState = kbRaw ? JSON.parse(kbRaw) : null;
-      const learnedMap = kbState?.learned && typeof kbState.learned === 'object' ? kbState.learned : {};
+      const learnedMap =
+        kbState?.learned && typeof kbState.learned === 'object' ? kbState.learned : {};
       const srsMap = kbState?.srs && typeof kbState.srs === 'object' ? kbState.srs : {};
 
-      const legacyRaw = localStorage.getItem(getUserStorageKey(levelData.storageKeys.kanjiStatus, username));
+      const legacyRaw = localStorage.getItem(
+        getUserStorageKey(levelData.storageKeys.kanjiStatus, username)
+      );
       const legacyMap = legacyRaw ? JSON.parse(legacyRaw) : {};
 
-      // Chỉ mục O(S) 1 lần thay vì quét O(K * S) bên trong vòng lặp Kanji
       const dueOrWeakSet = new Set();
       Object.values(srsMap).forEach((rec) => {
         if (
@@ -155,120 +178,134 @@ export default function GeneralDrawer({
 
   if (!isOpen) return null;
 
-  const pctVocab = vocabStats.total > 0 ? Math.round((vocabStats.mastered / vocabStats.total) * 100) : 0;
-  const pctKanji = kanjiStats.total > 0 ? Math.round((kanjiStats.mastered / kanjiStats.total) * 100) : 0;
+  const pctVocab =
+    vocabStats.total > 0 ? Math.round((vocabStats.mastered / vocabStats.total) * 100) : 0;
+  const pctKanji =
+    kanjiStats.total > 0
+      ? Math.round(((kanjiStats.mastered + kanjiStats.review) / kanjiStats.total) * 100)
+      : 0;
 
   return (
     <>
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-40 transition-opacity animate-fadeIn"
+        className="fixed inset-0 bg-black/45 backdrop-blur-xs z-40 transition-opacity animate-fadeIn"
       />
 
-      <aside className="fixed top-0 bottom-0 left-0 z-50 w-84 sm:w-92 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800 shadow-2xl flex flex-col animate-slideIn">
-        <div className="p-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+      <aside className="fixed top-0 bottom-0 left-0 z-50 w-84 sm:w-92 bg-[var(--kb-surface)] border-r border-[var(--kb-border)] shadow-2xl flex flex-col animate-slideIn">
+        <div className="p-4 border-b border-[var(--kb-border)] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            {activeTab === 'vocabulary' ? (
-              <>
-                <div className="w-8 h-8 rounded-xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Từ vựng {level} ({vocabRangeLabel})
-                </h2>
-              </>
-            ) : activeTab === 'kanji' ? (
-              <>
-                <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                  <Languages className="w-4 h-4" />
-                </div>
-                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Tiến độ Kanji {level}
-                </h2>
-              </>
-            ) : (
-              <>
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <Bot className="w-4 h-4" />
-                </div>
-                <h2 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                  Trợ lý AI JPD
-                </h2>
-              </>
-            )}
+            <div className="w-8 h-8 rounded-xl bg-[var(--kb-green-soft)] text-[var(--kb-green)] flex items-center justify-center">
+              {activeTab === 'vocabulary' ? (
+                <Layers className="w-4 h-4" />
+              ) : activeTab === 'kanji' ? (
+                <BookOpen className="w-4 h-4" />
+              ) : (
+                <Bot className="w-4 h-4" />
+              )}
+            </div>
+            <h2 className="jpd-serif font-bold text-[var(--kb-text)] text-base">
+              {activeTab === 'vocabulary'
+                ? `Từ vựng ${level} (${vocabRangeLabel})`
+                : activeTab === 'kanji'
+                  ? `Tiến độ Kanji ${level}`
+                  : 'Trợ lý AI JPD'}
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-[var(--kb-muted)] hover:text-[var(--kb-text)] hover:bg-[var(--kb-green-soft)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="overflow-y-auto flex-1 p-4 space-y-4">
+          {/* User + Unified Streak & XP Card */}
           {currentUser && (
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
-                  {currentUser.role === 'admin' ? (
-                    <ShieldCheck className="w-4 h-4" />
-                  ) : (
-                    <User className="w-4 h-4" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
-                      {currentUser.username}
-                    </span>
-                    {currentUser.role === 'admin' && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-indigo-600 text-white font-black uppercase">
-                        Admin
-                      </span>
+            <div className="p-3.5 rounded-2xl bg-[var(--kb-tile-bg)] border border-[var(--kb-border)] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--kb-green-soft)] text-[var(--kb-green)] flex items-center justify-center shrink-0">
+                    {currentUser.role === 'admin' ? (
+                      <ShieldCheck className="w-4 h-4" />
+                    ) : (
+                      <User className="w-4 h-4" />
                     )}
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                    Đang lưu tiến độ riêng theo tài khoản
-                  </p>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs font-extrabold text-[var(--kb-text)] truncate">
+                        {currentUser.username}
+                      </span>
+                      {currentUser.role === 'admin' && (
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--kb-green)] text-white font-black uppercase">
+                          Admin
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[10px] text-[var(--kb-muted)]">
+                      Lưu tiến độ riêng theo tài khoản
+                    </p>
+                  </div>
                 </div>
+                {onLogout && (
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="jpd-btn-outline px-2.5 py-1.5 text-[11px] inline-flex items-center gap-1 text-[var(--kb-err-text)]"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Thoát</span>
+                  </button>
+                )}
               </div>
-              {onLogout && (
-                <button
-                  type="button"
-                  onClick={onLogout}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-[11px] font-bold shrink-0 transition-colors"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Thoát</span>
-                </button>
-              )}
+
+              <div className="pt-2.5 border-t border-[var(--kb-border)] flex items-center justify-between text-xs">
+                <div className="flex items-center gap-1.5 font-bold text-[var(--kb-hint-text)]">
+                  <Flame className="w-4 h-4 text-[#bc5452]" />
+                  <span>Chuỗi {studySummary.streak} ngày</span>
+                  <span className="text-[var(--kb-muted)] font-normal">
+                    · +{studySummary.todayXp} XP hôm nay
+                  </span>
+                </div>
+                {onOpenProgressGarden && (
+                  <button
+                    type="button"
+                    onClick={onOpenProgressGarden}
+                    className="text-[11px] font-bold text-[var(--kb-green)] hover:underline"
+                  >
+                    Vườn Sakura →
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
           {isTabDataLoading && (
-            <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
-              <div className="w-6 h-6 border-2 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+            <div className="p-6 text-center text-xs text-[var(--kb-muted)]">
+              <div className="w-6 h-6 border-2 border-[var(--kb-green)] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               <span>Đang tải thống kê {level}...</span>
             </div>
           )}
 
-          {!isTabDataLoading && activeTab === 'vocabulary' &&
+          {!isTabDataLoading &&
+            activeTab === 'vocabulary' &&
             (vocabStats.total === 0 ? (
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
-                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <div className="p-5 rounded-2xl bg-[var(--kb-tile-bg)] border border-dashed border-[var(--kb-border-strong)] text-center space-y-3">
+                <FolderOpen className="w-8 h-8 text-[var(--kb-muted)] mx-auto" />
+                <p className="text-xs font-bold text-[var(--kb-text)]">
                   Chưa có từ vựng cho {level}
-                </p>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
-                  {levelData.filePaths.vocabulary}
                 </p>
                 {onSwitchToN5 && (
                   <button
+                    type="button"
                     onClick={() => {
                       onSwitchToN5();
                       onClose();
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                    className="jpd-btn-primary px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Về N5</span>
@@ -277,160 +314,108 @@ export default function GeneralDrawer({
               </div>
             ) : (
               <>
-                <div className="p-3.5 bg-violet-50/75 dark:bg-violet-950/35 border border-violet-100 dark:border-violet-800/50 rounded-2xl space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-violet-900 dark:text-violet-200">
+                <div className="p-3.5 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--kb-text)]">
                     <span>Tiến độ học thuộc ({level})</span>
-                    <span className="font-bold text-violet-700 dark:text-violet-300">{pctVocab}%</span>
+                    <span className="font-bold text-[var(--kb-green)]">{pctVocab}%</span>
                   </div>
-                  <div className="w-full bg-violet-200/60 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
+                  <div className="w-full bg-[var(--kb-border)] h-2 rounded-full overflow-hidden flex">
                     <div
                       style={{ width: `${(vocabStats.mastered / vocabStats.total) * 100}%` }}
-                      className="bg-emerald-500 h-full transition-all duration-300"
+                      className="bg-[var(--kb-green)] h-full transition-all duration-300"
                     />
                     <div
                       style={{ width: `${(vocabStats.review / vocabStats.total) * 100}%` }}
-                      className="bg-amber-400 h-full transition-all duration-300"
+                      className="bg-[#d97706] h-full transition-all duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--kb-muted)] pt-1">
                     <span>
-                      Đã thuộc: <b className="text-emerald-600 dark:text-emerald-400">{vocabStats.mastered}</b>
+                      Đã thuộc: <b className="text-[var(--kb-green)]">{vocabStats.mastered}</b>
                     </span>
                     <span>
-                      Cần ôn: <b className="text-amber-600 dark:text-amber-400">{vocabStats.review}</b>
+                      Cần ôn: <b className="text-[var(--kb-warn-text)]">{vocabStats.review}</b>
                     </span>
                     <span>
-                      Tổng từ: <b className="text-slate-800 dark:text-slate-200">{vocabStats.total}</b>
+                      Tổng: <b className="text-[var(--kb-text)]">{vocabStats.total}</b>
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
+                  <h3 className="text-xs font-bold text-[var(--kb-muted)] uppercase tracking-wider px-1">
                     Phân bố từ vựng theo bài
                   </h3>
                   <div className="grid grid-cols-2 gap-1.5 text-xs">
                     {vocabLessons.map((lesson) => (
                       <div
                         key={lesson}
-                        className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70"
+                        className="flex items-center justify-between p-2 rounded-xl bg-[var(--kb-tile-bg)] border border-[var(--kb-border)]"
                       >
-                        <span className="font-semibold text-slate-700 dark:text-slate-200">
-                          Bài {lesson}
-                        </span>
-                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                        <span className="font-semibold text-[var(--kb-text)]">Bài {lesson}</span>
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--kb-surface)] border border-[var(--kb-border)] text-[var(--kb-muted)]">
                           {lessonCounts[lesson] || 0} từ
                         </span>
                       </div>
                     ))}
                   </div>
                 </div>
-
-                <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                  <p className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Phím tắt Flashcard</span>
-                  </p>
-                  <div className="text-[11px] space-y-1.5 text-slate-500 dark:text-slate-400">
-                    <div>
-                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                        Space
-                      </kbd>{' '}
-                      Lật mặt trước / sau
-                    </div>
-                    <div>
-                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                        ←
-                      </kbd>{' '}
-                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                        →
-                      </kbd>{' '}
-                      Chuyển từ trước / sau
-                    </div>
-                    <div>
-                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                        S
-                      </kbd>{' '}
-                      Nghe phát âm tiếng Nhật
-                    </div>
-                    <div>
-                      <kbd className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded">
-                        F
-                      </kbd>{' '}
-                      Ẩn / hiện chữ Hiragana (chỉ xem Hán)
-                    </div>
-                  </div>
-                </div>
               </>
             ))}
 
-          {!isTabDataLoading && activeTab === 'kanji' &&
+          {!isTabDataLoading &&
+            activeTab === 'kanji' &&
             (kanjiStats.total === 0 ? (
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
-                <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <div className="p-5 rounded-2xl bg-[var(--kb-tile-bg)] border border-dashed border-[var(--kb-border-strong)] text-center space-y-3">
+                <FolderOpen className="w-8 h-8 text-[var(--kb-muted)] mx-auto" />
+                <p className="text-xs font-bold text-[var(--kb-text)]">
                   Chưa có Kanji cho {level}
                 </p>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all">
-                  {levelData.filePaths.kanji}
-                </p>
-                {onSwitchToN5 && (
-                  <button
-                    onClick={() => {
-                      onSwitchToN5();
-                      onClose();
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Về N5</span>
-                  </button>
-                )}
               </div>
             ) : (
               <>
-                <div className="p-3.5 bg-amber-50/75 dark:bg-amber-950/35 border border-amber-100 dark:border-amber-800/50 rounded-2xl space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-amber-900 dark:text-amber-200">
-                    <span>Tiến độ Kanji JLPT {level}</span>
-                    <span className="font-bold text-amber-700 dark:text-amber-300">{pctKanji}%</span>
+                <div className="p-3.5 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--kb-text)]">
+                    <span>Đã học Kanji {level}</span>
+                    <span className="font-bold text-[var(--kb-green)]">{pctKanji}%</span>
                   </div>
-                  <div className="w-full bg-amber-200/60 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden flex">
+                  <div className="w-full bg-[var(--kb-border)] h-2 rounded-full overflow-hidden flex">
                     <div
                       style={{ width: `${(kanjiStats.mastered / kanjiStats.total) * 100}%` }}
-                      className="bg-emerald-500 h-full transition-all duration-300"
+                      className="bg-[var(--kb-green)] h-full transition-all duration-300"
                     />
                     <div
                       style={{ width: `${(kanjiStats.review / kanjiStats.total) * 100}%` }}
-                      className="bg-amber-400 h-full transition-all duration-300"
+                      className="bg-[#bc5452] h-full transition-all duration-300"
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 pt-1">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--kb-muted)] pt-1">
                     <span>
-                      Đã thuộc: <b className="text-emerald-600 dark:text-emerald-400">{kanjiStats.mastered}</b>
+                      Vững: <b className="text-[var(--kb-green)]">{kanjiStats.mastered}</b>
                     </span>
                     <span>
-                      Cần ôn: <b className="text-amber-600 dark:text-amber-400">{kanjiStats.review}</b>
+                      Đến hạn/Ôn: <b className="text-[#bc5452]">{kanjiStats.review}</b>
                     </span>
                     <span>
-                      Tổng: <b className="text-slate-800 dark:text-slate-200">{kanjiStats.total}</b>
+                      Tổng: <b className="text-[var(--kb-text)]">{kanjiStats.total}</b>
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">
+                  <h3 className="text-xs font-bold text-[var(--kb-muted)] uppercase tracking-wider px-1">
                     {kanjiTopics.length} chủ đề Kanji {level}
                   </h3>
                   <div className="space-y-1.5 text-xs">
                     {kanjiTopics.map((t) => (
                       <div
                         key={t.id}
-                        className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 gap-2"
+                        className="flex items-center justify-between p-2 rounded-xl bg-[var(--kb-tile-bg)] border border-[var(--kb-border)] gap-2"
                       >
-                        <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                        <span className="font-semibold text-[var(--kb-text)] truncate">
                           {t.id} {t.name}
                         </span>
-                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">
+                        <span className="text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--kb-surface)] border border-[var(--kb-border)] text-[var(--kb-muted)] shrink-0">
                           {t.count} chữ
                         </span>
                       </div>
@@ -442,26 +427,27 @@ export default function GeneralDrawer({
 
           {activeTab === 'ai-lookup' && (
             <>
-              <div className="p-4 bg-indigo-50/75 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/60 rounded-2xl space-y-2">
-                <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-200 font-bold text-xs">
-                  <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <div className="p-4 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl space-y-2">
+                <div className="flex items-center gap-2 text-[var(--kb-green)] font-bold text-xs">
+                  <Sparkles className="w-4 h-4 text-[#bc5452]" />
                   <span>Cơ chế ưu tiên 2 tầng</span>
                 </div>
-                <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
-                  <b>Tầng 1:</b> Tự động tra cứu trong kho từ vựng &amp; Kanji giáo trình N5 có sẵn (miễn phí, 0ms).
+                <p className="text-xs text-[var(--kb-text)] leading-relaxed">
+                  <b>Tầng 1:</b> Tra cứu tức thì trong kho từ vựng &amp; Kanji giáo trình có sẵn (0ms, miễn phí).
                 </p>
-                <p className="text-xs text-indigo-800 dark:text-indigo-200/90 leading-relaxed">
-                  <b>Tầng 2:</b> Nếu từ hoặc câu nằm ngoài giáo trình, AI sẽ phân tích Furigana, dịch nghĩa và bóc tách Kanji chi tiết.
+                <p className="text-xs text-[var(--kb-text)] leading-relaxed">
+                  <b>Tầng 2:</b> Câu/từ ngoài giáo trình sẽ được AI gắn Furigana, dịch tự nhiên và bóc tách từ mới.
                 </p>
               </div>
 
               {onOpenAiSettings && (
                 <button
+                  type="button"
                   onClick={() => {
                     onClose();
                     onOpenAiSettings();
                   }}
-                  className="w-full flex items-center justify-center gap-2 p-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-colors shadow-xs"
+                  className="w-full jpd-btn-primary p-3 text-xs flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-4 h-4" />
                   <span>Cài đặt API Key (Gemini / DeepSeek)</span>
