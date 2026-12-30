@@ -46,6 +46,7 @@ import {
 } from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
 import EmptyLevelState from './EmptyLevelState';
+import HorizontalScrollStrip from './HorizontalScrollStrip';
 import VocabActivePractice from './VocabActivePractice';
 import {
   getCustomVocab,
@@ -1248,13 +1249,13 @@ export default function VocabPractice({
         </div>
 
         {/* Row 2: Mobile Quick-Select + Horizontal Scrollable Lesson Strip */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-start gap-2">
           {/* Mobile Compact Dropdown */}
           <select
             aria-label="Chọn nhanh bài học"
             value={selectedLesson}
             onChange={(e) => handleSelectLesson(e.target.value)}
-            className="sm:hidden px-3 py-1.5 rounded-xl border border-[var(--kb-border-strong)] bg-[var(--kb-surface)] text-xs font-bold text-[var(--kb-text)] shrink-0"
+            className="sm:hidden mt-0.5 px-3 py-1.5 rounded-xl border border-[var(--kb-border-strong)] bg-[var(--kb-surface)] text-xs font-bold text-[var(--kb-text)] shrink-0"
           >
             <option value="all">Tất cả ({lessonRangeLabel})</option>
             {customVocab.length > 0 && (
@@ -1267,10 +1268,15 @@ export default function VocabPractice({
             ))}
           </select>
 
-          {/* Horizontal Scrollable Pill Strip */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
+          {/* Horizontal Scrollable Pill Strip with visible pill scrollbar + drag/wheel scroll */}
+          <HorizontalScrollStrip
+            activeKey={`${level}-${selectedLesson}`}
+            ariaLabel="Danh sách bài học"
+            className="flex items-center gap-1.5 pt-0.5 pb-2.5 flex-1 min-w-0"
+          >
             <button
               type="button"
+              data-active={selectedLesson === 'all' ? 'true' : undefined}
               onClick={() => handleSelectLesson('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                 selectedLesson === 'all'
@@ -1284,6 +1290,7 @@ export default function VocabPractice({
             {customVocab.length > 0 && (
               <button
                 type="button"
+                data-active={selectedLesson === 'custom' ? 'true' : undefined}
                 onClick={() => handleSelectLesson('custom')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all inline-flex items-center gap-1.5 shrink-0 ${
                   selectedLesson === 'custom'
@@ -1300,6 +1307,7 @@ export default function VocabPractice({
               <button
                 key={num}
                 type="button"
+                data-active={selectedLesson === String(num) ? 'true' : undefined}
                 onClick={() => handleSelectLesson(String(num))}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
                   selectedLesson === String(num)
@@ -1310,7 +1318,7 @@ export default function VocabPractice({
                 Bài {num}
               </button>
             ))}
-          </div>
+          </HorizontalScrollStrip>
         </div>
 
         {/* Row 3: Search + Focused Filters */}
