@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react';
-import { LEVELS, getLevelSummary } from '../data/levelRegistry';
+import { LEVELS, getLevelSummary, prefetchLevelVocabulary } from '../data/levelRegistry';
 
 const LEVEL_ACTIVE_STYLES = {
   N5: 'bg-indigo-600 text-white border-indigo-600 shadow-xs',
@@ -128,6 +128,8 @@ export default function Header({
                   <button
                     key={lv}
                     onClick={() => setLevel && setLevel(lv)}
+                    onMouseEnter={() => prefetchLevelVocabulary(lv)}
+                    onFocus={() => prefetchLevelVocabulary(lv)}
                     className={`flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition-all border whitespace-nowrap ${
                       isActive
                         ? LEVEL_ACTIVE_STYLES[lv]
@@ -135,7 +137,7 @@ export default function Header({
                     }`}
                     title={
                       sum.hasAnyData
-                        ? `JLPT ${lv} — ${sum.vocabCount} từ, ${sum.kanjiCount} Kanji${sum.kanjiExCount > 0 ? `, ${sum.kanjiExCount} câu trắc nghiệm Kanji` : ''}`
+                        ? `JLPT ${lv} — ${sum.vocabCount} từ, ${sum.kanjiCount} Kanji`
                         : `JLPT ${lv} — Chưa có dữ liệu (Sắp có)`
                     }
                   >

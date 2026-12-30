@@ -18,8 +18,8 @@ export default function WritingModal({
 }) {
   const [selectedK, setSelectedK] = useState(initialKanji || '日');
   const [showGuide, setShowGuide] = useState(true);
-  const [activeStroke, setActiveStroke] = useState(0); // 0 = show all (or playing step 1..N)
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [activeStroke, setActiveStroke] = useState(() => (autoPlay ? 1 : 0));
+  const [isPlaying, setIsPlaying] = useState(autoPlay);
 
   const canvasRef = useRef(null);
   const strokesHistoryRef = useRef([]); // array of arrays of {x, y}
@@ -29,12 +29,6 @@ export default function WritingModal({
   const kanjiObj = dataset?.byKanji?.[selectedK] || dataset?.chars?.[0];
   const paths = dataset?.strokes?.[kanjiObj?.k] || [];
   const totalStrokes = paths.length;
-
-  useEffect(() => {
-    if (isOpen && initialKanji) {
-      setSelectedK(initialKanji);
-    }
-  }, [isOpen, initialKanji]);
 
   const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -79,7 +73,10 @@ export default function WritingModal({
   }, []);
 
   const startPlayback = useCallback(() => {
-    stopPlayback();
+    if (playTimerRef.current) {
+      clearInterval(playTimerRef.current);
+      playTimerRef.current = null;
+    }
     if (!totalStrokes) return;
     setIsPlaying(true);
     setActiveStroke(1);
@@ -94,23 +91,36 @@ export default function WritingModal({
         setActiveStroke(step);
       }
     }, 680);
-  }, [stopPlayback, totalStrokes]);
+  }, [totalStrokes]);
 
-  // Reset board when changing kanji or opening
+  // Manage interval timer for initial autoPlay and cleanup on unmount
   useEffect(() => {
-    if (!isOpen) {
-      stopPlayback();
-      return;
-    }
+    if (!autoPlay || !totalStrokes) return undefined;
+    let step = 1;
+    playTimerRef.current = setInterval(() => {
+      step += 1;
+      if (step > totalStrokes) {
+        clearInterval(playTimerRef.current);
+        playTimerRef.current = null;
+        setIsPlaying(false);
+      } else {
+        setActiveStroke(step);
+      }
+    }, 680);
+    return () => {
+      if (playTimerRef.current) {
+        clearInterval(playTimerRef.current);
+        playTimerRef.current = null;
+      }
+    };
+  }, [autoPlay, totalStrokes]);
+
+  const handleSelectKanji = (nextK) => {
+    stopPlayback();
+    setSelectedK(nextK);
+    setActiveStroke(0);
     clearCanvas();
-    if (autoPlay) {
-      startPlayback();
-    } else {
-      stopPlayback();
-      setActiveStroke(0);
-    }
-    return () => stopPlayback();
-  }, [isOpen, selectedK, autoPlay, clearCanvas, startPlayback, stopPlayback]);
+  };
 
   const getPoint = (e) => {
     const canvas = canvasRef.current;
@@ -180,7 +190,7 @@ export default function WritingModal({
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <select
             value={kanjiObj.k}
-            onChange={(e) => setSelectedK(e.target.value)}
+            onChange={(e) => handleSelectKanji(e.target.value)}
             className="px-3 py-1.5 rounded-xl border border-[var(--kb-border-strong)] bg-[var(--kb-surface)] text-sm font-medium text-[var(--kb-text)] max-w-[220px]"
           >
             {dataset.chars.map((c) => (

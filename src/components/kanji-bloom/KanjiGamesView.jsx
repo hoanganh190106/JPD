@@ -123,6 +123,16 @@ export default function KanjiGamesView({
 
   const levelChars = useMemo(() => dataset.byLevel[activeLevel] || dataset.byLevel[5], [dataset, activeLevel]);
 
+  const weakKanjiSet = useMemo(() => {
+    const set = new Set();
+    Object.values(state.srs || {}).forEach((r) => {
+      if (r && r.k && ((r.wrongCount || 0) > 0 || (r.assistedCount || 0) > 0)) {
+        set.add(r.k);
+      }
+    });
+    return set;
+  }, [state.srs]);
+
   const scopedPool = useMemo(() => {
     if (scope === 'learned') {
       const f = levelChars.filter((c) => state.learned[c.k]);
@@ -133,16 +143,14 @@ export default function KanjiGamesView({
       return f.length >= 5 ? f : levelChars;
     }
     if (scope === 'weak') {
-      const f = levelChars.filter((c) =>
-        Object.values(state.srs || {}).some((r) => r.k === c.k && ((r.wrongCount || 0) > 0 || (r.assistedCount || 0) > 0))
-      );
+      const f = levelChars.filter((c) => weakKanjiSet.has(c.k));
       return f.length >= 5 ? f : levelChars;
     }
     if (scope === 'custom' && customSet.length >= 4) {
       return customSet.map((k) => dataset.byKanji[k]).filter(Boolean);
     }
     return levelChars;
-  }, [scope, levelChars, state.learned, state.savedKanji, state.srs, customSet, dataset.byKanji]);
+  }, [scope, levelChars, state.learned, state.savedKanji, weakKanjiSet, customSet, dataset.byKanji]);
 
   // Launch quick game from Home shortcuts
   useEffect(() => {

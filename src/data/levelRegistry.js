@@ -1,13 +1,3 @@
-import n5Vocabulary from './vocabulary_b1_11.json';
-import n5Kanji from './kanji_n5.json';
-import n5KanjiExercises from './kanji_n5_exercises.json';
-
-import n4Vocabulary from './n4/vocabulary.json';
-import n4Kanji from './n4/kanji.json';
-
-import n3Vocabulary from './n3/vocabulary.json';
-import n3Kanji from './n3/kanji.json';
-
 export const LEVELS = ['N5', 'N4', 'N3'];
 export const DEFAULT_LEVEL = 'N5';
 export const LEVEL_STORAGE_KEY = 'jpd_selected_level_v1';
@@ -16,11 +6,14 @@ export const LEVEL_REGISTRY = {
   N5: {
     id: 'N5',
     label: 'JLPT N5',
-    description: 'Sơ cấp — Dekiru Nihongo & Tổng hợp Kanji N5 (103 chữ + Đề 130 câu)',
+    description: 'Sơ cấp — Dekiru Nihongo & Tổng hợp Kanji N5 (103 chữ)',
     sourceLabel: 'Sách できる日本語 初級',
-    vocabulary: n5Vocabulary,
-    kanji: n5Kanji,
-    kanjiExercises: n5KanjiExercises,
+    meta: {
+      vocabCount: 971,
+      kanjiCount: 103,
+      vocabBadge: 'B1–15',
+      kanjiBadge: '103',
+    },
     storageKeys: {
       vocabStatus: 'jpd133_vocab_status_v2',
       vocabDirection: 'jpd133_vocab_direction_v1',
@@ -40,9 +33,12 @@ export const LEVEL_REGISTRY = {
     label: 'JLPT N4',
     description: 'Sơ – Trung cấp — Dekiru Nihongo N4 (B1–15) & 181 Kanji',
     sourceLabel: 'Dữ liệu JLPT N4',
-    vocabulary: n4Vocabulary,
-    kanji: n4Kanji,
-    kanjiExercises: null,
+    meta: {
+      vocabCount: 927,
+      kanjiCount: 181,
+      vocabBadge: 'B1–15',
+      kanjiBadge: '181',
+    },
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n4',
       vocabDirection: 'jpd_vocab_direction_n4',
@@ -62,9 +58,12 @@ export const LEVEL_REGISTRY = {
     label: 'JLPT N3',
     description: 'Trung cấp — Dekiru Nihongo N3 (B1–20) & 370 Kanji',
     sourceLabel: 'Dữ liệu JLPT N3',
-    vocabulary: n3Vocabulary,
-    kanji: n3Kanji,
-    kanjiExercises: null,
+    meta: {
+      vocabCount: 2188,
+      kanjiCount: 370,
+      vocabBadge: 'B1–20',
+      kanjiBadge: '370',
+    },
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n3',
       vocabDirection: 'jpd_vocab_direction_n3',
@@ -81,8 +80,79 @@ export const LEVEL_REGISTRY = {
   },
 };
 
+const vocabLoaders = {
+  N5: () => import('./vocabulary_b1_11.json').then((m) => m.default || []),
+  N4: () => import('./n4/vocabulary.json').then((m) => m.default || []),
+  N3: () => import('./n3/vocabulary.json').then((m) => m.default || []),
+};
+
+const kanjiLoaders = {
+  N5: () => import('./kanji_n5.json').then((m) => m.default || []),
+  N4: () => import('./n4/kanji.json').then((m) => m.default || []),
+  N3: () => import('./n3/kanji.json').then((m) => m.default || []),
+};
+
+const vocabCache = new Map();
+const vocabPromiseCache = new Map();
+const kanjiCache = new Map();
+const kanjiPromiseCache = new Map();
+
+function normalizeLevel(level) {
+  return LEVELS.includes(level) ? level : DEFAULT_LEVEL;
+}
+
 export function getLevelData(level) {
-  return LEVEL_REGISTRY[level] || LEVEL_REGISTRY[DEFAULT_LEVEL];
+  return LEVEL_REGISTRY[normalizeLevel(level)];
+}
+
+export function getCachedLevelVocabulary(level) {
+  return vocabCache.get(normalizeLevel(level)) || null;
+}
+
+export function loadLevelVocabulary(level) {
+  const id = normalizeLevel(level);
+  if (vocabCache.has(id)) return Promise.resolve(vocabCache.get(id));
+  if (!vocabPromiseCache.has(id)) {
+    const promise = vocabLoaders[id]()
+      .then((data) => {
+        const list = Array.isArray(data) ? data : [];
+        vocabCache.set(id, list);
+        return list;
+      })
+      .catch((err) => {
+        vocabPromiseCache.delete(id);
+        throw err;
+      });
+    vocabPromiseCache.set(id, promise);
+  }
+  return vocabPromiseCache.get(id);
+}
+
+export function prefetchLevelVocabulary(level) {
+  loadLevelVocabulary(level).catch(() => {});
+}
+
+export function getCachedLevelKanji(level) {
+  return kanjiCache.get(normalizeLevel(level)) || null;
+}
+
+export function loadLevelKanji(level) {
+  const id = normalizeLevel(level);
+  if (kanjiCache.has(id)) return Promise.resolve(kanjiCache.get(id));
+  if (!kanjiPromiseCache.has(id)) {
+    const promise = kanjiLoaders[id]()
+      .then((data) => {
+        const list = Array.isArray(data) ? data : [];
+        kanjiCache.set(id, list);
+        return list;
+      })
+      .catch((err) => {
+        kanjiPromiseCache.delete(id);
+        throw err;
+      });
+    kanjiPromiseCache.set(id, promise);
+  }
+  return kanjiPromiseCache.get(id);
 }
 
 export function getLessonNumbers(...arrays) {
@@ -107,22 +177,16 @@ export function getLessonRangeLabel(lessons = []) {
 
 export function getLevelSummary(level) {
   const data = getLevelData(level);
-  const vocabCount = data.vocabulary.length;
-  const kanjiCount = data.kanji.length;
-  const kanjiExCount = data.kanjiExercises?.questions?.length || 0;
-  const totalItems = vocabCount + kanjiCount + kanjiExCount;
-
-  const vocabLessons = getLessonNumbers(data.vocabulary);
+  const { vocabCount, kanjiCount, vocabBadge, kanjiBadge } = data.meta;
+  const totalItems = vocabCount + kanjiCount;
 
   return {
     id: data.id,
     vocabCount,
     kanjiCount,
-    kanjiExCount,
     totalItems,
     hasAnyData: totalItems > 0,
-    vocabLessons,
-    vocabBadge: getLessonRangeLabel(vocabLessons),
-    kanjiBadge: kanjiCount > 0 ? `${kanjiCount}` : 'Trống',
+    vocabBadge,
+    kanjiBadge,
   };
 }

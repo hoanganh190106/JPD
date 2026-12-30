@@ -1,10 +1,7 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useRef, useCallback, useMemo } from 'react';
 import { cleanForTTS } from '../utils/japanese';
 
 export function useSpeech(defaultRate = 1.0) {
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [currentText, setCurrentText] = useState('');
-  const [voicesLoaded, setVoicesLoaded] = useState(false);
   const synthRef = useRef(null);
   const selectedVoiceRef = useRef(null);
   const defaultRateRef = useRef(defaultRate);
@@ -26,7 +23,6 @@ export function useSpeech(defaultRate = 1.0) {
             (v) => v.lang === 'ja-JP' || v.lang === 'ja_JP' || v.lang.startsWith('ja')
           );
           selectedVoiceRef.current = jaVoice || null;
-          setVoicesLoaded(true);
         }
       };
 
@@ -46,8 +42,6 @@ export function useSpeech(defaultRate = 1.0) {
   const stop = useCallback(() => {
     if (synthRef.current) {
       synthRef.current.cancel();
-      setIsSpeaking(false);
-      setCurrentText('');
     }
   }, []);
 
@@ -70,36 +64,16 @@ export function useSpeech(defaultRate = 1.0) {
       utterance.voice = selectedVoiceRef.current;
     }
 
-    utterance.onstart = () => {
-      setIsSpeaking(true);
-      setCurrentText(rawText);
-    };
-
-    utterance.onend = () => {
-      setIsSpeaking(false);
-      setCurrentText('');
-    };
-
     utterance.onerror = (e) => {
       // Bỏ qua lỗi canceled khi người dùng chuyển nhanh
       if (e.error !== 'canceled') {
         console.warn('SpeechSynthesis error:', e);
       }
-      setIsSpeaking(false);
-      setCurrentText('');
     };
 
     synthRef.current.speak(utterance);
   }, []);
 
-  return useMemo(
-    () => ({
-      speak,
-      stop,
-      isSpeaking,
-      currentText,
-      voicesLoaded,
-    }),
-    [speak, stop, isSpeaking, currentText, voicesLoaded]
-  );
+  // Đối tượng ổn định tuyệt đối để tránh re-render toàn cây App mỗi lần phát âm
+  return useMemo(() => ({ speak, stop }), [speak, stop]);
 }

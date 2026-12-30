@@ -1,6 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { X, Layers, Bot, Sparkles, KeyRound, Languages, FolderOpen, ArrowLeft, LogOut, ShieldCheck, User } from 'lucide-react';
-import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
+import {
+  getLevelData,
+  getLessonNumbers,
+  getLessonRangeLabel,
+  getCachedLevelVocabulary,
+  loadLevelVocabulary,
+  getCachedLevelKanji,
+  loadLevelKanji,
+} from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
 import { getDeletedVocabIds } from '../utils/aiClient';
 
@@ -16,11 +24,42 @@ export default function GeneralDrawer({
 }) {
   const levelData = useMemo(() => getLevelData(level), [level]);
   const username = currentUser?.username;
+  const [loadedVocab, setLoadedVocab] = useState(() => getCachedLevelVocabulary(level));
+  const [loadedKanji, setLoadedKanji] = useState(() => getCachedLevelKanji(level));
+  const vocabList = useMemo(() => loadedVocab || [], [loadedVocab]);
+  const kanjiList = useMemo(() => loadedKanji || [], [loadedKanji]);
+  const isTabDataLoading =
+    (activeTab === 'vocabulary' && loadedVocab === null) ||
+    (activeTab === 'kanji' && loadedKanji === null);
+
+  useEffect(() => {
+    let alive = true;
+    if (activeTab === 'vocabulary' && loadedVocab === null) {
+      loadLevelVocabulary(level)
+        .then((data) => {
+          if (alive) setLoadedVocab(data);
+        })
+        .catch(() => {
+          if (alive) setLoadedVocab([]);
+        });
+    } else if (activeTab === 'kanji' && loadedKanji === null) {
+      loadLevelKanji(level)
+        .then((data) => {
+          if (alive) setLoadedKanji(data);
+        })
+        .catch(() => {
+          if (alive) setLoadedKanji([]);
+        });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [activeTab, level, loadedVocab, loadedKanji]);
 
   const activeVocab = useMemo(() => {
     const deletedIds = getDeletedVocabIds(level);
-    return levelData.vocabulary.filter((v) => !deletedIds.has(v.id));
-  }, [level, levelData.vocabulary]);
+    return vocabList.filter((v) => !deletedIds.has(v.id));
+  }, [level, vocabList]);
 
   const vocabStats = useMemo(() => {
     try {
@@ -68,19 +107,24 @@ export default function GeneralDrawer({
       const legacyRaw = localStorage.getItem(getUserStorageKey(levelData.storageKeys.kanjiStatus, username));
       const legacyMap = legacyRaw ? JSON.parse(legacyRaw) : {};
 
+      // Chỉ mục O(S) 1 lần thay vì quét O(K * S) bên trong vòng lặp Kanji
+      const dueOrWeakSet = new Set();
+      Object.values(srsMap).forEach((rec) => {
+        if (
+          rec &&
+          rec.k &&
+          (rec.dueAt <= openedAt || (rec.wrongCount || 0) > 0 || (rec.assistedCount || 0) > 0)
+        ) {
+          dueOrWeakSet.add(rec.k);
+        }
+      });
+
       let mastered = 0;
       let review = 0;
 
-      levelData.kanji.forEach((item) => {
+      kanjiList.forEach((item) => {
         const ch = item.kanji || item.k;
-        const hasDueOrWeakSrs =
-          ch &&
-          Object.values(srsMap).some(
-            (rec) =>
-              rec &&
-              rec.k === ch &&
-              (rec.dueAt <= openedAt || (rec.wrongCount || 0) > 0 || (rec.assistedCount || 0) > 0)
-          );
+        const hasDueOrWeakSrs = ch ? dueOrWeakSet.has(ch) : false;
 
         if ((ch && learnedMap[ch]) || legacyMap[item.id] === 'mastered') {
           if (hasDueOrWeakSrs) review++;
@@ -91,23 +135,23 @@ export default function GeneralDrawer({
       });
 
       return {
-        total: levelData.kanji.length,
+        total: kanjiList.length,
         mastered,
         review,
       };
     } catch {
-      return { total: levelData.kanji.length, mastered: 0, review: 0 };
+      return { total: kanjiList.length, mastered: 0, review: 0 };
     }
-  }, [levelData.kanji, levelData.storageKeys.kanjiStatus, username, openedAt]);
+  }, [kanjiList, levelData.storageKeys.kanjiStatus, username, openedAt]);
 
   const kanjiTopics = useMemo(() => {
     const map = {};
-    levelData.kanji.forEach((k) => {
+    kanjiList.forEach((k) => {
       if (!map[k.topic_id]) map[k.topic_id] = { id: k.topic_id, name: k.topic, count: 0 };
       map[k.topic_id].count++;
     });
     return Object.values(map).sort((a, b) => a.id.localeCompare(b.id));
-  }, [levelData.kanji]);
+  }, [kanjiList]);
 
   if (!isOpen) return null;
 
@@ -201,7 +245,14 @@ export default function GeneralDrawer({
             </div>
           )}
 
-          {activeTab === 'vocabulary' &&
+          {isTabDataLoading && (
+            <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
+              <div className="w-6 h-6 border-2 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <span>Đang tải thống kê {level}...</span>
+            </div>
+          )}
+
+          {!isTabDataLoading && activeTab === 'vocabulary' &&
             (vocabStats.total === 0 ? (
               <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
                 <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
@@ -313,7 +364,7 @@ export default function GeneralDrawer({
               </>
             ))}
 
-          {activeTab === 'kanji' &&
+          {!isTabDataLoading && activeTab === 'kanji' &&
             (kanjiStats.total === 0 ? (
               <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
                 <FolderOpen className="w-8 h-8 text-slate-400 mx-auto" />
@@ -365,17 +416,6 @@ export default function GeneralDrawer({
                     </span>
                   </div>
                 </div>
-
-                {levelData.kanjiExercises?.questions?.length > 0 && (
-                  <div className="p-3 rounded-2xl bg-indigo-50/75 dark:bg-indigo-950/35 border border-indigo-100 dark:border-indigo-800/50 text-xs text-indigo-900 dark:text-indigo-200">
-                    <p className="font-bold">
-                      Bộ đề trắc nghiệm Kanji {level}: {levelData.kanjiExercises.questions.length} câu
-                    </p>
-                    <p className="text-[11px] text-indigo-700 dark:text-indigo-300 mt-0.5">
-                      4 phần (Đọc Hiragana, Chọn Kanji, Âm On &amp; Kun, Đọc hiểu) kèm bảng đáp án.
-                    </p>
-                  </div>
-                )}
 
                 <div className="space-y-1.5">
                   <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-1">

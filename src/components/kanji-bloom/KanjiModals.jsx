@@ -50,18 +50,6 @@ export function SrsQuizModal({
   const [results, setResults] = useState([]);
   const [isRetry, setIsRetry] = useState(false);
 
-  React.useEffect(() => {
-    if (isOpen) {
-      setQueue(questions);
-      setIdx(0);
-      setSelected(null);
-      setUsedHint(false);
-      setRevealed(false);
-      setResults([]);
-      setIsRetry(false);
-    }
-  }, [isOpen, questions]);
-
   if (!isOpen || !queue.length) return null;
 
   const isDone = idx >= queue.length;
@@ -296,13 +284,6 @@ export function FlashcardModal({ isOpen, cards = [], onTestSingleItem, onClose }
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
-  React.useEffect(() => {
-    if (isOpen) {
-      setIdx(0);
-      setFlipped(false);
-    }
-  }, [isOpen, cards]);
-
   if (!isOpen || !cards.length) return null;
   const card = cards[idx] || cards[0];
 
@@ -393,6 +374,7 @@ export function FlashcardModal({ isOpen, cards = [], onTestSingleItem, onClose }
 
 /** 3. 11-item Per-Kanji SRS Schedule Inspector Modal ("Lịch ôn chữ K") */
 export function KanjiScheduleModal({ isOpen, kanjiObj, state, onTestItems, onClose }) {
+  const [openedAt] = useState(() => Date.now());
   if (!isOpen || !kanjiObj) return null;
   const items = getAllSrsItemsForKanji(kanjiObj.k);
   const tierId = getKanjiMasteryTier(kanjiObj.k, state);
@@ -431,7 +413,7 @@ export function KanjiScheduleModal({ isOpen, kanjiObj, state, onTestItems, onClo
           {items.map((it) => {
             const rec = state.srs[it.key];
             const wObj = it.wordIdx !== null ? kanjiObj.words?.[it.wordIdx] : null;
-            const isDue = rec && rec.dueAt <= Date.now();
+            const isDue = rec && rec.dueAt <= openedAt;
             return (
               <div
                 key={it.key}
@@ -587,9 +569,6 @@ export function QuickPreviewModal({
 /** 5. Personal Note Modal ("Ghi chú cho K") */
 export function NoteModal({ isOpen, kanjiObj, initialNote, onSave, onClose }) {
   const [text, setText] = useState(initialNote || '');
-  React.useEffect(() => {
-    if (isOpen) setText(initialNote || '');
-  }, [isOpen, initialNote]);
 
   if (!isOpen || !kanjiObj) return null;
 
@@ -744,16 +723,6 @@ export function SettingsBackupModal({
   const [trans, setTrans] = useState(state.settings.showTranslation);
   const [importMsg, setImportMsg] = useState(null);
   const fileRef = useRef(null);
-
-  React.useEffect(() => {
-    if (isOpen) {
-      setLv(state.settings.level);
-      setGoal(state.settings.dailyGoal);
-      setFuri(state.settings.showFurigana);
-      setTrans(state.settings.showTranslation);
-      setImportMsg(null);
-    }
-  }, [isOpen, state.settings]);
 
   if (!isOpen) return null;
 
@@ -1003,9 +972,11 @@ export function SettingsBackupModal({
 /** 8. Full Progress & Sakura Garden View ("Tiến độ của bạn") */
 export function ProgressView({ state, dataset, onBack }) {
   const metrics = computeMetrics(state, dataset);
-  const now = new Date();
-  const [calMonth, setCalMonth] = useState({ year: now.getFullYear(), month: now.getMonth() });
-  const [selectedDay, setSelectedDay] = useState(getDateKey());
+  const [calMonth, setCalMonth] = useState(() => {
+    const now = new Date();
+    return { year: now.getFullYear(), month: now.getMonth() };
+  });
+  const [selectedDay, setSelectedDay] = useState(() => getDateKey());
 
   const firstDay = new Date(calMonth.year, calMonth.month, 1);
   const daysInMonth = new Date(calMonth.year, calMonth.month + 1, 0).getDate();

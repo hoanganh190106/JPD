@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue } from 'react';
 import {
   RotateCw,
   Volume2,
@@ -25,7 +25,13 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { getLevelData, getLessonNumbers, getLessonRangeLabel } from '../data/levelRegistry';
+import {
+  getLevelData,
+  getLessonNumbers,
+  getLessonRangeLabel,
+  getCachedLevelVocabulary,
+  loadLevelVocabulary,
+} from '../data/levelRegistry';
 import { getUserStorageKey } from '../utils/auth';
 import EmptyLevelState from './EmptyLevelState';
 import {
@@ -181,7 +187,26 @@ export default function VocabPractice({
   setSpeed,
 }) {
   const levelData = useMemo(() => getLevelData(level), [level]);
-  const vocabData = levelData.vocabulary;
+  const [loadedVocab, setLoadedVocab] = useState(() => getCachedLevelVocabulary(level));
+  const [loadError, setLoadError] = useState('');
+  const vocabData = useMemo(() => loadedVocab || [], [loadedVocab]);
+  const isVocabLoading = loadedVocab === null && !loadError;
+
+  useEffect(() => {
+    if (loadedVocab !== null) return;
+    let alive = true;
+    loadLevelVocabulary(level)
+      .then((data) => {
+        if (alive) setLoadedVocab(data);
+      })
+      .catch((err) => {
+        if (alive) setLoadError(err?.message || 'Không thể tải dữ liệu từ vựng.');
+      });
+    return () => {
+      alive = false;
+    };
+  }, [level, loadedVocab]);
+
   const vocabStatusKey = getUserStorageKey(levelData.storageKeys.vocabStatus, username);
   const vocabDirectionKey = getUserStorageKey(levelData.storageKeys.vocabDirection, username);
   const vocabSessionKey = getUserStorageKey(levelData.storageKeys.vocabSession, username);
@@ -192,6 +217,7 @@ export default function VocabPractice({
 
   const [selectedLesson, setSelectedLesson] = useState(initialSession.selectedLesson);
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [filterReviewOnly, setFilterReviewOnly] = useState(initialSession.filterReviewOnly);
   const [filterKanjiOnly, setFilterKanjiOnly] = useState(initialSession.filterKanjiOnly);
   const [customVocab, setCustomVocab] = useState(() => (level === 'N5' ? getCustomVocab() : []));
@@ -454,8 +480,8 @@ export default function VocabPractice({
       list = list.filter((item) => hasKanjiChar(item.word_jp));
     }
 
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
+    if (deferredSearchQuery.trim()) {
+      const q = deferredSearchQuery.toLowerCase().trim();
       list = list.filter(
         (item) =>
           (item.word_jp && item.word_jp.toLowerCase().includes(q)) ||
@@ -467,7 +493,7 @@ export default function VocabPractice({
     }
 
     return list;
-  }, [activeBaseVocab, selectedLesson, filterKanjiOnly, searchQuery, customVocab]);
+  }, [activeBaseVocab, selectedLesson, filterKanjiOnly, deferredSearchQuery, customVocab]);
 
   const buildReviewSnapshotForScope = useCallback(
     (targetLesson, targetKanjiOnly, statusMap = vocabStatus) => {
@@ -739,6 +765,15 @@ export default function VocabPractice({
     (wordId, newStatus) => {
       if (!wordId) return;
 
+      // Bảo đảm chế độ "Từ cần ôn" luôn có snapshot cố định trước khi đổi trạng thái thẻ
+      if (filterReviewOnly && !reviewSession && !Array.isArray(activeReviewSnapshotIds)) {
+        const currentIds = filteredVocab.map((item) => item.id);
+        setReviewFilterSnapshots((prev) => ({
+          ...prev,
+          [activeReviewSnapshotKey]: currentIds,
+        }));
+      }
+
       const updatedStatus = {
         ...vocabStatus,
         [wordId]: newStatus,
@@ -763,6 +798,9 @@ export default function VocabPractice({
     [
       vocabStatus,
       filterReviewOnly,
+      reviewSession,
+      activeReviewSnapshotIds,
+      activeReviewSnapshotKey,
       filteredVocab,
       safeIndex,
       triggerCardTransition,
@@ -859,42 +897,46 @@ export default function VocabPractice({
     handleRestartFlashcardDeck(false);
   };
 
+  const keydownRef = useRef(null);
   useEffect(() => {
-    if (isFlashcardCompleted || editingWord) return;
+    keydownRef.current = {
+      isDisabled: isFlashcardCompleted || Boolean(editingWord),
+      handleNextCard,
+      handlePrevCard,
+      handleToggleFurigana,
+      currentWord,
+      speed,
+      speech,
+    };
+  });
 
+  useEffect(() => {
     const handleKeyDown = (e) => {
+      const ctx = keydownRef.current;
+      if (!ctx || ctx.isDisabled) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        handleNextCard();
+        ctx.handleNextCard();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        handlePrevCard();
+        ctx.handlePrevCard();
       } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
         e.preventDefault();
         setIsFlipped((prev) => !prev);
-      } else if (e.key.toLowerCase() === 's' && currentWord) {
+      } else if (e.key.toLowerCase() === 's' && ctx.currentWord) {
         e.preventDefault();
-        speech.speak(currentWord.reading || currentWord.word_jp, speed);
+        ctx.speech.speak(ctx.currentWord.reading || ctx.currentWord.word_jp, ctx.speed);
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault();
-        handleToggleFurigana();
+        ctx.handleToggleFurigana();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    isFlashcardCompleted,
-    editingWord,
-    handleNextCard,
-    handlePrevCard,
-    handleToggleFurigana,
-    currentWord,
-    speed,
-    speech,
-  ]);
+  }, []);
 
   // Chuyển sang bài học / bộ lọc khác mà vẫn giữ nguyên tiến độ thẻ của từng bài đã lưu
   const switchDeckView = () => {
@@ -925,6 +967,32 @@ export default function VocabPractice({
   const lessonNumber = Number(selectedLesson);
   const currentLessonPos = lessons.indexOf(lessonNumber);
   const hasNextLesson = !Number.isNaN(lessonNumber) && currentLessonPos !== -1 && currentLessonPos < lessons.length - 1;
+
+  if (isVocabLoading) {
+    return (
+      <div className="max-w-4xl mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-3xl border border-slate-200/80 dark:border-slate-800 p-12 text-center text-slate-500 dark:text-slate-400 text-sm shadow-sm animate-fadeIn">
+        <div className="w-8 h-8 border-2 border-violet-600 dark:border-violet-400 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+        <p className="font-medium">Đang tải từ vựng {level}...</p>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-rose-200 dark:border-rose-800 p-10 text-center space-y-2">
+        <p className="text-sm font-bold text-rose-600 dark:text-rose-400">{loadError}</p>
+        <button
+          onClick={() => {
+            setLoadError('');
+            setLoadedVocab(null);
+          }}
+          className="px-4 py-2 bg-violet-600 text-white rounded-xl text-xs font-bold hover:bg-violet-700"
+        >
+          Thử tải lại
+        </button>
+      </div>
+    );
+  }
 
   if (vocabData.length === 0 && customVocab.length === 0) {
     return (

@@ -1,92 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, CheckCircle2, AlertCircle, Lightbulb, Eye, ArrowRight, RotateCcw } from 'lucide-react';
-import {
-  normalizeVN,
-  normalizeReadingInput,
-  hiraganaToRomaji,
-  makeSrsKey,
-} from './kanjiBloomStore';
-
-/**
- * Build typing questions for "Gõ để nhớ":
- * - Single kanji mode: 1 Hán Việt + 4 focus word readings = 5 questions
- * - Group mode: 10 Hán Việt + 10 word readings = 20 questions
- */
-export function buildRecallItems(kanjiList, state) {
-  if (!kanjiList || !kanjiList.length) return [];
-  if (kanjiList.length === 1) {
-    const c = kanjiList[0];
-    const qs = [
-      {
-        id: `${c.k}:hv`,
-        kind: 'hv',
-        kanjiObj: c,
-        srsItem: { key: makeSrsKey(c.k, 'hv'), k: c.k, skill: 'hv', wordIdx: null },
-        prompt: 'Gõ âm Hán Việt của chữ Kanji này:',
-        answer: c.hv,
-        altAnswers: (c.rawHan || []).filter(Boolean),
-        hint: `Nghĩa: ${c.vi} · Bắt đầu bằng "${c.hv.slice(0, 1)}..."`,
-      },
-    ];
-    (c.words || []).forEach((w, wi) => {
-      qs.push({
-        id: `${c.k}:reading:${wi}`,
-        kind: 'reading',
-        kanjiObj: c,
-        wordObj: w,
-        srsItem: { key: makeSrsKey(c.k, 'reading', wi), k: c.k, skill: 'reading', wordIdx: wi },
-        prompt: 'Gõ cách đọc (Hiragana hoặc Romaji) của từ sau:',
-        answer: w.kana,
-        romaji: hiraganaToRomaji(w.kana),
-        hint: `Nghĩa: ${w.vi} · Bắt đầu bằng "${w.kana.slice(0, 1)}" (${hiraganaToRomaji(w.kana).slice(0, 2)}...)`,
-      });
-    });
-    return qs;
-  }
-
-  // Group mode: all Hán Việt + 1 most-due word reading per kanji (up to 20 total)
-  const qs = [];
-  kanjiList.forEach((c) => {
-    qs.push({
-      id: `${c.k}:hv`,
-      kind: 'hv',
-      kanjiObj: c,
-      srsItem: { key: makeSrsKey(c.k, 'hv'), k: c.k, skill: 'hv', wordIdx: null },
-      prompt: 'Gõ âm Hán Việt của chữ Kanji này:',
-      answer: c.hv,
-      altAnswers: (c.rawHan || []).filter(Boolean),
-      hint: `Nghĩa: ${c.vi} · Bắt đầu bằng "${c.hv.slice(0, 1)}..."`,
-    });
-  });
-  kanjiList.forEach((c) => {
-    const words = c.words || [];
-    if (!words.length) return;
-    // Pick most-due word
-    let bestWi = 0;
-    let earliestDue = Infinity;
-    words.forEach((_, wi) => {
-      const rec = state?.srs?.[makeSrsKey(c.k, 'reading', wi)];
-      const due = rec?.dueAt ?? 0;
-      if (due < earliestDue) {
-        earliestDue = due;
-        bestWi = wi;
-      }
-    });
-    const w = words[bestWi];
-    qs.push({
-      id: `${c.k}:reading:${bestWi}`,
-      kind: 'reading',
-      kanjiObj: c,
-      wordObj: w,
-      srsItem: { key: makeSrsKey(c.k, 'reading', bestWi), k: c.k, skill: 'reading', wordIdx: bestWi },
-      prompt: 'Gõ cách đọc (Hiragana hoặc Romaji) của từ sau:',
-      answer: w.kana,
-      romaji: hiraganaToRomaji(w.kana),
-      hint: `Nghĩa: ${w.vi} · Bắt đầu bằng "${w.kana.slice(0, 1)}" (${hiraganaToRomaji(w.kana).slice(0, 2)}...)`,
-    });
-  });
-  return qs;
-}
+import { normalizeVN, normalizeReadingInput } from './kanjiBloomStore';
 
 export default function RecallModal({
   isOpen,
@@ -103,18 +17,6 @@ export default function RecallModal({
   const [results, setResults] = useState([]); // { q, ok, assisted }
   const [isRetryPass, setIsRetryPass] = useState(false);
   const inputRef = useRef(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      setQueue(questions);
-      setIdx(0);
-      setInput('');
-      setUsedHint(false);
-      setFeedback(null);
-      setResults([]);
-      setIsRetryPass(false);
-    }
-  }, [isOpen, questions]);
 
   useEffect(() => {
     if (isOpen && !feedback && inputRef.current) {

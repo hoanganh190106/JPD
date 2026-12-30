@@ -26,7 +26,7 @@ export default function KanjiReviewView({
   const [topicFilter, setTopicFilter] = useState('all');
   const [skillFilter, setSkillFilter] = useState('all');
 
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
 
   const filteredKanji = useMemo(() => {
     return dataset.chars.filter((c) => {

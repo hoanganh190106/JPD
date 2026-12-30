@@ -19,6 +19,7 @@ import {
   recordSrsResult,
   makeSrsKey,
   buildSrsQuestion,
+  buildRecallItems,
   shuffleArr,
 } from './kanjiBloomStore';
 import { SakuraLogo } from './SakuraArt';
@@ -30,7 +31,7 @@ import KanjiGamesView from './KanjiGamesView';
 import KanjiExamView from './KanjiExamView';
 import KanjiNotebookView from './KanjiNotebookView';
 import WritingModal from './WritingModal';
-import RecallModal, { buildRecallItems } from './RecallModal';
+import RecallModal from './RecallModal';
 import {
   SrsQuizModal,
   FlashcardModal,
@@ -74,6 +75,13 @@ export default function KanjiBloomApp({
   const [showSourcesModal, setShowSourcesModal] = useState(false);
 
   const activeLevelNum = LEVEL_STR_TO_NUM[level] || state.settings.level || 5;
+  const effectiveState = useMemo(
+    () =>
+      state.settings.level === activeLevelNum
+        ? state
+        : { ...state, settings: { ...state.settings, level: activeLevelNum } },
+    [state, activeLevelNum]
+  );
 
   // Load dataset once
   useEffect(() => {
@@ -90,26 +98,10 @@ export default function KanjiBloomApp({
     };
   }, []);
 
-  // Reload state when user changes
+  // Persist state on changes (user switching remounts cleanly via key in App.jsx)
   useEffect(() => {
-    setState(loadUserState(username));
-  }, [username]);
-
-  // Persist state on changes
-  useEffect(() => {
-    saveUserState(username, state);
-  }, [username, state]);
-
-  // Sync top JPD header level into Kanji Bloom settings when header level changes
-  useEffect(() => {
-    const lvNum = LEVEL_STR_TO_NUM[level];
-    if (!lvNum) return;
-    setState((prev) =>
-      prev.settings.level === lvNum
-        ? prev
-        : { ...prev, settings: { ...prev.settings, level: lvNum } }
-    );
-  }, [level]);
+    saveUserState(username, effectiveState);
+  }, [username, effectiveState]);
 
   const handleChangeLevel = useCallback(
     (lvNum) => {
@@ -364,7 +356,7 @@ export default function KanjiBloomApp({
       <div className="px-4 sm:px-8 py-5 sm:py-6">
         {subTab === 'home' && (
           <KanjiHomeView
-            state={state}
+            state={effectiveState}
             dataset={dataset}
             dueItems={dueItems}
             onNavigate={(tab) => {
@@ -513,108 +505,127 @@ export default function KanjiBloomApp({
         <span>Dữ liệu Kanji Bloom v{dataset.version} · CC BY-SA 4.0 · KanjiVG CC BY-SA 3.0</span>
       </footer>
 
-      {/* ==================== ALL MODALS ==================== */}
-      <WritingModal
-        isOpen={writingModal.open}
-        initialKanji={writingModal.k}
-        autoPlay={writingModal.autoPlay}
-        dataset={dataset}
-        onClose={() => setWritingModal((p) => ({ ...p, open: false }))}
-      />
+      {/* ==================== ALL MODALS (Conditional mount) ==================== */}
+      {writingModal.open && (
+        <WritingModal
+          key={`${writingModal.k}-${writingModal.autoPlay}`}
+          isOpen={writingModal.open}
+          initialKanji={writingModal.k}
+          autoPlay={writingModal.autoPlay}
+          dataset={dataset}
+          onClose={() => setWritingModal((p) => ({ ...p, open: false }))}
+        />
+      )}
 
-      <RecallModal
-        isOpen={recallModal.open}
-        title={recallModal.title}
-        questions={recallModal.questions}
-        onRecordSrs={handleRecordSrs}
-        onClose={() => setRecallModal((p) => ({ ...p, open: false }))}
-      />
+      {recallModal.open && (
+        <RecallModal
+          isOpen={recallModal.open}
+          title={recallModal.title}
+          questions={recallModal.questions}
+          onRecordSrs={handleRecordSrs}
+          onClose={() => setRecallModal((p) => ({ ...p, open: false }))}
+        />
+      )}
 
-      <SrsQuizModal
-        isOpen={quizModal.open}
-        title={quizModal.title}
-        questions={quizModal.questions}
-        onRecordSrs={handleRecordSrs}
-        onCompleteSummary={(sum) =>
-          setState((prev) => ({
-            ...prev,
-            quizHistory: [{ ...sum, doneAt: Date.now() }, ...(prev.quizHistory || [])].slice(0, 50),
-          }))
-        }
-        onClose={() => setQuizModal((p) => ({ ...p, open: false }))}
-      />
-
-      <FlashcardModal
-        isOpen={flashcardModal.open}
-        cards={flashcardModal.cards}
-        onTestSingleItem={(item) => {
-          const q = buildSrsQuestion(item, dataset);
-          setFlashcardModal({ open: false, cards: [] });
-          if (q) setQuizModal({ open: true, title: `Kiểm tra nhanh · ${item.k}`, questions: [q] });
-        }}
-        onClose={() => setFlashcardModal({ open: false, cards: [] })}
-      />
-
-      <KanjiScheduleModal
-        isOpen={Boolean(scheduleKanji)}
-        kanjiObj={scheduleKanji ? dataset.byKanji[scheduleKanji] : null}
-        state={state}
-        onTestItems={(items, title) => {
-          const qs = items.map((it) => buildSrsQuestion(it, dataset)).filter(Boolean);
-          setScheduleKanji(null);
-          if (qs.length) setQuizModal({ open: true, title, questions: qs });
-        }}
-        onClose={() => setScheduleKanji(null)}
-      />
-
-      <QuickPreviewModal
-        kanjiObj={previewKanji ? dataset.byKanji[previewKanji] : null}
-        isSaved={previewKanji ? state.savedKanji.includes(previewKanji) : false}
-        onToggleSave={handleToggleSaveKanji}
-        onStudy={handleOpenStudyByKanji}
-        onOpenFeedback={(k) => {
-          setPreviewKanji(null);
-          setFeedbackModal({ open: true, k });
-        }}
-        onClose={() => setPreviewKanji(null)}
-      />
-
-      <NoteModal
-        isOpen={Boolean(noteKanji)}
-        kanjiObj={noteKanji ? dataset.byKanji[noteKanji] : null}
-        initialNote={noteKanji ? state.notes?.[noteKanji] || '' : ''}
-        onSave={handleSaveNote}
-        onClose={() => setNoteKanji(null)}
-      />
-
-      <FeedbackModal
-        isOpen={feedbackModal.open}
-        targetKanji={feedbackModal.k}
-        feedbacks={state.feedbacks}
-        onAddFeedback={handleAddFeedback}
-        onDeleteFeedback={handleDeleteFeedback}
-        onClose={() => setFeedbackModal({ open: false, k: '' })}
-      />
-
-      <SettingsBackupModal
-        isOpen={settingsModal.open}
-        mode={settingsModal.mode}
-        state={state}
-        onSaveSettings={(patch) => {
-          setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
-          if (patch.level) handleChangeLevel(patch.level);
-        }}
-        onImportState={(imported) => {
-          setState(imported);
-          const importedLv = imported?.settings?.level;
-          if (setLevel && LEVEL_NUM_TO_STR[importedLv]) {
-            setLevel(LEVEL_NUM_TO_STR[importedLv]);
+      {quizModal.open && (
+        <SrsQuizModal
+          isOpen={quizModal.open}
+          title={quizModal.title}
+          questions={quizModal.questions}
+          onRecordSrs={handleRecordSrs}
+          onCompleteSummary={(sum) =>
+            setState((prev) => ({
+              ...prev,
+              quizHistory: [{ ...sum, doneAt: Date.now() }, ...(prev.quizHistory || [])].slice(0, 50),
+            }))
           }
-        }}
-        onOpenProgress={() => setSubTab('progress')}
-        onOpenFeedback={() => setFeedbackModal({ open: true, k: '' })}
-        onClose={() => setSettingsModal((p) => ({ ...p, open: false }))}
-      />
+          onClose={() => setQuizModal((p) => ({ ...p, open: false }))}
+        />
+      )}
+
+      {flashcardModal.open && (
+        <FlashcardModal
+          isOpen={flashcardModal.open}
+          cards={flashcardModal.cards}
+          onTestSingleItem={(item) => {
+            const q = buildSrsQuestion(item, dataset);
+            setFlashcardModal({ open: false, cards: [] });
+            if (q) setQuizModal({ open: true, title: `Kiểm tra nhanh · ${item.k}`, questions: [q] });
+          }}
+          onClose={() => setFlashcardModal({ open: false, cards: [] })}
+        />
+      )}
+
+      {Boolean(scheduleKanji) && (
+        <KanjiScheduleModal
+          isOpen={Boolean(scheduleKanji)}
+          kanjiObj={dataset.byKanji[scheduleKanji]}
+          state={effectiveState}
+          onTestItems={(items, title) => {
+            const qs = items.map((it) => buildSrsQuestion(it, dataset)).filter(Boolean);
+            setScheduleKanji(null);
+            if (qs.length) setQuizModal({ open: true, title, questions: qs });
+          }}
+          onClose={() => setScheduleKanji(null)}
+        />
+      )}
+
+      {Boolean(previewKanji) && (
+        <QuickPreviewModal
+          kanjiObj={dataset.byKanji[previewKanji]}
+          isSaved={state.savedKanji.includes(previewKanji)}
+          onToggleSave={handleToggleSaveKanji}
+          onStudy={handleOpenStudyByKanji}
+          onOpenFeedback={(k) => {
+            setPreviewKanji(null);
+            setFeedbackModal({ open: true, k });
+          }}
+          onClose={() => setPreviewKanji(null)}
+        />
+      )}
+
+      {Boolean(noteKanji) && (
+        <NoteModal
+          isOpen={Boolean(noteKanji)}
+          kanjiObj={dataset.byKanji[noteKanji]}
+          initialNote={state.notes?.[noteKanji] || ''}
+          onSave={handleSaveNote}
+          onClose={() => setNoteKanji(null)}
+        />
+      )}
+
+      {feedbackModal.open && (
+        <FeedbackModal
+          isOpen={feedbackModal.open}
+          targetKanji={feedbackModal.k}
+          feedbacks={state.feedbacks}
+          onAddFeedback={handleAddFeedback}
+          onDeleteFeedback={handleDeleteFeedback}
+          onClose={() => setFeedbackModal({ open: false, k: '' })}
+        />
+      )}
+
+      {settingsModal.open && (
+        <SettingsBackupModal
+          isOpen={settingsModal.open}
+          mode={settingsModal.mode}
+          state={effectiveState}
+          onSaveSettings={(patch) => {
+            setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
+            if (patch.level) handleChangeLevel(patch.level);
+          }}
+          onImportState={(imported) => {
+            setState(imported);
+            const importedLv = imported?.settings?.level;
+            if (setLevel && LEVEL_NUM_TO_STR[importedLv]) {
+              setLevel(LEVEL_NUM_TO_STR[importedLv]);
+            }
+          }}
+          onOpenProgress={() => setSubTab('progress')}
+          onOpenFeedback={() => setFeedbackModal({ open: true, k: '' })}
+          onClose={() => setSettingsModal((p) => ({ ...p, open: false }))}
+        />
+      )}
 
       {/* Nguồn học liệu modal */}
       {showSourcesModal && (
