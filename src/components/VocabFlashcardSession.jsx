@@ -23,39 +23,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { formatVocabNextReview } from '../utils/studyProgress';
-
-function hashWithSeed(str, seed) {
-  let h = 2166136261 ^ seed;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  h ^= h >>> 16;
-  h = Math.imul(h, 2246822507);
-  h ^= h >>> 13;
-  h = Math.imul(h, 3266489909);
-  h ^= h >>> 16;
-  return h >>> 0;
-}
-
-function sortWithSeed(items, seed) {
-  return [...items].sort((a, b) => {
-    const keyA = String(a.id);
-    const keyB = String(b.id);
-    const hashA = hashWithSeed(keyA, seed);
-    const hashB = hashWithSeed(keyB, seed);
-    if (hashA !== hashB) return hashA - hashB;
-    return keyA.localeCompare(keyB);
-  });
-}
-
-function createRandomSeed(prevSeed = null) {
-  let seed = Math.floor(Math.random() * 0x7fffffff) + 1;
-  if (prevSeed !== null && seed === prevSeed) {
-    seed = (seed % 0x7ffffffe) + 1;
-  }
-  return seed;
-}
+import { buildBoundaryShuffleOrder } from '../utils/vocabShuffle';
 
 const FILTER_TABS = [
   { id: 'today', label: 'Hôm nay', withClock: true },
@@ -89,11 +57,27 @@ export default function VocabFlashcardSession({
   onSwitchToQuiz,
   onClose,
 }) {
+  const [initialShufflePlan] = useState(() =>
+    initialShuffle && words.length > 0 ? buildBoundaryShuffleOrder(words, vocabStatus, 0) : null
+  );
+
   const [activeFilter, setActiveFilter] = useState('today');
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(() => initialShufflePlan?.nextIndex ?? 0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
-  const [shuffleSeed, setShuffleSeed] = useState(() => (initialShuffle ? createRandomSeed() : null));
+  const [customOrderIds, setCustomOrderIds] = useState(() =>
+    initialShufflePlan?.changed ? initialShufflePlan.orderIds : null
+  );
+  const [shuffleMeta, setShuffleMeta] = useState(() =>
+    initialShufflePlan?.changed
+      ? {
+          scope: initialShufflePlan.scope,
+          shuffledCount: initialShufflePlan.shuffledCount,
+          lockedCount: initialShufflePlan.lockedCount,
+        }
+      : null
+  );
+  const [shuffleNotice, setShuffleNotice] = useState(null);
   const [autoSpeak, setAutoSpeak] = useState(false);
   const [showHeaderMenu, setShowHeaderMenu] = useState(false);
   const [showCardMenu, setShowCardMenu] = useState(false);
@@ -108,6 +92,7 @@ export default function VocabFlashcardSession({
   const cardMenuRef = useRef(null);
   const copyTimerRef = useRef(null);
   const swipeTimerRef = useRef(null);
+  const shuffleNoticeTimerRef = useRef(null);
   const isExitingRef = useRef(false);
   const pointerStateRef = useRef(null);
 
@@ -144,24 +129,44 @@ export default function VocabFlashcardSession({
     };
   }, [words, vocabStatus]);
 
-  const activeWords = useMemo(() => {
-    let baseList = words;
+  const baseWords = useMemo(() => {
     if (filterSnapshotIds) {
-      baseList = filterSnapshotIds.map((id) => wordMap.get(id)).filter(Boolean);
-    } else if (activeFilter === 'dont_know') {
-      baseList = words.filter((w) => {
+      return filterSnapshotIds.map((id) => wordMap.get(id)).filter(Boolean);
+    }
+    if (activeFilter === 'dont_know') {
+      return words.filter((w) => {
         const st = vocabStatus[w.id];
         return st === 'review' || st === 'unsure';
       });
-    } else if (activeFilter === 'know') {
-      baseList = words.filter((w) => vocabStatus[w.id] === 'mastered');
     }
+    if (activeFilter === 'know') {
+      return words.filter((w) => vocabStatus[w.id] === 'mastered');
+    }
+    return words;
+  }, [words, wordMap, filterSnapshotIds, activeFilter, vocabStatus]);
 
-    if (shuffleSeed !== null) {
-      return sortWithSeed(baseList, shuffleSeed);
+  const activeWords = useMemo(() => {
+    if (!customOrderIds) {
+      return baseWords;
     }
-    return baseList;
-  }, [words, wordMap, filterSnapshotIds, activeFilter, vocabStatus, shuffleSeed]);
+    const allowedIds = new Set(baseWords.map((w) => w.id));
+    const ordered = [];
+    const seen = new Set();
+    for (const id of customOrderIds) {
+      if (!allowedIds.has(id) || seen.has(id)) continue;
+      const item = wordMap.get(id);
+      if (item) {
+        ordered.push(item);
+        seen.add(id);
+      }
+    }
+    for (const w of baseWords) {
+      if (!seen.has(w.id)) {
+        ordered.push(w);
+      }
+    }
+    return ordered;
+  }, [baseWords, customOrderIds, wordMap]);
 
   const safeIndex = activeWords.length === 0 ? 0 : Math.min(currentIndex, activeWords.length - 1);
   const currentWord = activeWords[safeIndex] || null;
@@ -183,6 +188,7 @@ export default function VocabFlashcardSession({
     return () => {
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       if (swipeTimerRef.current) clearTimeout(swipeTimerRef.current);
+      if (shuffleNoticeTimerRef.current) clearTimeout(shuffleNoticeTimerRef.current);
       speech?.stop?.();
     };
   }, [speech]);
@@ -225,6 +231,15 @@ export default function VocabFlashcardSession({
     setShowCardMenu(false);
   }, []);
 
+  const showTemporaryShuffleNotice = useCallback((message) => {
+    setShuffleNotice(message);
+    if (shuffleNoticeTimerRef.current) clearTimeout(shuffleNoticeTimerRef.current);
+    shuffleNoticeTimerRef.current = setTimeout(() => {
+      shuffleNoticeTimerRef.current = null;
+      setShuffleNotice(null);
+    }, 3200);
+  }, []);
+
   const handleSelectFilter = useCallback(
     (nextFilter) => {
       setActiveFilter(nextFilter);
@@ -239,6 +254,9 @@ export default function VocabFlashcardSession({
       } else {
         setFilterSnapshotIds(null);
       }
+      setCustomOrderIds(null);
+      setShuffleMeta(null);
+      setShuffleNotice(null);
       setCurrentIndex(0);
       setIsCompleted(false);
       resetCardInteraction();
@@ -259,12 +277,60 @@ export default function VocabFlashcardSession({
     setCurrentIndex(safeIndex - 1);
   }, [activeWords.length, safeIndex, resetCardInteraction]);
 
-  const handleToggleShuffle = useCallback(() => {
-    setShuffleSeed((prev) => (prev === null ? createRandomSeed() : null));
-    setCurrentIndex(0);
+  const handleShuffleDeck = useCallback(() => {
+    if (activeWords.length === 0) return;
+    const plan = buildBoundaryShuffleOrder(activeWords, vocabStatus, safeIndex);
     setIsCompleted(false);
     resetCardInteraction();
-  }, [resetCardInteraction]);
+
+    if (!plan.changed) {
+      if (plan.scope === 'unmarked' && plan.shuffledCount === 1) {
+        setCustomOrderIds(plan.orderIds);
+        setCurrentIndex(plan.nextIndex);
+        showTemporaryShuffleNotice(
+          `Chỉ còn 1 từ chưa đánh dấu (giữ nguyên ${plan.lockedCount} từ đã học)`
+        );
+      } else {
+        showTemporaryShuffleNotice('Cần ít nhất 2 thẻ để xáo trộn');
+      }
+      return;
+    }
+
+    setCustomOrderIds(plan.orderIds);
+    setShuffleMeta({
+      scope: plan.scope,
+      shuffledCount: plan.shuffledCount,
+      lockedCount: plan.lockedCount,
+    });
+    setCurrentIndex(plan.nextIndex);
+
+    if (plan.scope === 'unmarked') {
+      showTemporaryShuffleNotice(
+        `Đã tráo ${plan.shuffledCount} từ chưa đánh dấu · Giữ nguyên ${plan.lockedCount} từ đã học`
+      );
+    } else if (plan.scope === 'remaining') {
+      showTemporaryShuffleNotice(
+        `Đã tráo ${plan.shuffledCount} thẻ còn lại · Giữ nguyên ${plan.lockedCount} thẻ đã qua`
+      );
+    } else {
+      showTemporaryShuffleNotice(`Đã tráo ngẫu nhiên toàn bộ ${plan.shuffledCount} thẻ`);
+    }
+  }, [activeWords, vocabStatus, safeIndex, resetCardInteraction, showTemporaryShuffleNotice]);
+
+  const handleResetShuffleOrder = useCallback(() => {
+    const anchorId = currentWord?.id;
+    setCustomOrderIds(null);
+    setShuffleMeta(null);
+    setIsCompleted(false);
+    resetCardInteraction();
+    if (anchorId !== undefined) {
+      const naturalIdx = baseWords.findIndex((w) => w.id === anchorId);
+      if (naturalIdx >= 0) {
+        setCurrentIndex(naturalIdx);
+      }
+    }
+    showTemporaryShuffleNotice('Đã khôi phục thứ tự gốc');
+  }, [currentWord, baseWords, resetCardInteraction, showTemporaryShuffleNotice]);
 
   const handleToggleDirection = useCallback(() => {
     const nextDir = direction === 'vi-jp' ? 'jp-vi' : 'vi-jp';
@@ -355,12 +421,29 @@ export default function VocabFlashcardSession({
     (shouldShuffle = false) => {
       setFilterSnapshotIds(null);
       setActiveFilter('today');
-      setShuffleSeed(shouldShuffle ? createRandomSeed(shuffleSeed) : null);
-      setCurrentIndex(0);
+      if (shouldShuffle && words.length > 1) {
+        const plan = buildBoundaryShuffleOrder(words, vocabStatus, 0);
+        setCustomOrderIds(plan.changed ? plan.orderIds : null);
+        setShuffleMeta(
+          plan.changed
+            ? {
+                scope: plan.scope,
+                shuffledCount: plan.shuffledCount,
+                lockedCount: plan.lockedCount,
+              }
+            : null
+        );
+        setCurrentIndex(plan.nextIndex);
+      } else {
+        setCustomOrderIds(null);
+        setShuffleMeta(null);
+        setCurrentIndex(0);
+      }
+      setShuffleNotice(null);
       setIsCompleted(false);
       resetCardInteraction();
     },
-    [shuffleSeed, resetCardInteraction]
+    [words, vocabStatus, resetCardInteraction]
   );
 
   const handleReviewUnmastered = useCallback(() => {
@@ -370,6 +453,9 @@ export default function VocabFlashcardSession({
     if (ids.length === 0) return;
     setActiveFilter('dont_know');
     setFilterSnapshotIds(ids);
+    setCustomOrderIds(null);
+    setShuffleMeta(null);
+    setShuffleNotice(null);
     setCurrentIndex(0);
     setIsCompleted(false);
     resetCardInteraction();
@@ -577,10 +663,25 @@ export default function VocabFlashcardSession({
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--kb-surface)] border border-[var(--kb-border-strong)] text-[var(--kb-muted)]">
               <span>{subtitle}</span>
             </span>
-            {shuffleSeed !== null && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--kb-green-soft)] text-[var(--kb-green)]">
-                <Shuffle className="w-3 h-3" />
-                <span>Đã tráo</span>
+            {shuffleMeta !== null && (
+              <span className="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--kb-green-soft)] text-[var(--kb-green)]">
+                <Shuffle className="w-3 h-3 shrink-0" />
+                <span>
+                  {shuffleMeta.scope === 'unmarked'
+                    ? `Đã tráo ${shuffleMeta.shuffledCount} từ chưa học`
+                    : shuffleMeta.scope === 'remaining'
+                      ? `Đã tráo ${shuffleMeta.shuffledCount} thẻ còn lại`
+                      : 'Đã tráo'}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleResetShuffleOrder}
+                  className="ml-0.5 p-0.5 rounded-full hover:bg-[var(--kb-green)]/15 transition-colors"
+                  title="Tắt xáo trộn (về thứ tự gốc)"
+                  aria-label="Về thứ tự gốc"
+                >
+                  <X className="w-3 h-3" />
+                </button>
               </span>
             )}
           </div>
@@ -599,13 +700,13 @@ export default function VocabFlashcardSession({
 
           <button
             type="button"
-            onClick={handleToggleShuffle}
+            onClick={handleShuffleDeck}
             className={`p-2 rounded-xl border transition-all ${
-              shuffleSeed !== null
+              shuffleMeta !== null
                 ? 'bg-[var(--kb-green-soft)] text-[var(--kb-green)] border-[var(--kb-green)]/30'
                 : 'text-[var(--kb-muted)] hover:text-[var(--kb-text)] hover:bg-[var(--kb-surface)] border-transparent hover:border-[var(--kb-border)]'
             }`}
-            title={shuffleSeed !== null ? 'Tắt xáo trộn (về thứ tự gốc)' : 'Xáo trộn thứ tự thẻ'}
+            title="Tráo các từ chưa đánh dấu (giữ nguyên vị trí các từ đã học)"
           >
             <Shuffle className="w-4.5 h-4.5" />
           </button>
@@ -651,6 +752,20 @@ export default function VocabFlashcardSession({
                   )}
                   <span>{showFurigana ? 'Ẩn phiên âm Furigana' : 'Hiện phiên âm Furigana'}</span>
                 </button>
+
+                {shuffleMeta !== null && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowHeaderMenu(false);
+                      handleResetShuffleOrder();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left hover:bg-[var(--kb-green-soft-2)] text-[var(--kb-text)] font-medium transition-colors"
+                  >
+                    <Shuffle className="w-4 h-4 text-[var(--kb-muted)]" />
+                    <span>Về thứ tự gốc</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -716,6 +831,17 @@ export default function VocabFlashcardSession({
           <p className="text-xs text-[var(--kb-subtle)] text-center hidden sm:block">
             Nhấn &apos;Space&apos; để lật · Kéo thẻ trái/phải để đánh giá · &apos;← / →&apos; để chuyển thẻ
           </p>
+
+          {shuffleNotice && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--kb-green-soft)] text-[var(--kb-green)] border border-[var(--kb-green)]/25 animate-fadeIn"
+            >
+              <Shuffle className="w-3.5 h-3.5 shrink-0" />
+              <span>{shuffleNotice}</span>
+            </div>
+          )}
 
           {/* Segmented Status Filter Pill Bar */}
           <div
