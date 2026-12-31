@@ -90,13 +90,15 @@ export function awardVocabStudyXp(username, { level = 'N5', wordId, mode = 'flas
 // ====================================================================
 // BỘ MÁY LẶP LẠI NGẮT QUÃNG (SRS) CHO TỪ VỰNG (10m -> 1 -> 3 -> 7 -> 14 -> 30 ngày)
 // ====================================================================
-export function getVocabSrsStorageKey(level = 'N5', username) {
+export function getVocabSrsStorageKey(level = 'N5', username, direction = 'jp-vi') {
   const lv = String(level || 'N5').toLowerCase();
-  return getUserStorageKey(`jpd_vocab_srs_${lv}_v1`, username);
+  const baseKey =
+    direction === 'vi-jp' ? `jpd_vocab_srs_${lv}_vi_jp_v1` : `jpd_vocab_srs_${lv}_v1`;
+  return getUserStorageKey(baseKey, username);
 }
 
-export function loadVocabSrsMap(level = 'N5', username) {
-  const key = getVocabSrsStorageKey(level, username);
+export function loadVocabSrsMap(level = 'N5', username, direction = 'jp-vi') {
+  const key = getVocabSrsStorageKey(level, username, direction);
   try {
     const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : {};
@@ -106,8 +108,8 @@ export function loadVocabSrsMap(level = 'N5', username) {
   }
 }
 
-export function saveVocabSrsMap(level = 'N5', username, srsMap) {
-  const key = getVocabSrsStorageKey(level, username);
+export function saveVocabSrsMap(level = 'N5', username, srsMap, direction = 'jp-vi') {
+  const key = getVocabSrsStorageKey(level, username, direction);
   try {
     localStorage.setItem(key, JSON.stringify(srsMap));
   } catch {

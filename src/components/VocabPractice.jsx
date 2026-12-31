@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import {
   getLevelData,
+  getVocabStatusBaseKey,
   getLessonNumbers,
   getLessonRangeLabel,
   getCachedLevelVocabulary,
@@ -136,7 +137,14 @@ export default function VocabPractice({
     };
   }, [level, loadedVocab]);
 
-  const vocabStatusKey = getUserStorageKey(levelData.storageKeys.vocabStatus, username);
+  const vocabStatusJpViKey = getUserStorageKey(
+    getVocabStatusBaseKey(levelData, 'jp-vi'),
+    username
+  );
+  const vocabStatusViJpKey = getUserStorageKey(
+    getVocabStatusBaseKey(levelData, 'vi-jp'),
+    username
+  );
   const vocabSessionKey = getUserStorageKey(levelData.storageKeys.vocabSession, username);
   const lessons = useMemo(() => getLessonNumbers(vocabData), [vocabData]);
   const lessonRangeLabel = useMemo(() => getLessonRangeLabel(lessons), [lessons]);
@@ -186,29 +194,51 @@ export default function VocabPractice({
   const [localShowFurigana, setLocalShowFurigana] = useState(showFurigana);
   const effectiveShowFurigana = setShowFurigana ? showFurigana : localShowFurigana;
 
-  const [vocabStatus, setVocabStatus] = useState(() => {
-    try {
-      const saved = localStorage.getItem(vocabStatusKey);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
+  const [vocabStatusByDir, setVocabStatusByDir] = useState(() => {
+    const readMap = (key) => {
+      try {
+        const saved = localStorage.getItem(key);
+        const parsed = saved ? JSON.parse(saved) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    };
+    return {
+      'jp-vi': readMap(vocabStatusJpViKey),
+      'vi-jp': readMap(vocabStatusViJpKey),
+    };
   });
 
-  const [vocabSrs, setVocabSrs] = useState(() => loadVocabSrsMap(level, username));
+  const [vocabSrsByDir, setVocabSrsByDir] = useState(() => ({
+    'jp-vi': loadVocabSrsMap(level, username, 'jp-vi'),
+    'vi-jp': loadVocabSrsMap(level, username, 'vi-jp'),
+  }));
   const [srsTick, setSrsTick] = useState(() => Date.now());
 
   useEffect(() => {
     try {
-      localStorage.setItem(vocabStatusKey, JSON.stringify(vocabStatus));
+      localStorage.setItem(vocabStatusJpViKey, JSON.stringify(vocabStatusByDir['jp-vi']));
     } catch {
       // ignore storage error
     }
-  }, [vocabStatus, vocabStatusKey]);
+  }, [vocabStatusByDir, vocabStatusJpViKey]);
 
   useEffect(() => {
-    saveVocabSrsMap(level, username, vocabSrs);
-  }, [level, username, vocabSrs]);
+    try {
+      localStorage.setItem(vocabStatusViJpKey, JSON.stringify(vocabStatusByDir['vi-jp']));
+    } catch {
+      // ignore storage error
+    }
+  }, [vocabStatusByDir, vocabStatusViJpKey]);
+
+  useEffect(() => {
+    saveVocabSrsMap(level, username, vocabSrsByDir['jp-vi'], 'jp-vi');
+  }, [level, username, vocabSrsByDir]);
+
+  useEffect(() => {
+    saveVocabSrsMap(level, username, vocabSrsByDir['vi-jp'], 'vi-jp');
+  }, [level, username, vocabSrsByDir]);
 
   useEffect(() => {
     if (!vocabSessionKey) return;
@@ -272,7 +302,7 @@ export default function VocabPractice({
 
   // Filter words for a specific lesson target with current search/kanji/review filters
   const getWordsForLesson = useCallback(
-    (lessonKey, { applyReviewFilter = false, applySearch = true } = {}) => {
+    (lessonKey, { applyReviewFilter = false, applySearch = true, direction = null } = {}) => {
       let list = activeBaseVocab;
 
       if (lessonKey === 'custom') {
@@ -301,15 +331,31 @@ export default function VocabPractice({
       }
 
       if (applyReviewFilter) {
-        list = list.filter((item) => {
-          const st = vocabStatus[item.id];
-          return st === 'review' || st === 'unsure';
-        });
+        if (direction === 'jp-vi' || direction === 'vi-jp') {
+          const dirMap = vocabStatusByDir[direction] || {};
+          list = list.filter((item) => {
+            const st = dirMap[item.id];
+            return st === 'review' || st === 'unsure';
+          });
+        } else {
+          const jpMap = vocabStatusByDir['jp-vi'] || {};
+          const viMap = vocabStatusByDir['vi-jp'] || {};
+          list = list.filter((item) => {
+            const stJp = jpMap[item.id];
+            const stVi = viMap[item.id];
+            return (
+              stJp === 'review' ||
+              stJp === 'unsure' ||
+              stVi === 'review' ||
+              stVi === 'unsure'
+            );
+          });
+        }
       }
 
       return list;
     },
-    [activeBaseVocab, customVocab, filterKanjiOnly, deferredSearchQuery, vocabStatus]
+    [activeBaseVocab, customVocab, filterKanjiOnly, deferredSearchQuery, vocabStatusByDir]
   );
 
   const baseScopeVocab = useMemo(
@@ -321,62 +367,91 @@ export default function VocabPractice({
     () =>
       filterReviewOnly
         ? baseScopeVocab.filter((item) => {
-            const st = vocabStatus[item.id];
-            return st === 'review' || st === 'unsure';
+            const stJp = vocabStatusByDir['jp-vi']?.[item.id];
+            const stVi = vocabStatusByDir['vi-jp']?.[item.id];
+            return (
+              stJp === 'review' ||
+              stJp === 'unsure' ||
+              stVi === 'review' ||
+              stVi === 'unsure'
+            );
           })
         : baseScopeVocab,
-    [baseScopeVocab, filterReviewOnly, vocabStatus]
+    [baseScopeVocab, filterReviewOnly, vocabStatusByDir]
   );
 
-  const dueSrsIds = useMemo(
-    () => getDueVocabIds(vocabSrs, baseScopeVocab, vocabStatus, srsTick),
-    [vocabSrs, baseScopeVocab, vocabStatus, srsTick]
+  const dueSrsByDir = useMemo(
+    () => ({
+      'jp-vi': getDueVocabIds(
+        vocabSrsByDir['jp-vi'],
+        baseScopeVocab,
+        vocabStatusByDir['jp-vi'],
+        srsTick
+      ),
+      'vi-jp': getDueVocabIds(
+        vocabSrsByDir['vi-jp'],
+        baseScopeVocab,
+        vocabStatusByDir['vi-jp'],
+        srsTick
+      ),
+    }),
+    [vocabSrsByDir, baseScopeVocab, vocabStatusByDir, srsTick]
   );
 
   const scopeStats = useMemo(() => {
-    let mastered = 0;
-    let review = 0;
-    for (const item of baseScopeVocab) {
-      const st = vocabStatus[item.id];
-      if (st === 'mastered') mastered++;
-      else if (st === 'review' || st === 'unsure') review++;
-    }
+    const compute = (dir) => {
+      const map = vocabStatusByDir[dir] || {};
+      let mastered = 0;
+      let review = 0;
+      for (const item of baseScopeVocab) {
+        const st = map[item.id];
+        if (st === 'mastered') mastered++;
+        else if (st === 'review' || st === 'unsure') review++;
+      }
+      return { mastered, review };
+    };
     return {
       total: baseScopeVocab.length,
-      mastered,
-      review,
+      jpVi: compute('jp-vi'),
+      viJp: compute('vi-jp'),
     };
-  }, [baseScopeVocab, vocabStatus]);
+  }, [baseScopeVocab, vocabStatusByDir]);
 
-  // Build Flashcard Deck list (each lesson has 2 decks: Việt - Nhật & Nhật - Việt)
+  // Build Flashcard Deck list (each lesson has 2 decks: Việt - Nhật & Nhật - Việt with independent progress)
   const flashcardDecks = useMemo(() => {
-    const buildDeckGroup = (lessonKey, label) => {
+    const buildDeck = (lessonKey, label, direction, dirLabel) => {
       const words = getWordsForLesson(lessonKey, {
         applyReviewFilter: filterReviewOnly,
         applySearch: true,
+        direction,
       });
-      if (words.length === 0) return [];
+      if (words.length === 0) return null;
+      const dirStatus = vocabStatusByDir[direction] || {};
       let mastered = 0;
       let needReview = 0;
       for (const w of words) {
-        const st = vocabStatus[w.id];
+        const st = dirStatus[w.id];
         if (st === 'mastered') mastered++;
         else if (st === 'review' || st === 'unsure') needReview++;
       }
 
-      const common = {
+      return {
+        id: `${lessonKey}-${direction}`,
         lessonKey,
         lessonLabel: label,
+        direction,
+        dirLabel,
         total: words.length,
         mastered,
         needReview,
       };
-
-      return [
-        { ...common, id: `${lessonKey}-vi-jp`, direction: 'vi-jp', dirLabel: 'Việt - Nhật' },
-        { ...common, id: `${lessonKey}-jp-vi`, direction: 'jp-vi', dirLabel: 'Nhật - Việt' },
-      ];
     };
+
+    const buildDeckGroup = (lessonKey, label) =>
+      [
+        buildDeck(lessonKey, label, 'vi-jp', 'Việt - Nhật'),
+        buildDeck(lessonKey, label, 'jp-vi', 'Nhật - Việt'),
+      ].filter(Boolean);
 
     if (selectedLesson === 'custom') {
       return buildDeckGroup('custom', 'Từ vựng tự thêm');
@@ -393,7 +468,7 @@ export default function VocabPractice({
     lessonRangeLabel,
     getWordsForLesson,
     filterReviewOnly,
-    vocabStatus,
+    vocabStatusByDir,
   ]);
 
   const handleSelectLesson = (lessonVal) => {
@@ -402,23 +477,36 @@ export default function VocabPractice({
     setOpenDeckMenuKey(null);
   };
 
-  // Record study outcome (used by Flashcard, Quiz, Listen, Typing)
+  // Record study outcome (used by Flashcard, Quiz, Listen, Typing) — strictly scoped per direction
   const recordWordStudyOutcome = useCallback(
-    (wordId, { correct, assisted = false, mode = 'flashcard', explicitStatus = null }) => {
+    (
+      wordId,
+      { correct, assisted = false, mode = 'flashcard', explicitStatus = null, direction = 'jp-vi' }
+    ) => {
       if (wordId === undefined || wordId === null) return 0;
+      const targetDir = direction === 'vi-jp' ? 'vi-jp' : 'jp-vi';
       const now = Date.now();
       const nextStatus =
         explicitStatus || (correct && !assisted ? 'mastered' : assisted ? 'unsure' : 'review');
 
-      setVocabStatus((prev) => ({
+      setVocabStatusByDir((prev) => ({
         ...prev,
-        [wordId]: nextStatus,
+        [targetDir]: {
+          ...prev[targetDir],
+          [wordId]: nextStatus,
+        },
       }));
-      setVocabSrs((prev) => updateVocabSrsEntry(prev, wordId, { correct, assisted }, now));
+      setVocabSrsByDir((prev) => ({
+        ...prev,
+        [targetDir]: updateVocabSrsEntry(prev[targetDir], wordId, { correct, assisted }, now),
+      }));
       setSrsTick(now);
 
       if (correct && !assisted) {
-        return awardVocabStudyXp(username, { level, wordId, mode, xp: 2 }, now) || 0;
+        return (
+          awardVocabStudyXp(username, { level, wordId, mode: `${mode}:${targetDir}`, xp: 2 }, now) ||
+          0
+        );
       }
       return 0;
     },
@@ -428,12 +516,14 @@ export default function VocabPractice({
   // Flashcard 3-level rating handler: 'review' (Chưa thuộc) | 'unsure' (Chưa chắc) | 'mastered' (Đã thuộc)
   const handleRateFlashcardWord = useCallback(
     (wordId, rating) => {
+      const targetDir = activeFlashcard?.direction === 'vi-jp' ? 'vi-jp' : 'jp-vi';
       if (rating === 'mastered') {
         recordWordStudyOutcome(wordId, {
           correct: true,
           assisted: false,
           mode: 'flashcard',
           explicitStatus: 'mastered',
+          direction: targetDir,
         });
       } else if (rating === 'unsure') {
         recordWordStudyOutcome(wordId, {
@@ -441,6 +531,7 @@ export default function VocabPractice({
           assisted: true,
           mode: 'flashcard',
           explicitStatus: 'unsure',
+          direction: targetDir,
         });
       } else {
         recordWordStudyOutcome(wordId, {
@@ -448,10 +539,11 @@ export default function VocabPractice({
           assisted: false,
           mode: 'flashcard',
           explicitStatus: 'review',
+          direction: targetDir,
         });
       }
     },
-    [recordWordStudyOutcome]
+    [recordWordStudyOutcome, activeFlashcard]
   );
 
   const handleOpenDeck = useCallback((lessonKey, direction, { initialShuffle = false } = {}) => {
@@ -466,22 +558,33 @@ export default function VocabPractice({
     });
   }, []);
 
-  const handleStartSrsDueSession = useCallback(() => {
-    const ids = getDueVocabIds(vocabSrs, baseScopeVocab, vocabStatus, Date.now());
-    if (ids.length === 0) return;
-    setStudyMode('flashcard');
-    setActiveFlashcard({
-      lesson: selectedLesson,
-      direction: 'vi-jp',
-      isSrs: true,
-      srsWordIds: ids,
-      initialShuffle: false,
-    });
-  }, [vocabSrs, baseScopeVocab, vocabStatus, selectedLesson]);
+  const handleStartSrsDueSession = useCallback(
+    (direction = 'jp-vi') => {
+      const targetDir = direction === 'vi-jp' ? 'vi-jp' : 'jp-vi';
+      const ids = getDueVocabIds(
+        vocabSrsByDir[targetDir],
+        baseScopeVocab,
+        vocabStatusByDir[targetDir],
+        Date.now()
+      );
+      if (ids.length === 0) return;
+      setStudyMode('flashcard');
+      setActiveFlashcard({
+        lesson: selectedLesson,
+        direction: targetDir,
+        isSrs: true,
+        srsWordIds: ids,
+        initialShuffle: false,
+      });
+    },
+    [vocabSrsByDir, baseScopeVocab, vocabStatusByDir, selectedLesson]
+  );
 
   const handleResetLessonProgress = useCallback(
-    (lessonKey, label) => {
+    (lessonKey, label, direction = 'jp-vi') => {
       setOpenDeckMenuKey(null);
+      const targetDir = direction === 'vi-jp' ? 'vi-jp' : 'jp-vi';
+      const dirLabel = targetDir === 'vi-jp' ? 'Việt - Nhật' : 'Nhật - Việt';
       const targetWords = getWordsForLesson(lessonKey, {
         applyReviewFilter: false,
         applySearch: false,
@@ -490,25 +593,25 @@ export default function VocabPractice({
 
       if (
         !window.confirm(
-          `Đặt lại toàn bộ tiến độ (Đã thuộc / Chưa chắc / Chưa thuộc / SRS) của ${label} về 0?`
+          `Đặt lại toàn bộ tiến độ (Đã thuộc / Chưa chắc / Chưa thuộc / SRS) của ${label} (${dirLabel}) về 0?\n(Dữ liệu chiều học còn lại sẽ không bị ảnh hưởng.)`
         )
       ) {
         return;
       }
 
-      setVocabStatus((prev) => {
-        const next = { ...prev };
+      setVocabStatusByDir((prev) => {
+        const nextDir = { ...prev[targetDir] };
         targetWords.forEach((item) => {
-          delete next[item.id];
+          delete nextDir[item.id];
         });
-        return next;
+        return { ...prev, [targetDir]: nextDir };
       });
-      setVocabSrs((prev) => {
-        const next = { ...prev };
+      setVocabSrsByDir((prev) => {
+        const nextDir = { ...prev[targetDir] };
         targetWords.forEach((item) => {
-          delete next[String(item.id)];
+          delete nextDir[String(item.id)];
         });
-        return next;
+        return { ...prev, [targetDir]: nextDir };
       });
       setSrsTick(Date.now());
     },
@@ -536,11 +639,34 @@ export default function VocabPractice({
         setDeletedIds(addDeletedVocabId(word.id, level));
       }
 
-      setVocabStatus((prev) => {
-        if (!(word.id in prev)) return prev;
-        const copy = { ...prev };
-        delete copy[word.id];
-        return copy;
+      setVocabStatusByDir((prev) => {
+        let changed = false;
+        const nextJp = { ...prev['jp-vi'] };
+        const nextVi = { ...prev['vi-jp'] };
+        if (word.id in nextJp) {
+          delete nextJp[word.id];
+          changed = true;
+        }
+        if (word.id in nextVi) {
+          delete nextVi[word.id];
+          changed = true;
+        }
+        return changed ? { 'jp-vi': nextJp, 'vi-jp': nextVi } : prev;
+      });
+      setVocabSrsByDir((prev) => {
+        const key = String(word.id);
+        let changed = false;
+        const nextJp = { ...prev['jp-vi'] };
+        const nextVi = { ...prev['vi-jp'] };
+        if (key in nextJp) {
+          delete nextJp[key];
+          changed = true;
+        }
+        if (key in nextVi) {
+          delete nextVi[key];
+          changed = true;
+        }
+        return changed ? { 'jp-vi': nextJp, 'vi-jp': nextVi } : prev;
       });
     },
     [customVocab, level]
@@ -619,6 +745,7 @@ export default function VocabPractice({
     const words = getWordsForLesson(activeFlashcard.lesson, {
       applyReviewFilter: filterReviewOnly,
       applySearch: true,
+      direction: activeFlashcard.direction,
     });
     const lessonLabel =
       activeFlashcard.lesson === 'all'
@@ -709,27 +836,44 @@ export default function VocabPractice({
                 <h1 className="jpd-serif text-base sm:text-xl font-bold text-[var(--kb-text)] leading-tight">
                   Từ vựng {level}
                 </h1>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] inline-flex items-center gap-1">
+                <span
+                  className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] inline-flex items-center gap-1"
+                  title="Tiến độ đã thuộc chiều Nhật – Việt"
+                >
                   <CheckCircle2 className="w-3 h-3" />
                   <span>
-                    {scopeStats.mastered}/{scopeStats.total}
+                    N→V: {scopeStats.jpVi.mastered}/{scopeStats.total}
                   </span>
                 </span>
-                {scopeStats.review > 0 && (
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] inline-flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    <span>Cần ôn: {scopeStats.review}</span>
+                <span
+                  className="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] inline-flex items-center gap-1"
+                  title="Tiến độ đã thuộc chiều Việt – Nhật"
+                >
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>
+                    V→N: {scopeStats.viJp.mastered}/{scopeStats.total}
                   </span>
-                )}
-                {dueSrsIds.length > 0 && (
+                </span>
+                {dueSrsByDir['jp-vi'].length > 0 && (
                   <button
                     type="button"
-                    onClick={handleStartSrsDueSession}
+                    onClick={() => handleStartSrsDueSession('jp-vi')}
                     className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg text-white bg-[var(--kb-badge-due)] hover:brightness-105 inline-flex items-center gap-1 transition-all"
-                    title="Bấm để mở trang ôn các từ vựng đến hạn lặp lại ngắt quãng (SRS)"
+                    title="Ôn các từ vựng đến hạn SRS (chiều Nhật – Việt)"
                   >
                     <Clock className="w-3 h-3" />
-                    <span>Đến hạn SRS ({dueSrsIds.length})</span>
+                    <span>SRS N→V ({dueSrsByDir['jp-vi'].length})</span>
+                  </button>
+                )}
+                {dueSrsByDir['vi-jp'].length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => handleStartSrsDueSession('vi-jp')}
+                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg text-white bg-[#b45309] hover:brightness-105 inline-flex items-center gap-1 transition-all"
+                    title="Ôn các từ vựng đến hạn SRS (chiều Việt – Nhật)"
+                  >
+                    <Clock className="w-3 h-3" />
+                    <span>SRS V→N ({dueSrsByDir['vi-jp'].length})</span>
                   </button>
                 )}
               </div>
@@ -1064,12 +1208,16 @@ export default function VocabPractice({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  handleResetLessonProgress(deck.lessonKey, deck.lessonLabel)
+                                  handleResetLessonProgress(
+                                    deck.lessonKey,
+                                    deck.lessonLabel,
+                                    deck.direction
+                                  )
                                 }
                                 className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left hover:bg-[var(--kb-err-bg)] text-[var(--kb-err-text)] font-semibold"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" />
-                                <span>Đặt lại tiến độ bài</span>
+                                <span>Đặt lại tiến độ ({deck.dirLabel})</span>
                               </button>
                             </div>
                           )}
@@ -1096,7 +1244,32 @@ export default function VocabPractice({
 
                 <div className="divide-y divide-[var(--kb-border)]">
                   {visibleWordList.map((word) => {
-                    const st = vocabStatus[word.id];
+                    const stJp = vocabStatusByDir['jp-vi']?.[word.id];
+                    const stVi = vocabStatusByDir['vi-jp']?.[word.id];
+                    const renderDirBadge = (st, dirPrefix) => {
+                      if (st === 'mastered') {
+                        return (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)] whitespace-nowrap">
+                            {dirPrefix} · Đã thuộc
+                          </span>
+                        );
+                      }
+                      if (st === 'unsure') {
+                        return (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)] whitespace-nowrap">
+                            {dirPrefix} · Chưa chắc
+                          </span>
+                        );
+                      }
+                      if (st === 'review') {
+                        return (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-err-bg)] text-[var(--kb-err-text)] whitespace-nowrap">
+                            {dirPrefix} · Chưa thuộc
+                          </span>
+                        );
+                      }
+                      return null;
+                    };
                     return (
                       <div
                         key={word.id}
@@ -1148,22 +1321,9 @@ export default function VocabPractice({
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          {st === 'mastered' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-ok-bg)] text-[var(--kb-ok-text)]">
-                              Đã thuộc
-                            </span>
-                          )}
-                          {st === 'unsure' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-warn-bg)] text-[var(--kb-warn-text)]">
-                              Chưa chắc
-                            </span>
-                          )}
-                          {st === 'review' && (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--kb-err-bg)] text-[var(--kb-err-text)]">
-                              Chưa thuộc
-                            </span>
-                          )}
+                        <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+                          {renderDirBadge(stJp, 'N→V')}
+                          {renderDirBadge(stVi, 'V→N')}
 
                           <button
                             type="button"
@@ -1208,14 +1368,14 @@ export default function VocabPractice({
       {/* ==================== FULL-PAGE FOCUS FLASHCARD SESSION ==================== */}
       {studyMode === 'flashcard' && activeFlashcard && activeSessionMeta && (
         <VocabFlashcardSession
-          key={`${activeFlashcard.lesson}-${activeFlashcard.isSrs ? 'srs' : 'deck'}-${activeFlashcard.initialShuffle ? 'shuf' : 'ord'}`}
+          key={`${activeFlashcard.lesson}-${activeFlashcard.direction}-${activeFlashcard.isSrs ? 'srs' : 'deck'}-${activeFlashcard.initialShuffle ? 'shuf' : 'ord'}`}
           title={activeSessionMeta.title}
           subtitle={activeSessionMeta.subtitle}
           words={activeSessionMeta.words}
           direction={activeFlashcard.direction}
           initialShuffle={activeFlashcard.initialShuffle}
-          vocabStatus={vocabStatus}
-          vocabSrs={vocabSrs}
+          vocabStatus={vocabStatusByDir[activeFlashcard.direction] || {}}
+          vocabSrs={vocabSrsByDir[activeFlashcard.direction] || {}}
           srsTick={srsTick}
           showFurigana={effectiveShowFurigana}
           onToggleFurigana={handleToggleFurigana}
@@ -1231,7 +1391,11 @@ export default function VocabPractice({
           onResetDeckProgress={
             !activeFlashcard.isSrs
               ? () =>
-                  handleResetLessonProgress(activeFlashcard.lesson, activeSessionMeta.lessonLabel)
+                  handleResetLessonProgress(
+                    activeFlashcard.lesson,
+                    activeSessionMeta.lessonLabel,
+                    activeFlashcard.direction
+                  )
               : undefined
           }
           onSwitchToQuiz={() => {

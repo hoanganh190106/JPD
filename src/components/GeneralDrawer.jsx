@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   getLevelData,
+  getVocabStatusBaseKey,
   getLessonNumbers,
   getLessonRangeLabel,
   getCachedLevelVocabulary,
@@ -77,29 +78,39 @@ export default function GeneralDrawer({
   }, [level, vocabList]);
 
   const vocabStats = useMemo(() => {
-    try {
-      const saved = localStorage.getItem(
-        getUserStorageKey(levelData.storageKeys.vocabStatus, username)
-      );
-      const statusMap = saved ? JSON.parse(saved) : {};
-      const activeIds = new Set(activeVocab.map((v) => v.id));
-      let mastered = 0;
-      let review = 0;
-      Object.entries(statusMap).forEach(([id, st]) => {
-        if (!activeIds.has(Number(id)) && !activeIds.has(id)) return;
-        if (st === 'mastered') mastered++;
-        else if (st === 'review') review++;
-      });
-      return {
-        total: activeVocab.length,
-        mastered,
-        review,
-        unseen: Math.max(0, activeVocab.length - mastered - review),
-      };
-    } catch {
-      return { total: activeVocab.length, mastered: 0, review: 0, unseen: activeVocab.length };
-    }
-  }, [activeVocab, levelData.storageKeys.vocabStatus, username]);
+    const activeIds = new Set(activeVocab.map((v) => v.id));
+    const computeDirStats = (direction) => {
+      try {
+        const saved = localStorage.getItem(
+          getUserStorageKey(getVocabStatusBaseKey(levelData, direction), username)
+        );
+        const statusMap = saved ? JSON.parse(saved) : {};
+        let mastered = 0;
+        let review = 0;
+        Object.entries(statusMap).forEach(([id, st]) => {
+          if (!activeIds.has(Number(id)) && !activeIds.has(id)) return;
+          if (st === 'mastered') mastered++;
+          else if (st === 'review' || st === 'unsure') review++;
+        });
+        return {
+          total: activeVocab.length,
+          mastered,
+          review,
+          unseen: Math.max(0, activeVocab.length - mastered - review),
+        };
+      } catch {
+        return { total: activeVocab.length, mastered: 0, review: 0, unseen: activeVocab.length };
+      }
+    };
+
+    const jpVi = computeDirStats('jp-vi');
+    const viJp = computeDirStats('vi-jp');
+    return {
+      total: activeVocab.length,
+      jpVi,
+      viJp,
+    };
+  }, [activeVocab, levelData, username]);
 
   const vocabLessons = useMemo(() => getLessonNumbers(activeVocab), [activeVocab]);
   const vocabRangeLabel = useMemo(() => getLessonRangeLabel(vocabLessons), [vocabLessons]);
@@ -178,8 +189,10 @@ export default function GeneralDrawer({
 
   if (!isOpen) return null;
 
-  const pctVocab =
-    vocabStats.total > 0 ? Math.round((vocabStats.mastered / vocabStats.total) * 100) : 0;
+  const pctVocabJpVi =
+    vocabStats.total > 0 ? Math.round((vocabStats.jpVi.mastered / vocabStats.total) * 100) : 0;
+  const pctVocabViJp =
+    vocabStats.total > 0 ? Math.round((vocabStats.viJp.mastered / vocabStats.total) * 100) : 0;
   const pctKanji =
     kanjiStats.total > 0
       ? Math.round(((kanjiStats.mastered + kanjiStats.review) / kanjiStats.total) * 100)
@@ -314,31 +327,61 @@ export default function GeneralDrawer({
               </div>
             ) : (
               <>
-                <div className="p-3.5 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--kb-text)]">
-                    <span>Tiến độ học thuộc ({level})</span>
-                    <span className="font-bold text-[var(--kb-green)]">{pctVocab}%</span>
+                <div className="p-3.5 bg-[var(--kb-green-soft)] border border-[var(--kb-border-strong)] rounded-2xl space-y-3">
+                  <div className="text-xs font-bold text-[var(--kb-text)]">
+                    Tiến độ học thuộc ({level}) · {vocabStats.total} từ
                   </div>
-                  <div className="w-full bg-[var(--kb-border)] h-2 rounded-full overflow-hidden flex">
-                    <div
-                      style={{ width: `${(vocabStats.mastered / vocabStats.total) * 100}%` }}
-                      className="bg-[var(--kb-green)] h-full transition-all duration-300"
-                    />
-                    <div
-                      style={{ width: `${(vocabStats.review / vocabStats.total) * 100}%` }}
-                      className="bg-[#d97706] h-full transition-all duration-300"
-                    />
+
+                  {/* Nhật → Việt */}
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--kb-text)]">
+                      <span>Nhật – Việt</span>
+                      <span className="font-bold text-[var(--kb-green)]">{pctVocabJpVi}%</span>
+                    </div>
+                    <div className="w-full bg-[var(--kb-border)] h-1.5 rounded-full overflow-hidden flex">
+                      <div
+                        style={{ width: `${(vocabStats.jpVi.mastered / vocabStats.total) * 100}%` }}
+                        className="bg-[var(--kb-green)] h-full transition-all duration-300"
+                      />
+                      <div
+                        style={{ width: `${(vocabStats.jpVi.review / vocabStats.total) * 100}%` }}
+                        className="bg-[#d97706] h-full transition-all duration-300"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-[var(--kb-muted)]">
+                      <span>
+                        Đã thuộc: <b className="text-[var(--kb-green)]">{vocabStats.jpVi.mastered}</b>
+                      </span>
+                      <span>
+                        Cần ôn: <b className="text-[var(--kb-warn-text)]">{vocabStats.jpVi.review}</b>
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-[var(--kb-muted)] pt-1">
-                    <span>
-                      Đã thuộc: <b className="text-[var(--kb-green)]">{vocabStats.mastered}</b>
-                    </span>
-                    <span>
-                      Cần ôn: <b className="text-[var(--kb-warn-text)]">{vocabStats.review}</b>
-                    </span>
-                    <span>
-                      Tổng: <b className="text-[var(--kb-text)]">{vocabStats.total}</b>
-                    </span>
+
+                  {/* Việt → Nhật */}
+                  <div className="space-y-1 pt-2 border-t border-[var(--kb-border)]">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--kb-text)]">
+                      <span>Việt – Nhật</span>
+                      <span className="font-bold text-[var(--kb-warn-text)]">{pctVocabViJp}%</span>
+                    </div>
+                    <div className="w-full bg-[var(--kb-border)] h-1.5 rounded-full overflow-hidden flex">
+                      <div
+                        style={{ width: `${(vocabStats.viJp.mastered / vocabStats.total) * 100}%` }}
+                        className="bg-[var(--kb-green)] h-full transition-all duration-300"
+                      />
+                      <div
+                        style={{ width: `${(vocabStats.viJp.review / vocabStats.total) * 100}%` }}
+                        className="bg-[#d97706] h-full transition-all duration-300"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-[var(--kb-muted)]">
+                      <span>
+                        Đã thuộc: <b className="text-[var(--kb-green)]">{vocabStats.viJp.mastered}</b>
+                      </span>
+                      <span>
+                        Cần ôn: <b className="text-[var(--kb-warn-text)]">{vocabStats.viJp.review}</b>
+                      </span>
+                    </div>
                   </div>
                 </div>
 

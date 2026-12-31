@@ -141,6 +141,7 @@ export default function VocabActivePractice({
         correct: ok,
         assisted: false,
         mode,
+        direction: effectiveDirection,
       }) || 0;
       setXpEarnedTotal((x) => x + gained);
       setResults((prev) => [...prev, { word: currentEntry.word, qObj: currentEntry, ok, assisted: false }]);
@@ -174,6 +175,7 @@ export default function VocabActivePractice({
         correct: exactMatch,
         assisted: usedHint,
         mode: 'typing',
+        direction: 'vi-jp',
       }) || 0;
     setXpEarnedTotal((x) => x + gained);
 
@@ -204,6 +206,7 @@ export default function VocabActivePractice({
       correct: false,
       assisted: true,
       mode: 'typing',
+      direction: 'vi-jp',
     });
     setTypingFeedback({
       ok: false,

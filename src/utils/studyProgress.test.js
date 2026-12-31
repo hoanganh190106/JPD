@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { parseHashRoute, buildHashRoute } from './hashRouter';
-import { updateVocabSrsEntry, getDueVocabIds, formatVocabNextReview } from './studyProgress';
+import {
+  updateVocabSrsEntry,
+  getDueVocabIds,
+  formatVocabNextReview,
+  getVocabSrsStorageKey,
+} from './studyProgress';
+import { getLevelData, getVocabStatusBaseKey } from '../data/levelRegistry';
 
 describe('hashRouter', () => {
   it('parses and builds vocabulary routes cleanly', () => {
@@ -60,5 +66,23 @@ describe('vocabulary SRS engine', () => {
 
     const dueLater = getDueVocabIds(afterWrong, [{ id: 42 }], {}, t0 + 11 * 60 * 1000);
     expect(dueLater).toEqual([42]);
+  });
+
+  it('uses completely separate storage keys for jp-vi and vi-jp directions across all levels', () => {
+    for (const lv of ['N5', 'N4', 'N3']) {
+      const data = getLevelData(lv);
+      const statusJpVi = getVocabStatusBaseKey(data, 'jp-vi');
+      const statusViJp = getVocabStatusBaseKey(data, 'vi-jp');
+      expect(statusJpVi).toBeTruthy();
+      expect(statusViJp).toBeTruthy();
+      expect(statusJpVi).not.toBe(statusViJp);
+      // jp-vi preserves legacy key so existing progress stays under Nhật - Việt
+      expect(statusJpVi).toBe(data.storageKeys.vocabStatus);
+
+      const srsJpVi = getVocabSrsStorageKey(lv, 'alice', 'jp-vi');
+      const srsViJp = getVocabSrsStorageKey(lv, 'alice', 'vi-jp');
+      expect(srsJpVi).not.toBe(srsViJp);
+      expect(srsJpVi).toBe(getVocabSrsStorageKey(lv, 'alice'));
+    }
   });
 });

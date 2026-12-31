@@ -16,6 +16,7 @@ export const LEVEL_REGISTRY = {
     },
     storageKeys: {
       vocabStatus: 'jpd133_vocab_status_v2',
+      vocabStatusViJp: 'jpd133_vocab_status_vi_jp_v2',
       vocabDirection: 'jpd133_vocab_direction_v1',
       vocabSession: 'jpd_vocab_session_n5_v1',
       kanjiStatus: 'jpd_kanji_n5_status_v1',
@@ -41,6 +42,7 @@ export const LEVEL_REGISTRY = {
     },
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n4',
+      vocabStatusViJp: 'jpd_vocab_status_n4_vi_jp',
       vocabDirection: 'jpd_vocab_direction_n4',
       vocabSession: 'jpd_vocab_session_n4_v1',
       kanjiStatus: 'jpd_kanji_status_n4',
@@ -66,6 +68,7 @@ export const LEVEL_REGISTRY = {
     },
     storageKeys: {
       vocabStatus: 'jpd_vocab_status_n3',
+      vocabStatusViJp: 'jpd_vocab_status_n3_vi_jp',
       vocabDirection: 'jpd_vocab_direction_n3',
       vocabSession: 'jpd_vocab_session_n3_v1',
       kanjiStatus: 'jpd_kanji_status_n3',
@@ -103,6 +106,13 @@ function normalizeLevel(level) {
 
 export function getLevelData(level) {
   return LEVEL_REGISTRY[normalizeLevel(level)];
+}
+
+export function getVocabStatusBaseKey(levelData, direction = 'jp-vi') {
+  if (direction === 'vi-jp') {
+    return levelData?.storageKeys?.vocabStatusViJp || `${levelData?.storageKeys?.vocabStatus}_vi_jp`;
+  }
+  return levelData?.storageKeys?.vocabStatus;
 }
 
 export function getCachedLevelVocabulary(level) {
