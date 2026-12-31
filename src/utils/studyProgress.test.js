@@ -1,0 +1,46 @@
+import { describe, it, expect } from 'vitest';
+import { parseHashRoute, buildHashRoute } from './hashRouter';
+import { updateVocabSrsEntry, getDueVocabIds, formatVocabNextReview } from './studyProgress';
+
+describe('hashRouter', () => {
+  it('parses and builds vocabulary routes cleanly', () => {
+    const parsed = parseHashRoute('#/vocab/N5/6/quiz');
+    expect(parsed).toEqual({
+      tab: 'vocabulary',
+      level: 'N5',
+      lesson: '6',
+      studyMode: 'quiz',
+    });
+
+    expect(buildHashRoute({ tab: 'vocabulary', level: 'N4', lesson: '3', studyMode: 'listen' })).toBe(
+      '#/vocab/N4/3/listen'
+    );
+  });
+
+  it('parses kanji and ai-lookup routes', () => {
+    expect(parseHashRoute('#/kanji/N3/exam')).toEqual({
+      tab: 'kanji',
+      level: 'N3',
+      kanjiSubTab: 'exam',
+    });
+    expect(parseHashRoute('#/ai-lookup')).toEqual({ tab: 'ai-lookup' });
+  });
+});
+
+describe('vocabulary SRS engine', () => {
+  it('advances SRS stage on clean correct answers and resets to 10m on wrong/review', () => {
+    const t0 = 1_700_000_000_000;
+    const afterOk1 = updateVocabSrsEntry({}, 42, { correct: true, assisted: false }, t0);
+    expect(afterOk1['42'].stage).toBe(0);
+    expect(afterOk1['42'].okCount).toBe(1);
+    expect(afterOk1['42'].dueAt).toBeGreaterThan(t0);
+
+    const afterWrong = updateVocabSrsEntry(afterOk1, 42, { correct: false, assisted: false }, t0);
+    expect(afterWrong['42'].stage).toBe(0);
+    expect(afterWrong['42'].dueAt).toBe(t0 + 10 * 60 * 1000);
+    expect(formatVocabNextReview(afterWrong['42'], t0)).toBe('Ôn sau 10p');
+
+    const dueLater = getDueVocabIds(afterWrong, [{ id: 42 }], {}, t0 + 11 * 60 * 1000);
+    expect(dueLater).toEqual([42]);
+  });
+});

@@ -234,7 +234,7 @@
     "lesson": 1,
     "topic": "私の名前・国・仕事",
     "word_jp": "お国はどちらですか。",
-    "reading": "",
+    "reading": "おくにはどちらですか。",
     "meaning_vi": "Đất nước của bạn là nước nào?",
     "example_jp": "",
     "example_vi": ""
@@ -254,7 +254,7 @@
     "lesson": 1,
     "topic": "私の名前・国・仕事",
     "word_jp": "（どうぞ）よろしくお願いします。",
-    "reading": "",
+    "reading": "（どうぞ）よろしくおねがいします。",
     "meaning_vi": "Rất mong nhận được sự giúp đỡ của bạn",
     "example_jp": "",
     "example_vi": ""
@@ -494,7 +494,7 @@
     "lesson": 1,
     "topic": "私の趣味",
     "word_jp": "私の趣味は料理です。",
-    "reading": "",
+    "reading": "わたしのしゅみはりょうりです。",
     "meaning_vi": "Sở thích của tôi là nấu ăn.",
     "example_jp": "",
     "example_vi": ""
@@ -644,7 +644,7 @@
     "lesson": 2,
     "topic": "どこですか",
     "word_jp": "１００円ショップ",
-    "reading": "",
+    "reading": "ひゃくえんショップ",
     "meaning_vi": "Cửa hàng 100 Yên",
     "example_jp": "",
     "example_vi": ""
@@ -1104,7 +1104,7 @@
     "lesson": 2,
     "topic": "レストラン",
     "word_jp": "これは魚の料理です。",
-    "reading": "",
+    "reading": "これはさかなのりょうりです。",
     "meaning_vi": "Đây là món ăn cá.",
     "example_jp": "",
     "example_vi": ""
@@ -1164,7 +1164,7 @@
     "lesson": 2,
     "topic": "レストラン",
     "word_jp": "ご飯を２つください。",
-    "reading": "",
+    "reading": "ごはんをふたつください。",
     "meaning_vi": "Cho tôi 2 bát/xuất cơm.",
     "example_jp": "",
     "example_vi": ""
@@ -1324,7 +1324,7 @@
     "lesson": 2,
     "topic": "レストラン",
     "word_jp": "注文をお願いします",
-    "reading": "",
+    "reading": "ちゅうもんをおねがいします",
     "meaning_vi": "Cho tôi gọi đồ.",
     "example_jp": "",
     "example_vi": ""
@@ -1494,7 +1494,7 @@
     "lesson": 3,
     "topic": "何時までですか",
     "word_jp": "今、９時２０分です。",
-    "reading": "",
+    "reading": "いま、くじにじゅっぷんです。",
     "meaning_vi": "Bây giờ là 9 giờ 20 phút.",
     "example_jp": "",
     "example_vi": ""
@@ -1743,7 +1743,7 @@
     "id": 175,
     "lesson": 3,
     "topic": "私のスケジュール",
-    "word_jp": "ゴールデンウイーク",
+    "word_jp": "ゴールデンウィーク",
     "reading": "",
     "meaning_vi": "Tuần lễ vàng",
     "example_jp": "",
@@ -1837,7 +1837,7 @@
     "reading": "",
     "meaning_vi": "Hay quá nhỉ!",
     "example_jp": "A: 夏休み、北海道へ行きます。 / B : いいですね。",
-    "example_vi": ""
+    "example_vi": "A: Kỳ nghỉ hè tôi sẽ đi Hokkaido. / B: Hay quá nhỉ!"
   },
   {
     "id": 185,
@@ -2065,7 +2065,7 @@
     "topic": "どんな毎日？",
     "word_jp": "何も",
     "reading": "なにも",
-    "meaning_vi": "Cái gì cũng …",
+    "meaning_vi": "Không gì cả (+ thể phủ định)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -2075,7 +2075,7 @@
     "topic": "どんな毎日？",
     "word_jp": "どこ（へ）も",
     "reading": "",
-    "meaning_vi": "Đâu cũng …",
+    "meaning_vi": "Không đi đâu cả (+ thể phủ định)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -2304,7 +2304,7 @@
     "lesson": 4,
     "topic": "どこ？",
     "word_jp": "うちから学校まで２０分です。",
-    "reading": "",
+    "reading": "うちからがっこうまでにじゅっぷんです。",
     "meaning_vi": "Từ nhà đến trường mất 20 phút",
     "example_jp": "",
     "example_vi": ""
@@ -2464,7 +2464,7 @@
     "lesson": 4,
     "topic": "どんなところ？",
     "word_jp": "箱根に温泉があります。",
-    "reading": "",
+    "reading": "はこねにおんせんがあります。",
     "meaning_vi": "Ở Hakone có suối nước nóng",
     "example_jp": "",
     "example_vi": ""
@@ -2554,7 +2554,7 @@
     "lesson": 4,
     "topic": "どんなところ？",
     "word_jp": "富士山は高いです。",
-    "reading": "",
+    "reading": "ふじさんはたかいです。",
     "meaning_vi": "Núi Phú Sỹ cao",
     "example_jp": "",
     "example_vi": ""
@@ -2834,8 +2834,8 @@
     "lesson": 4,
     "topic": "季節・料理",
     "word_jp": "私の国は夏、あまり暑くないです。",
-    "reading": "",
-    "meaning_vi": "Đất nước tôi vào mùa hè không lạnh lắm",
+    "reading": "わたしのくにはなつ、あまりあつくないです。",
+    "meaning_vi": "Đất nước tôi vào mùa hè không nóng lắm.",
     "example_jp": "",
     "example_vi": ""
   },
@@ -3224,7 +3224,7 @@
     "lesson": 5,
     "topic": "休みの後で",
     "word_jp": "温泉に入ります。",
-    "reading": "",
+    "reading": "おんせんにはいります。",
     "meaning_vi": "Tắm suối nước nóng",
     "example_jp": "",
     "example_vi": ""
@@ -3274,8 +3274,8 @@
     "lesson": 5,
     "topic": "休みの後で",
     "word_jp": "パソコンは高かったです。",
-    "reading": "",
-    "meaning_vi": "Máy tính đắt",
+    "reading": "パソコンはたかかったです。",
+    "meaning_vi": "Máy tính đã đắt.",
     "example_jp": "",
     "example_vi": ""
   },
@@ -3664,7 +3664,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "今晩、用事があります。",
-    "reading": "",
+    "reading": "こんばん、ようじがあります。",
     "meaning_vi": "Tối nay tôi có việc bận",
     "example_jp": "",
     "example_vi": ""
@@ -3674,7 +3674,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "横浜で野球の試合があります。",
-    "reading": "",
+    "reading": "よこはまでやきゅうのしあいがあります。",
     "meaning_vi": "Có trận đấu bóng chày ở Yokohama",
     "example_jp": "",
     "example_vi": ""
@@ -3684,7 +3684,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "チケットが２枚あります。",
-    "reading": "",
+    "reading": "チケットがにまいあります。",
     "meaning_vi": "Tôi có 2 vé",
     "example_jp": "",
     "example_vi": ""
@@ -3724,7 +3724,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "Ａ： 一緒に映画を見に行きませんか。",
-    "reading": "",
+    "reading": "Ａ： いっしょにえいがをみにいきませんか。",
     "meaning_vi": "Đi xem phim với tôi đi!",
     "example_jp": "",
     "example_vi": ""
@@ -3734,7 +3734,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "Ｂ： いいですね。行きましょう。",
-    "reading": "",
+    "reading": "Ｂ： いいですね。いきましょう。",
     "meaning_vi": "Hay đấy. Chúng ta cùng đi!",
     "example_jp": "",
     "example_vi": ""
@@ -3754,8 +3754,8 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "ああ、日曜日はちょっと…",
-    "reading": "",
-    "meaning_vi": "A, thứ 7 thì không được",
+    "reading": "ああ、にちようびはちょっと…",
+    "meaning_vi": "À, Chủ nhật thì không được rồi…",
     "example_jp": "",
     "example_vi": ""
   },
@@ -3774,7 +3774,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "Ａ： 今晩一緒にご飯を食べませんか。",
-    "reading": "",
+    "reading": "Ａ： こんばんいっしょにごはんをたべませんか。",
     "meaning_vi": "Tối nay đi ăn với tôi đi!",
     "example_jp": "",
     "example_vi": ""
@@ -3784,7 +3784,7 @@
     "lesson": 6,
     "topic": "一緒に行きませんか",
     "word_jp": "Ｂ： すみません。今晩はちょっと…",
-    "reading": "",
+    "reading": "Ｂ： すみません。こんばんはちょっと…",
     "meaning_vi": "Xin lỗi, tối nay thì không được rồi",
     "example_jp": "",
     "example_vi": ""
@@ -3855,7 +3855,7 @@
     "topic": "どちらがいいですか。",
     "word_jp": "食べ放題",
     "reading": "たべほうだい",
-    "meaning_vi": "Ăn buffe",
+    "meaning_vi": "Ăn buffet, ăn thỏa thích",
     "example_jp": "",
     "example_vi": ""
   },
@@ -4324,8 +4324,8 @@
     "lesson": 7,
     "topic": "道がわかりません",
     "word_jp": "私は本屋の中にいます。",
-    "reading": "",
-    "meaning_vi": "Tôi ở hiệu sách.",
+    "reading": "わたしはほんやのなかにいます。",
+    "meaning_vi": "Tôi ở trong hiệu sách.",
     "example_jp": "",
     "example_vi": ""
   },
@@ -4505,7 +4505,7 @@
     "topic": "パーティーの準備",
     "word_jp": "洗います［洗う］",
     "reading": "あらいます",
-    "meaning_vi": "Giặt, rửa, tắm",
+    "meaning_vi": "Rửa, giặt",
     "example_jp": "",
     "example_vi": ""
   },
@@ -4554,7 +4554,7 @@
     "lesson": 7,
     "topic": "パーティーの準備",
     "word_jp": "パクさんに電話番号を聞きます。",
-    "reading": "",
+    "reading": "パクさんにでんわばんごうをききます。",
     "meaning_vi": "Tôi hỏi anh Pak số điện thoại.",
     "example_jp": "",
     "example_vi": ""
@@ -4634,7 +4634,7 @@
     "lesson": 7,
     "topic": "パーティーの準備",
     "word_jp": "冷蔵庫からジュースを出します。",
-    "reading": "",
+    "reading": "れいぞうこからジュースをだします。",
     "meaning_vi": "Tôi lấy nước trái cây từ tủ lạnh",
     "example_jp": "",
     "example_vi": ""
@@ -4864,7 +4864,7 @@
     "lesson": 7,
     "topic": "みんなで楽しいパーティー",
     "word_jp": "友達に電話をかけます。",
-    "reading": "",
+    "reading": "ともだちにでんわをかけます。",
     "meaning_vi": "Tôi gọi điện cho bạn tôi",
     "example_jp": "",
     "example_vi": ""
@@ -4915,7 +4915,7 @@
     "topic": "家族・友達",
     "word_jp": "兄弟",
     "reading": "きょうだい",
-    "meaning_vi": "Anh chị (của mình)",
+    "meaning_vi": "Anh chị em (của mình)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -5184,7 +5184,7 @@
     "lesson": 8,
     "topic": "家族・友達",
     "word_jp": "私は弟がいます。",
-    "reading": "",
+    "reading": "わたしはおとうとがいます。",
     "meaning_vi": "Tôi có em trai.",
     "example_jp": "",
     "example_vi": ""
@@ -5445,7 +5445,7 @@
     "topic": "こんな人",
     "word_jp": "まじめ（な）",
     "reading": "",
-    "meaning_vi": "Chăm chỉ, cần mẫn",
+    "meaning_vi": "Nghiêm túc, chăm chỉ",
     "example_jp": "",
     "example_vi": ""
   },
@@ -5484,7 +5484,7 @@
     "lesson": 8,
     "topic": "プレゼント",
     "word_jp": "友達の誕生日にカードを送ります。",
-    "reading": "",
+    "reading": "ともだちのたんじょうびにカードをおくります。",
     "meaning_vi": "Tôi gửi thiệp mừng cho bạn tôi vào ngày sinh nhật.",
     "example_jp": "",
     "example_vi": ""
@@ -5984,7 +5984,7 @@
     "lesson": 9,
     "topic": "いろいろな趣味",
     "word_jp": "私はよく映画を見ます。",
-    "reading": "",
+    "reading": "わたしはよくえいがをみます。",
     "meaning_vi": "Tôi thường xem phim.",
     "example_jp": "",
     "example_vi": ""
@@ -6014,7 +6014,7 @@
     "lesson": 9,
     "topic": "いろいろな趣味",
     "word_jp": "あまりテレビを見ません。",
-    "reading": "",
+    "reading": "あまりテレビをみません。",
     "meaning_vi": "Tôi không xem ti vi nhiều lắm.",
     "example_jp": "",
     "example_vi": ""
@@ -6085,7 +6085,7 @@
     "topic": "できること・できないこと",
     "word_jp": "ダイビング",
     "reading": "",
-    "meaning_vi": "Sự lặn xuống, lao xuống",
+    "meaning_vi": "Lặn biển (scuba diving)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -6104,7 +6104,7 @@
     "lesson": 9,
     "topic": "できること・できないこと",
     "word_jp": "～クラブ（例：ダンスクラブ）",
-    "reading": "",
+    "reading": "～クラブ（れい：ダンスクラブ）",
     "meaning_vi": "Câu lạc bộ ～ (Vd: câu lạc bộ khiêu vũ)",
     "example_jp": "",
     "example_vi": ""
@@ -6114,7 +6114,7 @@
     "lesson": 9,
     "topic": "できること・できないこと",
     "word_jp": "～教室（例：書道教室）",
-    "reading": "きょうしつ",
+    "reading": "～きょうしつ（れい：しょどうきょうしつ）",
     "meaning_vi": "Lớp học ～ (Vd: lớp học thư pháp)",
     "example_jp": "",
     "example_vi": ""
@@ -6154,7 +6154,7 @@
     "lesson": 9,
     "topic": "できること・できないこと",
     "word_jp": "ダンスクラブに入ります。",
-    "reading": "",
+    "reading": "ダンスクラブにはいります。",
     "meaning_vi": "Tham gia câu lạc bộ khiêu vũ",
     "example_jp": "",
     "example_vi": ""
@@ -6165,7 +6165,7 @@
     "topic": "できること・できないこと",
     "word_jp": "申し込みます［申し込む］",
     "reading": "もうしこみます",
-    "meaning_vi": "Xin, thỉnh cầu,đăng ký",
+    "meaning_vi": "Đăng ký, xin",
     "example_jp": "",
     "example_vi": ""
   },
@@ -6254,7 +6254,7 @@
     "lesson": 9,
     "topic": "楽しい週末",
     "word_jp": "図書館のカードを作ります。",
-    "reading": "",
+    "reading": "としょかんのカードをつくります。",
     "meaning_vi": "Tôi sẽ làm thẻ thư viện.",
     "example_jp": "",
     "example_vi": ""
@@ -6485,7 +6485,7 @@
     "topic": "集合",
     "word_jp": "探します［探す］",
     "reading": "さがします",
-    "meaning_vi": "Tìm kiếm/Tìm",
+    "meaning_vi": "Tìm kiếm, tìm",
     "example_jp": "",
     "example_vi": ""
   },
@@ -6504,7 +6504,7 @@
     "lesson": 10,
     "topic": "集合",
     "word_jp": "薬を飲みます。",
-    "reading": "",
+    "reading": "くすりをのみます。",
     "meaning_vi": "Uống thuốc",
     "example_jp": "",
     "example_vi": ""
@@ -6684,7 +6684,7 @@
     "lesson": 10,
     "topic": "いろいろな注意",
     "word_jp": "（お）土産",
-    "reading": "おみやげ",
+    "reading": "（お）みやげ",
     "meaning_vi": "Quà (lưu niệm)",
     "example_jp": "",
     "example_vi": ""
@@ -6695,7 +6695,7 @@
     "topic": "いろいろな注意",
     "word_jp": "押します［押す］",
     "reading": "おします",
-    "meaning_vi": "Ấn/ Đẩy,chen lấn, xô đẩy",
+    "meaning_vi": "Ấn, đẩy",
     "example_jp": "",
     "example_vi": ""
   },
@@ -6744,7 +6744,7 @@
     "lesson": 10,
     "topic": "いろいろな注意",
     "word_jp": "教室に入ります。",
-    "reading": "",
+    "reading": "きょうしつにはいります。",
     "meaning_vi": "Vào phòng học",
     "example_jp": "",
     "example_vi": ""
@@ -6845,7 +6845,7 @@
     "topic": "動物園で",
     "word_jp": "コアラ",
     "reading": "",
-    "meaning_vi": "Con gấu Kao-la",
+    "meaning_vi": "Con gấu túi Koala",
     "example_jp": "",
     "example_vi": ""
   },
@@ -7003,7 +7003,7 @@
     "id": 701,
     "lesson": 10,
     "topic": "動物園で",
-    "word_jp": "なります「なる」",
+    "word_jp": "なります［なる］",
     "reading": "",
     "meaning_vi": "Trở nên/ Trở thành",
     "example_jp": "",
@@ -7024,7 +7024,7 @@
     "lesson": 10,
     "topic": "動物園で",
     "word_jp": "あそこのベンチで休みましょう。",
-    "reading": "",
+    "reading": "あそこのベンチでやすみましょう。",
     "meaning_vi": "Cùng nghỉ ở ghế băng kia nào!",
     "example_jp": "",
     "example_vi": ""
@@ -7063,7 +7063,7 @@
     "id": 707,
     "lesson": 10,
     "topic": "動物園で",
-    "word_jp": "疲れます「疲れる」",
+    "word_jp": "疲れます［疲れる］",
     "reading": "つかれます",
     "meaning_vi": "Mệt",
     "example_jp": "",
@@ -7294,7 +7294,7 @@
     "lesson": 11,
     "topic": "今の生活",
     "word_jp": "学校を休みます。",
-    "reading": "",
+    "reading": "がっこうをやすみます。",
     "meaning_vi": "Nghỉ học",
     "example_jp": "",
     "example_vi": ""
@@ -7355,7 +7355,7 @@
     "topic": "今の生活",
     "word_jp": "たいてい",
     "reading": "",
-    "meaning_vi": "Đại để/ Đại khái",
+    "meaning_vi": "Thông thường, đại khái",
     "example_jp": "",
     "example_vi": ""
   },
@@ -7365,7 +7365,7 @@
     "topic": "今の生活",
     "word_jp": "なかなか",
     "reading": "",
-    "meaning_vi": "Mãi mà",
+    "meaning_vi": "Mãi mà (không) / Khá là",
     "example_jp": "",
     "example_vi": ""
   },
@@ -7645,7 +7645,7 @@
     "topic": "体の調子",
     "word_jp": "熱",
     "reading": "ねつ",
-    "meaning_vi": "Nhiệt",
+    "meaning_vi": "Sốt, nhiệt độ",
     "example_jp": "",
     "example_vi": ""
   },
@@ -7694,7 +7694,7 @@
     "lesson": 12,
     "topic": "体の調子",
     "word_jp": "～度",
-    "reading": "ど",
+    "reading": "～ど",
     "meaning_vi": "~độ",
     "example_jp": "",
     "example_vi": ""
@@ -7945,7 +7945,7 @@
     "topic": "アドバイス",
     "word_jp": "できるだけ",
     "reading": "",
-    "meaning_vi": "Cố gắng",
+    "meaning_vi": "Hết mức có thể",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8004,7 +8004,7 @@
     "lesson": 12,
     "topic": "病院で",
     "word_jp": "（お）風呂",
-    "reading": "ふろ",
+    "reading": "（お）ふろ",
     "meaning_vi": "Bồn tắm",
     "example_jp": "",
     "example_vi": ""
@@ -8205,7 +8205,7 @@
     "topic": "経験から",
     "word_jp": "１回も",
     "reading": "いっかいも",
-    "meaning_vi": "Một lần cũng",
+    "meaning_vi": "Chưa từng một lần nào (+ thể phủ định)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8244,7 +8244,7 @@
     "lesson": 13,
     "topic": "おすすめします",
     "word_jp": "（お）店",
-    "reading": "みせ",
+    "reading": "（お）みせ",
     "meaning_vi": "Cửa hàng",
     "example_jp": "",
     "example_vi": ""
@@ -8345,7 +8345,7 @@
     "topic": "おすすめします",
     "word_jp": "人気",
     "reading": "にんき",
-    "meaning_vi": "Hâm mộ",
+    "meaning_vi": "Được ưa chuộng, nổi tiếng",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8385,7 +8385,7 @@
     "topic": "おすすめします",
     "word_jp": "はきます［はく］",
     "reading": "",
-    "meaning_vi": "Đi (giầy)",
+    "meaning_vi": "Mặc (quần, váy), đi (giày, tất)",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8463,7 +8463,7 @@
     "id": 847,
     "lesson": 13,
     "topic": "おすすめします",
-    "word_jp": "新鮮(な)",
+    "word_jp": "新鮮（な）",
     "reading": "しんせん",
     "meaning_vi": "Tươi",
     "example_jp": "",
@@ -8565,7 +8565,7 @@
     "topic": "初めて見た！ 初めて聞いた！",
     "word_jp": "うどん",
     "reading": "",
-    "meaning_vi": "Mì ư-đôn",
+    "meaning_vi": "Mì udon",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8575,7 +8575,7 @@
     "topic": "初めて見た！ 初めて聞いた！",
     "word_jp": "そば",
     "reading": "",
-    "meaning_vi": "Mì sô-ba",
+    "meaning_vi": "Mì soba",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8624,8 +8624,8 @@
     "lesson": 14,
     "topic": "初めて見た！ 初めて聞いた！",
     "word_jp": "（お）釣り",
-    "reading": "つり",
-    "meaning_vi": "Tiền lẻ",
+    "reading": "（お）つり",
+    "meaning_vi": "Tiền thừa, tiền thối lại",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8695,7 +8695,7 @@
     "topic": "初めて見た！ 初めて聞いた！",
     "word_jp": "ボタン",
     "reading": "",
-    "meaning_vi": "Cái cúc",
+    "meaning_vi": "Nút bấm, cái cúc",
     "example_jp": "",
     "example_vi": ""
   },
@@ -8704,7 +8704,7 @@
     "lesson": 14,
     "topic": "初めて見た！ 初めて聞いた！",
     "word_jp": "（お）湯",
-    "reading": "ゆ",
+    "reading": "（お）ゆ",
     "meaning_vi": "Nước nóng",
     "example_jp": "",
     "example_vi": ""
@@ -8777,7 +8777,7 @@
     "reading": "でます",
     "meaning_vi": "Ra",
     "example_jp": "お釣りが出ます。",
-    "example_vi": "Có tiền lẻ trả lại."
+    "example_vi": "Có tiền thừa trả lại."
   },
   {
     "id": 879,
@@ -9274,7 +9274,7 @@
     "lesson": 15,
     "topic": "これ、知ってる？",
     "word_jp": "～大会（例：花火大会）",
-    "reading": "たいかい",
+    "reading": "～たいかい（れい：はなびたいかい）",
     "meaning_vi": "Buổi~ (ví dụ: buổi bắn pháo hoa)",
     "example_jp": "",
     "example_vi": ""
@@ -9584,7 +9584,7 @@
     "lesson": 15,
     "topic": "雑誌を見て町へ",
     "word_jp": "～引き（例：10パーセント引き）",
-    "reading": "～びき",
+    "reading": "～びき（れい：10パーセントびき）",
     "meaning_vi": "Giảm (ví dụ: giảm 10%)",
     "example_jp": "",
     "example_vi": ""
