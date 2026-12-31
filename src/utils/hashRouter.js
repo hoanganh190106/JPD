@@ -2,6 +2,7 @@ import { LEVELS } from '../data/levelRegistry';
 
 const VALID_TABS = new Set(['vocabulary', 'kanji', 'ai-lookup']);
 const VALID_VOCAB_MODES = new Set(['flashcard', 'quiz', 'listen', 'typing']);
+const VALID_FLASHCARD_DIRS = new Set(['vi-jp', 'jp-vi']);
 const VALID_KANJI_SUBTABS = new Set([
   'home',
   'learn',
@@ -13,10 +14,19 @@ const VALID_KANJI_SUBTABS = new Set([
   'progress',
 ]);
 
+function normalizeFlashcardDir(rawDir) {
+  const dir = String(rawDir || '').toLowerCase();
+  if (dir === 'vi-jp' || dir === 'vi-ja') return 'vi-jp';
+  if (dir === 'jp-vi' || dir === 'ja-vi') return 'jp-vi';
+  return null;
+}
+
 /**
  * Parse window.location.hash into structured app route state.
  * Supported hash formats (100% compatible with GitHub Pages /JPD/):
- *   #/vocabulary/N5/6/flashcard  (or shorthand #/vocab/N5/6/quiz)
+ *   #/vocabulary/N5/6/flashcard           (danh sách bộ thẻ)
+ *   #/vocab/N5/6/flashcard/vi-jp          (trang học flashcard Việt - Nhật)
+ *   #/vocab/N5/6/flashcard/jp-vi          (trang học flashcard Nhật - Việt)
  *   #/kanji/N5/learn
  *   #/ai-lookup
  */
@@ -42,7 +52,10 @@ export function parseHashRoute(hashStr = typeof window !== 'undefined' ? window.
     const lesson = parts[2] || null;
     const rawMode = (parts[3] || '').toLowerCase();
     const studyMode = VALID_VOCAB_MODES.has(rawMode) ? rawMode : null;
-    return { tab: 'vocabulary', level, lesson, studyMode };
+    const flashcardDir = studyMode === 'flashcard' ? normalizeFlashcardDir(parts[4]) : null;
+    return flashcardDir
+      ? { tab: 'vocabulary', level, lesson, studyMode, flashcardDir }
+      : { tab: 'vocabulary', level, lesson, studyMode };
   }
 
   // tab === 'kanji'
@@ -56,6 +69,7 @@ export function buildHashRoute({
   level = 'N5',
   lesson = 'all',
   studyMode = 'flashcard',
+  flashcardDir = null,
   kanjiSubTab = 'learn',
 }) {
   if (tab === 'ai-lookup') {
@@ -67,6 +81,9 @@ export function buildHashRoute({
   }
   const mode = VALID_VOCAB_MODES.has(studyMode) ? studyMode : 'flashcard';
   const safeLesson = encodeURIComponent(String(lesson || 'all'));
+  if (mode === 'flashcard' && flashcardDir && VALID_FLASHCARD_DIRS.has(flashcardDir)) {
+    return `#/vocab/${level}/${safeLesson}/flashcard/${flashcardDir}`;
+  }
   return `#/vocab/${level}/${safeLesson}/${mode}`;
 }
 

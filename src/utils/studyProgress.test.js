@@ -15,6 +15,24 @@ describe('hashRouter', () => {
     expect(buildHashRoute({ tab: 'vocabulary', level: 'N4', lesson: '3', studyMode: 'listen' })).toBe(
       '#/vocab/N4/3/listen'
     );
+
+    expect(parseHashRoute('#/vocab/N5/11/flashcard/vi-jp')).toEqual({
+      tab: 'vocabulary',
+      level: 'N5',
+      lesson: '11',
+      studyMode: 'flashcard',
+      flashcardDir: 'vi-jp',
+    });
+
+    expect(
+      buildHashRoute({
+        tab: 'vocabulary',
+        level: 'N5',
+        lesson: '11',
+        studyMode: 'flashcard',
+        flashcardDir: 'jp-vi',
+      })
+    ).toBe('#/vocab/N5/11/flashcard/jp-vi');
   });
 
   it('parses kanji and ai-lookup routes', () => {

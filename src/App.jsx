@@ -56,6 +56,7 @@ export default function App() {
   const [vocabRoute, setVocabRoute] = useState(() => ({
     lesson: initialHash?.lesson || null,
     studyMode: initialHash?.studyMode || null,
+    flashcardDir: initialHash?.flashcardDir || null,
   }));
   const [externalRouteEpoch, setExternalRouteEpoch] = useState(0);
 
@@ -65,6 +66,7 @@ export default function App() {
     level,
     lesson: vocabRoute.lesson || 'all',
     studyMode: vocabRoute.studyMode || 'flashcard',
+    flashcardDir: vocabRoute.flashcardDir || null,
     kanjiSubTab,
   });
 
@@ -116,6 +118,7 @@ export default function App() {
         setVocabRoute({
           lesson: parsed.lesson || 'all',
           studyMode: parsed.studyMode || 'flashcard',
+          flashcardDir: parsed.flashcardDir || null,
         });
         setExternalRouteEpoch((n) => n + 1);
       }
@@ -144,8 +147,8 @@ export default function App() {
   const setLevel = useCallback(
     (nextLv) => {
       setLevelState(nextLv);
-      setVocabRoute({ lesson: null, studyMode: null });
-      pushRoute({ level: nextLv }, false);
+      setVocabRoute({ lesson: null, studyMode: null, flashcardDir: null });
+      pushRoute({ level: nextLv, flashcardDir: null }, false);
     },
     [pushRoute]
   );
@@ -159,16 +162,17 @@ export default function App() {
   );
 
   const handleVocabRouteChange = useCallback(
-    ({ lesson, studyMode }) => {
+    ({ lesson, studyMode, flashcardDir = null, pushHistory = false }) => {
       latestRouteRef.current = {
         ...latestRouteRef.current,
         lesson: lesson || 'all',
         studyMode: studyMode || 'flashcard',
+        flashcardDir: studyMode === 'flashcard' ? flashcardDir : null,
       };
       if (latestRouteRef.current.tab === 'vocabulary') {
         const h = buildHashRoute(latestRouteRef.current);
         lastWrittenHashRef.current = h;
-        syncHashRoute(latestRouteRef.current, { replace: true });
+        syncHashRoute(latestRouteRef.current, { replace: !pushHistory });
       }
     },
     []
@@ -287,6 +291,7 @@ export default function App() {
                 username={currentUser.username}
                 routeLesson={vocabRoute.lesson}
                 routeStudyMode={vocabRoute.studyMode}
+                routeFlashcardDir={vocabRoute.flashcardDir}
                 onRouteChange={handleVocabRouteChange}
                 onSwitchToN5={handleSwitchToN5}
                 showFurigana={showFurigana}
