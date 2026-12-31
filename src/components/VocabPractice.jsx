@@ -1268,11 +1268,11 @@ export default function VocabPractice({
             ))}
           </select>
 
-          {/* Horizontal Scrollable Pill Strip with visible pill scrollbar + drag/wheel scroll */}
+          {/* Horizontal Scrollable Pill Strip with always-visible draggable pill scrollbar */}
           <HorizontalScrollStrip
             activeKey={`${level}-${selectedLesson}`}
             ariaLabel="Danh sách bài học"
-            className="flex items-center gap-1.5 pt-0.5 pb-2.5 flex-1 min-w-0"
+            className="flex items-center gap-1.5 py-0.5"
           >
             <button
               type="button"

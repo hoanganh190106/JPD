@@ -262,59 +262,6 @@
   display: none;
 }
 
-/* Horizontal pill scrollbar (always visible & easy to drag on desktop/mobile) */
-.jpd-h-scrollbar {
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-.jpd-h-scrollbar::-webkit-scrollbar {
-  height: 8px;
-}
-.jpd-h-scrollbar::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.jpd-h-scrollbar::-webkit-scrollbar-track {
-  background: rgba(35, 62, 53, 0.07);
-  border-radius: 9999px;
-}
-.jpd-h-scrollbar::-webkit-scrollbar-thumb {
-  background: #bcc4ba;
-  border-radius: 9999px;
-  cursor: grab;
-  transition: background-color 0.15s ease;
-}
-.jpd-h-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #94a292;
-}
-.jpd-h-scrollbar::-webkit-scrollbar-thumb:active {
-  background: var(--kb-green);
-  cursor: grabbing;
-}
-.dark .jpd-h-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.07);
-}
-.dark .jpd-h-scrollbar::-webkit-scrollbar-thumb {
-  background: #415c51;
-}
-.dark .jpd-h-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #577b6c;
-}
-.dark .jpd-h-scrollbar::-webkit-scrollbar-thumb:active {
-  background: var(--kb-green);
-}
-@supports not selector(::-webkit-scrollbar) {
-  .jpd-h-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: #bcc4ba rgba(35, 62, 53, 0.07);
-  }
-  .dark .jpd-h-scrollbar {
-    scrollbar-color: #415c51 rgba(255, 255, 255, 0.07);
-  }
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
