@@ -58,6 +58,7 @@ import {
   getDueVocabIds,
   awardVocabStudyXp,
 } from '../utils/studyProgress';
+import { POS_SCOPES, isPosScope, getPosScopeMeta, inferWordPos } from '../utils/vocabPos';
 
 const KANJI_CHAR_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf々]/;
 
@@ -300,6 +301,16 @@ export default function VocabPractice({
     [vocabData, deletedIds, editedMap]
   );
 
+  const posCounts = useMemo(() => {
+    const allPool = customVocab.length > 0 ? [...customVocab, ...activeBaseVocab] : activeBaseVocab;
+    const counts = { noun: 0, adj: 0, verb: 0 };
+    for (const item of allPool) {
+      const p = inferWordPos(item);
+      if (p in counts) counts[p]++;
+    }
+    return counts;
+  }, [activeBaseVocab, customVocab]);
+
   // Filter words for a specific lesson target with current search/kanji/review filters
   const getWordsForLesson = useCallback(
     (lessonKey, { applyReviewFilter = false, applySearch = true, direction = null } = {}) => {
@@ -309,6 +320,10 @@ export default function VocabPractice({
         list = customVocab;
       } else if (lessonKey === 'all') {
         list = customVocab.length > 0 ? [...customVocab, ...activeBaseVocab] : activeBaseVocab;
+      } else if (isPosScope(lessonKey)) {
+        const allPool =
+          customVocab.length > 0 ? [...customVocab, ...activeBaseVocab] : activeBaseVocab;
+        list = allPool.filter((item) => inferWordPos(item) === lessonKey);
       } else {
         const lessonNum = Number(lessonKey);
         list = list.filter((item) => item.lesson === lessonNum);
@@ -457,6 +472,11 @@ export default function VocabPractice({
       return buildDeckGroup('custom', 'Từ vựng tự thêm');
     }
 
+    const posMeta = getPosScopeMeta(selectedLesson);
+    if (posMeta) {
+      return buildDeckGroup(posMeta.key, `${posMeta.fullLabel} ${level}`);
+    }
+
     if (selectedLesson !== 'all') {
       return buildDeckGroup(selectedLesson, `Bài ${selectedLesson}`);
     }
@@ -466,6 +486,7 @@ export default function VocabPractice({
   }, [
     selectedLesson,
     lessonRangeLabel,
+    level,
     getWordsForLesson,
     filterReviewOnly,
     vocabStatusByDir,
@@ -747,12 +768,15 @@ export default function VocabPractice({
       applySearch: true,
       direction: activeFlashcard.direction,
     });
+    const posMeta = getPosScopeMeta(activeFlashcard.lesson);
     const lessonLabel =
       activeFlashcard.lesson === 'all'
         ? `Tất cả (${lessonRangeLabel})`
         : activeFlashcard.lesson === 'custom'
           ? 'Từ vựng tự thêm'
-          : `Bài ${activeFlashcard.lesson}`;
+          : posMeta
+            ? `${posMeta.fullLabel} ${level}`
+            : `Bài ${activeFlashcard.lesson}`;
 
     const filterBadges = [];
     if (filterKanjiOnly) filterBadges.push('Có chữ Hán');
@@ -924,6 +948,11 @@ export default function VocabPractice({
             className="sm:hidden mt-0.5 px-3 py-1.5 rounded-xl border border-[var(--kb-border-strong)] bg-[var(--kb-surface)] text-xs font-bold text-[var(--kb-text)] shrink-0"
           >
             <option value="all">Tất cả ({lessonRangeLabel})</option>
+            {POS_SCOPES.map((item) => (
+              <option key={item.key} value={item.key}>
+                {item.label} ({posCounts[item.key] || 0})
+              </option>
+            ))}
             {customVocab.length > 0 && (
               <option value="custom">Tự thêm ({customVocab.length})</option>
             )}
@@ -952,6 +981,26 @@ export default function VocabPractice({
               Tất cả ({lessonRangeLabel})
             </button>
 
+            {POS_SCOPES.map((item) => {
+              const active = selectedLesson === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  data-active={active ? 'true' : undefined}
+                  onClick={() => handleSelectLesson(item.key)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
+                    active
+                      ? 'bg-[var(--kb-green)] text-white'
+                      : 'bg-[var(--kb-green-soft-2)] text-[var(--kb-green)] border border-[var(--kb-border-strong)] hover:border-[var(--kb-green)]'
+                  }`}
+                  title={`${item.fullLabel} cấp độ ${level}`}
+                >
+                  {item.label} ({posCounts[item.key] || 0})
+                </button>
+              );
+            })}
+
             {customVocab.length > 0 && (
               <button
                 type="button"
@@ -967,6 +1016,11 @@ export default function VocabPractice({
                 <span>Tự thêm ({customVocab.length})</span>
               </button>
             )}
+
+            <span
+              aria-hidden="true"
+              className="h-4 w-px bg-[var(--kb-border-strong)] mx-0.5 shrink-0"
+            />
 
             {lessons.map((num) => (
               <button
