@@ -482,6 +482,7 @@ export default function VocabFlashcardSession({
     const onKeyDown = (e) => {
       const ctx = keyCtxRef.current;
       if (!ctx || ctx.isModalOpen) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (
         e.target.tagName === 'INPUT' ||
         e.target.tagName === 'TEXTAREA' ||
@@ -588,6 +589,9 @@ export default function VocabFlashcardSession({
     if (!st.hasDragged) {
       setIsDragging(false);
       setDragDx(0);
+      if (window.getSelection?.()?.toString().trim()) {
+        return;
+      }
       setIsFlipped((prev) => !prev);
       return;
     }
@@ -829,7 +833,7 @@ export default function VocabFlashcardSession({
         <div className="w-full max-w-[660px] my-auto flex flex-col items-center space-y-4">
           {/* Shortcut Hint */}
           <p className="text-xs text-[var(--kb-subtle)] text-center hidden sm:block">
-            Nhấn &apos;Space&apos; để lật · Kéo thẻ trái/phải để đánh giá · &apos;← / →&apos; để chuyển thẻ
+            Bôi trực tiếp lên chữ để copy · Bấm/kéo vùng trống ngoài chữ để lật hoặc chuyển thẻ · &apos;← / →&apos; để chuyển
           </p>
 
           {shuffleNotice && (
@@ -1195,11 +1199,17 @@ export default function VocabFlashcardSession({
                       /* FRONT FACE: Clean, NO example */
                       direction === 'vi-jp' ? (
                         <div className="space-y-2.5 max-w-lg w-full flex flex-col items-center">
-                          <p className="text-3xl sm:text-4xl font-bold text-[var(--kb-text)] leading-snug">
+                          <p
+                            data-no-swipe="true"
+                            className="inline-block max-w-full px-2 py-0.5 rounded-lg text-3xl sm:text-4xl font-bold text-[var(--kb-text)] leading-snug select-text cursor-text"
+                          >
                             {currentWord.meaning_vi}
                           </p>
                           {currentWord.topic && (
-                            <span className="inline-block px-3 py-0.5 rounded-full text-xs font-medium bg-[var(--kb-bg)] text-[var(--kb-subtle)] border border-[var(--kb-border)]">
+                            <span
+                              data-no-swipe="true"
+                              className="inline-block px-3 py-0.5 rounded-full text-xs font-medium bg-[var(--kb-bg)] text-[var(--kb-subtle)] border border-[var(--kb-border)] select-text cursor-text"
+                            >
                               {currentWord.topic}
                             </span>
                           )}
@@ -1209,11 +1219,17 @@ export default function VocabFlashcardSession({
                           {showFurigana &&
                             currentWord.reading &&
                             currentWord.reading !== currentWord.word_jp && (
-                              <p className="text-base sm:text-lg font-bold text-[var(--kb-green)] font-japanese">
+                              <p
+                                data-no-swipe="true"
+                                className="inline-block max-w-full px-2 py-0.5 rounded-lg text-base sm:text-lg font-bold text-[var(--kb-green)] font-japanese select-text cursor-text"
+                              >
                                 {currentWord.reading}
                               </p>
                             )}
-                          <h2 className="jpd-kanji text-4xl sm:text-6xl font-bold text-[var(--kb-text)] tracking-wide">
+                          <h2
+                            data-no-swipe="true"
+                            className="inline-block max-w-full px-3 py-1 rounded-xl jpd-kanji text-4xl sm:text-6xl font-bold text-[var(--kb-text)] tracking-wide select-text cursor-text"
+                          >
                             {currentWord.word_jp}
                           </h2>
                         </div>
@@ -1223,22 +1239,34 @@ export default function VocabFlashcardSession({
                       <div className="w-full space-y-4 animate-fadeIn">
                         <div className="space-y-1.5 flex flex-col items-center">
                           {currentWord.han_viet && (
-                            <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[var(--kb-peach)] text-[var(--kb-hint-text)]">
+                            <span
+                              data-no-swipe="true"
+                              className="inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[var(--kb-peach)] text-[var(--kb-hint-text)] select-text cursor-text"
+                            >
                               Âm Hán: {currentWord.han_viet}
                             </span>
                           )}
 
                           {currentWord.reading && currentWord.reading !== currentWord.word_jp && (
-                            <p className="text-base sm:text-lg font-bold text-[var(--kb-green)] font-japanese">
+                            <p
+                              data-no-swipe="true"
+                              className="inline-block max-w-full px-2 py-0.5 rounded-lg text-base sm:text-lg font-bold text-[var(--kb-green)] font-japanese select-text cursor-text"
+                            >
                               {currentWord.reading}
                             </p>
                           )}
 
-                          <h3 className="jpd-kanji text-3xl sm:text-5xl font-bold text-[var(--kb-text)] tracking-wide">
+                          <h3
+                            data-no-swipe="true"
+                            className="inline-block max-w-full px-3 py-0.5 rounded-xl jpd-kanji text-3xl sm:text-5xl font-bold text-[var(--kb-text)] tracking-wide select-text cursor-text"
+                          >
                             {currentWord.word_jp}
                           </h3>
 
-                          <p className="jpd-serif text-xl sm:text-2xl font-bold text-[var(--kb-muted)] pt-0.5">
+                          <p
+                            data-no-swipe="true"
+                            className="inline-block max-w-full px-2 py-0.5 rounded-lg jpd-serif text-xl sm:text-2xl font-bold text-[var(--kb-muted)] pt-0.5 select-text cursor-text"
+                          >
                             {currentWord.meaning_vi}
                           </p>
                         </div>
@@ -1246,9 +1274,9 @@ export default function VocabFlashcardSession({
                         {(currentWord.example_jp || currentWord.example_vi) && (
                           <div
                             data-no-swipe="true"
-                            className="w-full max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-[var(--kb-bg)] border border-[var(--kb-border-strong)] text-left space-y-2"
+                            className="w-full max-w-xl mx-auto p-4 sm:p-5 rounded-2xl bg-[var(--kb-bg)] border border-[var(--kb-border-strong)] text-left space-y-2 select-text cursor-text"
                           >
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center justify-between gap-2 select-none">
                               <span className="text-xs font-bold uppercase tracking-wider text-[var(--kb-green)]">
                                 Ví dụ ngữ cảnh
                               </span>
@@ -1266,13 +1294,13 @@ export default function VocabFlashcardSession({
                             </div>
 
                             {currentWord.example_jp && (
-                              <p className="text-base sm:text-lg font-bold text-[var(--kb-text)] font-japanese leading-relaxed">
+                              <p className="text-base sm:text-lg font-bold text-[var(--kb-text)] font-japanese leading-relaxed select-text cursor-text">
                                 {currentWord.example_jp}
                               </p>
                             )}
 
                             {currentWord.example_vi && (
-                              <p className="text-sm sm:text-base font-medium text-[var(--kb-muted)] leading-relaxed">
+                              <p className="text-sm sm:text-base font-medium text-[var(--kb-muted)] leading-relaxed select-text cursor-text">
                                 {currentWord.example_vi}
                               </p>
                             )}
